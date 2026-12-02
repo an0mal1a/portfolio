@@ -110,11 +110,10 @@ onMounted(() => {
     <div ref="light" class="stage-light" aria-hidden="true" />
 
     <div class="stage-copy">
-      <h1 id="hero-title" ref="title" class="stage-title">
-        <span class="sr-only">{{ t('hero.title') }}</span>
-        <span v-for="(line, li) in words" :key="li" class="line" aria-hidden="true">
-          <template v-for="(word, wi) in line" :key="wi"><span class="w"><span>{{ word }}</span></span>{{ wi < line.length - 1 ? ' ' : '' }}</template>
-        </span>
+      <!-- The words are split for the entrance, so assistive tech reads the label; the
+           text itself is in the DOM once, which is what search engines index. -->
+      <h1 id="hero-title" ref="title" class="stage-title" :aria-label="t('hero.title')">
+        <template v-for="(line, li) in words" :key="li"><span class="line"><template v-for="(word, wi) in line" :key="wi"><span class="w"><span>{{ word }}</span></span>{{ wi < line.length - 1 ? ' ' : '' }}</template></span>{{ li < words.length - 1 ? ' ' : '' }}</template>
       </h1>
       <p class="stage-lead" data-in>{{ t('hero.lead') }}</p>
       <div class="stage-actions" data-in>

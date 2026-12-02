@@ -91,6 +91,24 @@ const MEDIA_BY_SLUG: Record<string, string> = {
   'brisa-saas': 'brisa',
 }
 
+/**
+ * Search titles of the case studies: the name plus what was built (and where, when
+ * it matters). Kept under ~47 characters so " · Pablo Diez" still fits.
+ */
+const CASE_TITLES: Record<string, Record<Locale, string>> = {
+  'vestta': { es: 'Vestta: CRM inmobiliario a medida con IA', en: 'Vestta: a custom real estate CRM with AI' },
+  'lacasadesusana-web': { es: 'La Casa de Susana: web inmobiliaria en Ibiza', en: 'La Casa de Susana: estate agency site, Ibiza' },
+  'tierradeibiza-web': { es: 'Tierras de Ibiza: web inmobiliaria con CRM', en: 'Tierras de Ibiza: property website with a CRM' },
+  'postproducciones-web': { es: 'Post Producciones: web de productora, Ibiza', en: 'Post Producciones: production company site' },
+  'vestta-web': { es: 'Vestta.io: web de producto bilingüe para un SaaS', en: 'Vestta.io: bilingual product site for a SaaS' },
+  'nextlevelapps-web': { es: 'NextLevelApps: web corporativa a medida', en: 'NextLevelApps: custom corporate website' },
+  'brisa-saas': { es: 'Brisa Operations: software para equipos en campo', en: 'Brisa Operations: software for field teams' },
+}
+
+export function caseTitleForSlug(slug: string, locale: string): string | undefined {
+  return CASE_TITLES[slug]?.[locale === 'en' ? 'en' : 'es']
+}
+
 export function mediaForSlug(slug: string): string | undefined {
   return MEDIA_BY_SLUG[slug]
 }

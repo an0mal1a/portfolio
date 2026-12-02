@@ -56,8 +56,8 @@
       "description": "The Rust API, Python worker and database behind this portfolio, live: system status, GitHub activity and a sync you can trigger yourself."
     },
     "about": {
-      "title": "About: full-stack developer in Ibiza",
-      "description": "Pablo Diez, independent full-stack developer in Ibiza with a background in offensive security. How I work, with which technologies and for whom."
+      "title": "About: freelance web developer in Ibiza",
+      "description": "Pablo Diez, freelance full-stack and web developer in Ibiza with a background in offensive security: how I work, with which technologies, my training and for whom."
     },
     "contact": {
       "title": "Contact: tell me about your project",
@@ -284,6 +284,7 @@
     "live": "Visit live",
     "code": "View code",
     "type": "Type",
+    "service": "Service",
     "client": "Client",
     "period": "Period",
     "status": "Status",

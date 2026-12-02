@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowUpRight } from '@lucide/vue'
 import { PROFILES } from '~/content/profiles'
-import { SERVICE_IDS, getServices } from '~/content/services'
+import { SERVICE_PAGES, getServices } from '~/content/services'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -29,7 +29,7 @@ const year = new Date().getFullYear()
           <div>
             <p class="col-title">{{ t('nav.services') }}</p>
             <ul>
-              <li v-for="id in SERVICE_IDS" :key="id"><NuxtLink :to="localePath(id)">{{ services[id].name }}</NuxtLink></li>
+              <li v-for="id in SERVICE_PAGES" :key="id"><NuxtLink :to="localePath(id)">{{ services[id].name }}</NuxtLink></li>
             </ul>
           </div>
           <div>

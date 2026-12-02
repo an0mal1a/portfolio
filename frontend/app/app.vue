@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { PROFILES } from '~/content/profiles'
+import { SERVICE_PAGES, ZONES, getServices } from '~/content/services'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const head = useLocaleHead({ seo: true })
 const { public: { siteUrl, umamiScriptUrl, umamiWebsiteId } } = useRuntimeConfig()
 
@@ -47,9 +49,22 @@ useSchemaOrg([
     'logo': `${siteUrl}/icon-512.png?v=5`,
     'founder': { '@id': `${siteUrl}/#identity` },
     'address': { '@type': 'PostalAddress', 'addressLocality': 'Ibiza', 'addressRegion': 'Illes Balears', 'addressCountry': 'ES' },
-    'areaServed': [{ '@type': 'Place', 'name': 'Ibiza' }, { '@type': 'Country', 'name': 'España' }],
+    'areaServed': [
+      { '@type': 'Place', 'name': 'Ibiza', 'sameAs': 'https://es.wikipedia.org/wiki/Ibiza' },
+      ...ZONES.map(name => ({ '@type': 'AdministrativeArea', name })),
+      { '@type': 'Country', 'name': 'España' },
+    ],
     'knowsLanguage': ['es', 'en'],
-  }),
+    'sameAs': PROFILES.map(p => p.url),
+    'hasOfferCatalog': {
+      '@type': 'OfferCatalog',
+      'name': t('nav.services'),
+      'itemListElement': SERVICE_PAGES.map(id => ({
+        '@type': 'Offer',
+        'itemOffered': { '@type': 'Service', 'name': getServices(locale.value)[id].name, 'url': `${siteUrl}${localePath(id)}` },
+      })),
+    },
+  } as Record<string, unknown>),
   defineWebSite({ name: 'Pablo Diez', inLanguage: ['es-ES', 'en'] }),
   defineWebPage(),
 ])

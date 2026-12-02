@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ArrowRight, ChevronRight } from '@lucide/vue'
-import { getServices, type ServiceId } from '~/content/services'
+import { ZONES, getServices, type ServiceId } from '~/content/services'
 
-/** Shared template of the three service landings (one search intent per URL). */
+/** Shared template of the service landings (one search intent per URL). */
 const props = defineProps<{ id: ServiceId }>()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -13,6 +13,10 @@ const { data: projects } = await useProjects()
 const related = computed(() => sortProjects((projects.value ?? []).filter(p => service.value.projectTypes.includes(p.project_type) || service.value.alsoSlugs?.includes(p.slug))))
 const heroProject = computed(() => related.value.find(p => p.slug === service.value.heroSlug && p.image) ?? related.value.find(p => p.image) ?? related.value[0])
 const to = (slug: string) => localePath({ name: 'projects-slug', params: { slug } })
+const proofs = (slugs: string[] = []) => slugs.flatMap((slug) => {
+  const p = projects.value?.find(x => x.slug === slug)
+  return p ? [{ slug, name: p.name }] : []
+})
 
 usePageSeo({ title: service.value.seo.title, description: service.value.seo.description, titleTemplate: false })
 useSchemaOrg([
@@ -21,7 +25,11 @@ useSchemaOrg([
     'description': service.value.seo.description,
     'serviceType': service.value.name,
     'provider': { '@id': `${siteUrl}/#business` },
-    'areaServed': [{ '@type': 'Place', 'name': 'Ibiza' }, { '@type': 'Country', 'name': 'España' }],
+    'areaServed': [
+      { '@type': 'Place', 'name': 'Ibiza' },
+      ...(service.value.local ? ZONES.map(name => ({ '@type': 'AdministrativeArea', name })) : []),
+      { '@type': 'Country', 'name': 'España' },
+    ],
     'availableLanguage': ['es', 'en'],
   } as Record<string, unknown>),
   defineBreadcrumb({
@@ -63,6 +71,7 @@ useSchemaOrg([
         <li v-for="item in service.forWhom" :key="item.title">
           <h3>{{ item.title }}</h3>
           <p>{{ item.body }}</p>
+          <NuxtLink v-if="item.more" :to="localePath(item.more.to)" class="link-more mt-4">{{ item.more.label }} <ChevronRight aria-hidden="true" /></NuxtLink>
         </li>
       </ul>
     </section>
@@ -89,6 +98,28 @@ useSchemaOrg([
           </li>
         </ol>
       </div>
+    </section>
+
+    <section v-if="service.local" class="part container-x local" aria-labelledby="local-title">
+      <div>
+        <h2 id="local-title" class="h-sub max-w-[14ch]">{{ service.local.title }}</h2>
+        <p class="lead mt-7 max-w-[52ch]">{{ service.local.lead }}</p>
+        <p id="zones-title" class="zones-title">{{ service.local.zonesLabel }}</p>
+        <div class="zones-wrap">
+          <ul class="zones" aria-labelledby="zones-title">
+            <li v-for="zone in service.local.zones" :key="zone">{{ zone }}</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="sectors">
+        <li v-for="sector in service.local.sectors" :key="sector.title">
+          <h3>{{ sector.title }}</h3>
+          <p>{{ sector.body }}</p>
+          <p v-if="proofs(sector.proof).length" class="proof">
+            <NuxtLink v-for="p in proofs(sector.proof)" :key="p.slug" :to="to(p.slug)" class="link-more">{{ p.name }} <ChevronRight aria-hidden="true" /></NuxtLink>
+          </p>
+        </li>
+      </ul>
     </section>
 
     <section v-if="related.length" id="trabajo" class="part container-x" aria-labelledby="service-work">
@@ -132,6 +163,19 @@ useSchemaOrg([
 .for-whom li { border-top: 1px solid var(--color-line); padding-top: 1.5rem; }
 .for-whom h3 { font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.4375rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
 .for-whom p { margin-top: 0.75rem; color: var(--color-ink-2); }
+/* Where the work happens: the answer and the zones on the left, the island's businesses as rows on the right. */
+.local { display: grid; gap: 3rem var(--gutter); }
+@media (min-width: 64rem) { .local { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+.zones-title { margin-top: 2.5rem; font-size: 0.9375rem; font-weight: 600; color: var(--color-mute); }
+/* Each zone carries its dot in front; the wrapper clips the one that starts a line. */
+.zones-wrap { margin-top: 0.75rem; overflow: hidden; }
+.zones { display: flex; flex-wrap: wrap; row-gap: 0.25rem; margin-left: -1.25em; font-weight: 600; }
+.zones li::before { content: "·"; display: inline-block; width: 1.25em; text-align: center; color: var(--color-faint); }
+.sectors { border-top: 1px solid var(--color-line); }
+.sectors li { padding: 1.5rem 0 1.625rem; border-bottom: 1px solid var(--color-line); }
+.sectors h3 { font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.4375rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
+.sectors p { margin-top: 0.625rem; max-width: 56ch; color: var(--color-ink-2); }
+.sectors .proof { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1rem; }
 .included { margin-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--color-line); }
 .included > div { display: grid; gap: 0.5rem var(--gutter); padding: 1.5rem 0; border-bottom: 1px solid var(--color-line); }
 @media (min-width: 48rem) { .included > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; } }

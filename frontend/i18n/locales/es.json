@@ -56,8 +56,8 @@
       "description": "La API en Rust, el worker en Python y la base de datos que mueven este portfolio, en directo: estado del sistema, actividad de GitHub y una sincronización que puedes lanzar tú."
     },
     "about": {
-      "title": "Sobre mí: desarrollador full-stack en Ibiza",
-      "description": "Pablo Diez, desarrollador full-stack independiente en Ibiza con base en seguridad ofensiva. Cómo trabajo, con qué tecnologías y para quién."
+      "title": "Sobre mí: programador freelance en Ibiza",
+      "description": "Pablo Diez, programador y desarrollador full-stack freelance en Ibiza, con base en seguridad ofensiva: cómo trabajo, con qué tecnologías, mi formación y para quién."
     },
     "contact": {
       "title": "Contacto: cuéntame tu proyecto",
@@ -284,6 +284,7 @@
     "live": "Ver en vivo",
     "code": "Ver código",
     "type": "Tipo",
+    "service": "Servicio",
     "client": "Cliente",
     "period": "Periodo",
     "status": "Estado",

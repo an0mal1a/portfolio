@@ -75,6 +75,7 @@ Constraints:
 - CV: `frontend/public/cv/pablo-diez-cv.pdf`, the owner's PDF without the phone number (owner decision). Remove the phone again whenever it is replaced.
 - Owner portrait: `frontend/public/images/portfolio-color.png` (1122×1402 studio headshot, neutral grey backdrop, black t-shirt). Ship it through optimized AVIF/WebP, never the 2.6 MB PNG.
 - Primary conversion action (owner-confirmed): the contact form backed by `POST /contact`.
+- Working facts (owner-confirmed 2026-12-02, published on the web design landing and in `llms.txt`): a typical business website is live 2 to 4 weeks after the first conversation; after launch the owner offers monthly maintenance and changes on demand; he meets clients in person anywhere on Ibiza and on Formentera and works remotely elsewhere. Prices are still not published: a written proposal follows the first conversation.
 - Owner-confirmed anti-goals: generic agency template, cold/corporate tone, "hacker theatre" (green terminals, glitch, matrix), and anything slow. The owner loves animation when it is well crafted and purposeful.
 - Absent and must not be fabricated: testimonials, star ratings, revenue/traffic results for clients, certifications beyond that list, pricing, team size, years-of-experience claims.
 

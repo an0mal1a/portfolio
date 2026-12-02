@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowRight, ArrowUpRight, Languages } from '@lucide/vue'
-import { logoForSlug, mediaForSlug } from '~/content/showcase'
+import { caseTitleForSlug, logoForSlug, mediaForSlug } from '~/content/showcase'
+import { getServices, serviceForProject } from '~/content/services'
 import type { ProjectDetail } from '#shared/types/api'
 
 const route = useRoute()
@@ -23,6 +24,11 @@ const repo = computed(() => data.value!.repo)
 const summary = computed(() => ({ ...project.value, client: client.value, repo: null }))
 const logo = computed(() => logoForSlug(slug.value))
 const hasFigure = computed(() => !!project.value.image || !!mediaForSlug(slug.value))
+// The service landing this case proves, linked from the facts row.
+const service = computed(() => {
+  const id = serviceForProject(slug.value, project.value.project_type)
+  return id ? { to: localePath(id), name: getServices(locale.value)[id].name } : null
+})
 
 const ordered = computed(() => sortProjects(list.value ?? []))
 const next = computed(() => {
@@ -89,7 +95,7 @@ onMounted(() => {
 })
 
 usePageSeo({
-  title: `${project.value.name} · ${t(`work.types.${project.value.project_type}`)}`,
+  title: caseTitleForSlug(slug.value, locale.value) ?? `${project.value.name} · ${t(`work.types.${project.value.project_type}`)}`,
   description: project.value.tagline ?? project.value.description,
   image: project.value.image ?? undefined,
   type: 'article',
@@ -150,7 +156,8 @@ useSchemaOrg([
           <template v-else>{{ client.name }}</template>
         </dd>
       </div>
-      <div><dt>{{ t('project.type') }}</dt><dd>{{ t(`work.types.${project.project_type}`) }}</dd></div>
+      <div v-if="service"><dt>{{ t('project.service') }}</dt><dd><NuxtLink :to="service.to" class="link-quiet">{{ service.name }}</NuxtLink></dd></div>
+      <div v-else><dt>{{ t('project.type') }}</dt><dd>{{ t(`work.types.${project.project_type}`) }}</dd></div>
       <div v-if="period"><dt>{{ t('project.period') }}</dt><dd class="tabular">{{ period }}</dd></div>
       <div><dt>{{ t('project.status') }}</dt><dd>{{ t(`project.statuses.${project.status}`) }}</dd></div>
       <div v-if="repo?.primary_language"><dt>{{ t('project.language') }}</dt><dd>{{ repo.primary_language }}</dd></div>
