@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PROFILES } from '~/content/profiles'
+import { GOOGLE_BUSINESS_MAPS, PHONE, PROFILES } from '~/content/profiles'
 import { SERVICE_PAGES, ZONES, getServices } from '~/content/services'
 
 const { t, locale } = useI18n()
@@ -45,6 +45,7 @@ useSchemaOrg([
     'name': t('schema.businessName'),
     'description': t('seo.home.description'),
     'url': siteUrl,
+    'telephone': PHONE.display,
     'image': `${siteUrl}${ogCard('es')}`,
     'logo': `${siteUrl}/icon-512.png?v=5`,
     'founder': { '@id': `${siteUrl}/#identity` },
@@ -55,7 +56,8 @@ useSchemaOrg([
       { '@type': 'Country', 'name': 'España' },
     ],
     'knowsLanguage': ['es', 'en'],
-    'sameAs': PROFILES.map(p => p.url),
+    'hasMap': GOOGLE_BUSINESS_MAPS,
+    'sameAs': [...PROFILES.map(p => p.url), GOOGLE_BUSINESS_MAPS],
     'hasOfferCatalog': {
       '@type': 'OfferCatalog',
       'name': t('nav.services'),

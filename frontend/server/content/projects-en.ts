@@ -67,16 +67,20 @@ export const PROJECTS_EN: Record<string, ProjectTranslation> = {
       + '<p>That is what I keep: a property interface does not have to look like an admin panel. It has to help people decide.</p></div>',
   },
   'nextlevelapps-web': {
-    tagline: 'Company website that explains services, highlights projects and turns qualified visits into new opportunities.',
-    content_html: '<div><p><em>personal note / introducing the studio</em></p>'
-      + '<h2>NextLevelApps as a front door</h2>'
-      + '<p>This is the website we made to explain what we do without hiding it behind big words. Services, projects, team and contact, all with a fairly clean hierarchy so that someone arriving for the first time understands what we can help with.</p>'
-      + '<p>I approached it as a studio piece, not an endless catalogue: a home page that points the way, dedicated pages for services and projects, and the legal part built in without it feeling like you jumped to another product. The visual tone aims to be technical but approachable, with cards, labels and enough space for each case to have its place.</p>'
-      + '<h2>Decisions that did matter</h2>'
-      + '<ul><li>Reusable components, so as not to maintain five versions of every button.</li><li>Separate routes for services, projects, team and legal pages.</li><li>Responsive design from the first block, not fixed at the end.</li><li>Small animations and light analytics to know whether the page is doing its job.</li></ul>'
-      + '<p>It is built with Vue 3, Vite and Tailwind. The point is not using a list of technologies, but that the site can grow when the next project or service arrives without losing its shape.</p>'
-      + '<blockquote>A company website can also sound like the people behind it.</blockquote>'
-      + '<p>I like it as an exercise in clarity: say enough, leave a door open and do not promise a magic solution before talking to the client.</p></div>',
+    tagline: 'The website of the studio I set up with another developer to find clients in Ibiza, and what I learned when they did not come.',
+    content_html: '<div><p><em>personal note / first project as a team</em></p>'
+      + '<h2>Two developers looking for clients in Ibiza</h2>'
+      + '<p>NextLevelApps was the first time I worked as a team with a developer friend: he took care of the frontend and I took care of the backend. The idea was to offer websites and applications to businesses in Ibiza and win the first clients by emailing them directly.</p>'
+      + '<p>Before writing to anyone we needed somewhere to send them: a website that explained what we did without big words. Services, projects, team and contact, with a clear hierarchy so that someone arriving for the first time understood what we could help with.</p>'
+      + '<h2>The website</h2>'
+      + '<p>We approached it as the introduction of a small studio, not an endless catalogue: a home page that points the way, dedicated pages for services and projects, and the legal part built in without it feeling like another product.</p>'
+      + '<ul><li>Reusable components, so as not to maintain five versions of every button.</li><li>Separate routes for services, projects, team and legal pages.</li><li>Responsive design from the first block, not fixed at the end.</li><li>Small animations and light analytics to know whether the page was doing its job.</li></ul>'
+      + '<p>It is built with Vue 3, Vite and Tailwind, ready to grow when the next service or project arrived.</p>'
+      + '<h2>Why it did not continue</h2>'
+      + '<p>The cold emails brought no clients. Looking back, a studio with no published work and nobody to recommend it was hard to choose, however polished the website was. On top of that, neither of us was registered to invoice, so we could not have taken on a job without sorting that out first. In the end we let it go.</p>'
+      + '<blockquote>A well-made website does not bring clients on its own: trust is earned outside it.</blockquote>'
+      + '<h2>What I took from it</h2>'
+      + '<p>I learned to split the work with someone else, to agree on how to build before starting, and that finding clients is a craft of its own. That is why today I work as a self-employed developer under my own name, show real work and meet the island’s businesses in person.</p></div>',
   },
   'vestta-web': {
     tagline: 'The website that explains and sells Vestta: product, pricing and guides in Spanish and English, with demos made in code instead of screenshots.',

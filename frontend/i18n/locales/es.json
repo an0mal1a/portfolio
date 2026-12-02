@@ -213,6 +213,7 @@
     "place": "Ibiza, Illes Balears",
     "languages": "Español · English",
     "reply": "Respuesta personal, por email",
+    "call": "Llamar al {phone}",
     "homeTitle": "Ahora, tu proyecto."
   },
   "form": {
@@ -507,7 +508,7 @@
       },
       {
         "title": "Analítica",
-        "body": "Cuento las visitas con Umami, instalado en mi propio servidor. Registra la página que ves, la web de la que llegas, tu ubicación aproximada, el idioma, el tamaño de pantalla, el navegador y el tipo de dispositivo, y si el formulario se ha enviado, nunca lo que escribes en él. No usa cookies, no guarda tu dirección IP y no te sigue por otras webs. La base legal es mi interés legítimo en saber qué páginas sirven."
+        "body": "Cuento las visitas con Umami, instalado en mi propio servidor. Registra la página que ves, la web de la que llegas, tu ubicación aproximada, el idioma, el tamaño de pantalla, el navegador y el tipo de dispositivo, y si has enviado el formulario o pulsado el teléfono, nunca lo que escribes. No usa cookies, no guarda tu dirección IP y no te sigue por otras webs. La base legal es mi interés legítimo en saber qué páginas sirven."
       },
       {
         "title": "Protección contra bots",

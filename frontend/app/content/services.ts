@@ -61,10 +61,10 @@ const es: Record<ServiceId, ServiceContent> = {
     ],
     seo: {
       title: 'Diseño web en Ibiza · Diseñador web a medida | Pablo Diez',
-      description: 'Diseñador y desarrollador web en Ibiza y Formentera: webs a medida, rápidas y en español e inglés, publicadas en 2 a 4 semanas y pensadas para traer clientes desde Google.',
+      description: 'Diseñador web en Ibiza y Formentera: diseño y desarrollo de páginas web a medida, rápidas y en español e inglés, publicadas en 2 a 4 semanas y pensadas para traer clientes desde Google.',
     },
     h1: 'Diseño web en Ibiza, hecho a medida y pensado para traer clientes.',
-    lead: 'Diseño y programo la web de tu negocio desde cero: sin plantillas ni constructores, rápida en el móvil, en español e inglés y preparada para que te encuentren en Google cuando alguien busca lo que haces en la isla.',
+    lead: 'Diseño y programo la página web de tu negocio desde cero: sin plantillas ni constructores, rápida en el móvil, en español e inglés y preparada para que te encuentren en Google cuando alguien busca lo que haces en la isla.',
     forWhom: [
       { title: 'Negocios locales que quieren dejar de depender del boca a boca', body: 'Una web que explica bien qué ofreces, dónde estás y cómo contactarte, y que aparece cuando te buscan en Ibiza.' },
       { title: 'Empresas internacionales con clientes en la isla', body: 'Webs bilingües de verdad, con cada idioma escrito para su público y no traducido a máquina.' },
@@ -117,7 +117,7 @@ const es: Record<ServiceId, ServiceContent> = {
       title: 'Desarrollo de software a medida | CRM y plataformas a medida',
       description: 'Desarrollo de software a medida desde Ibiza: CRMs, paneles internos, APIs y plataformas SaaS construidas de principio a fin, con la seguridad pensada desde el diseño.',
     },
-    h1: 'Software a medida para que tu negocio funcione como tú trabajas.',
+    h1: 'Desarrollo de software a medida para que tu negocio funcione como tú trabajas.',
     lead: 'Cuando las hojas de cálculo y las herramientas genéricas se quedan cortas, construyo el sistema que necesitas: un CRM, un panel de operaciones o una plataforma completa, de la base de datos a la interfaz.',
     forWhom: [
       { title: 'Equipos que trabajan con diez herramientas que no se hablan', body: 'Centralizo datos, procesos y permisos en un solo sistema hecho para tu flujo de trabajo.' },
@@ -261,7 +261,7 @@ const en: Record<ServiceId, ServiceContent> = {
     ],
     workTitle: 'Websites I have designed and built',
     local: {
-      title: 'Web designer in Ibiza and Formentera.',
+      title: 'Web designer and developer in Ibiza and Formentera.',
       lead: 'I am Pablo Diez, an independent web designer and developer based in Ibiza. I work with businesses all over the island and on Formentera, and we meet in person. A typical business website is live 2 to 4 weeks after our first conversation, and afterwards I stay on with monthly maintenance or whatever changes you need.',
       zonesLabel: 'Where we can meet in person',
       zones: ['Ibiza Town (Eivissa)', 'Sant Antoni de Portmany', 'Santa Eulària des Riu', 'Sant Josep de sa Talaia', 'Sant Joan de Labritja', 'Formentera'],
@@ -290,7 +290,7 @@ const en: Record<ServiceId, ServiceContent> = {
       title: 'Custom software development | Bespoke CRMs and platforms',
       description: 'Custom software development from Ibiza: CRMs, internal dashboards, APIs and SaaS platforms built end to end, with security designed in from the start.',
     },
-    h1: 'Custom software so your business runs the way you work.',
+    h1: 'Custom software development so your business runs the way you work.',
     lead: 'When spreadsheets and generic tools fall short, I build the system you need: a CRM, an operations dashboard or a full platform, from the database to the interface.',
     forWhom: [
       { title: 'Teams juggling ten tools that do not talk to each other', body: 'I bring data, processes and permissions into one system built around your workflow.' },

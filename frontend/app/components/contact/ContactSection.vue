@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { Clock, Languages, MapPin } from '@lucide/vue'
+import { Clock, Languages, MapPin, Phone } from '@lucide/vue'
+import { PHONE } from '~/content/profiles'
 
 /** The close of every page: the invitation on the left, the form on a raised panel. */
 const props = withDefaults(defineProps<{ title?: string, lead?: string, as?: 'h1' | 'h2' }>(), { title: undefined, lead: undefined, as: 'h2' })
 const { t } = useI18n()
+const onCall = () => trackEvent('phone_click')
 </script>
 
 <template>
@@ -13,6 +15,10 @@ const { t } = useI18n()
       <p class="lead mt-6 max-w-[40ch]">{{ props.lead ?? t('contact.lead') }}</p>
       <ul class="facts">
         <li><MapPin aria-hidden="true" />{{ t('contact.place') }}</li>
+        <li>
+          <Phone aria-hidden="true" />
+          <a :href="PHONE.href" class="link-quiet tabular" :aria-label="t('contact.call', { phone: PHONE.display })" @click="onCall">{{ PHONE.display }}</a>
+        </li>
         <li><Languages aria-hidden="true" />{{ t('contact.languages') }}</li>
         <li><Clock aria-hidden="true" />{{ t('contact.reply') }}</li>
       </ul>

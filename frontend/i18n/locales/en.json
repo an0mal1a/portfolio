@@ -213,6 +213,7 @@
     "place": "Ibiza, Balearic Islands",
     "languages": "English · Español",
     "reply": "Personal reply, by email",
+    "call": "Call {phone}",
     "homeTitle": "Now, your project."
   },
   "form": {
@@ -507,7 +508,7 @@
       },
       {
         "title": "Analytics",
-        "body": "I count visits with Umami, installed on my own server. It records the page you view, the site you came from, your approximate location, language, screen size, browser and type of device, and whether the form was sent, never what you type in it. It uses no cookies, does not store your IP address and does not follow you across other sites. The legal basis is my legitimate interest in knowing which pages are useful."
+        "body": "I count visits with Umami, installed on my own server. It records the page you view, the site you came from, your approximate location, language, screen size, browser and type of device, and whether you sent the form or tapped the phone number, never what you type. It uses no cookies, does not store your IP address and does not follow you across other sites. The legal basis is my legitimate interest in knowing which pages are useful."
       },
       {
         "title": "Protection against bots",

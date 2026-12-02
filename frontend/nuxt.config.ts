@@ -158,6 +158,10 @@ export default defineNuxtConfig({
     // URLs of the site before the redesign, still linked and indexed.
     '/projects': { redirect: { to: '/proyectos', statusCode: 301 } },
     '/projects/alcobert': { redirect: { to: '/proyectos', statusCode: 301 } },
+    // A case study taken off the site (owner, 2026-11-25) that still gets searches: send them to the tool itself.
+    '/projects/self-debrid': { redirect: { to: 'https://github.com/an0mal1a/self-debrid', statusCode: 301 } },
+    '/proyectos/self-debrid': { redirect: { to: 'https://github.com/an0mal1a/self-debrid', statusCode: 301 } },
+    '/en/work/self-debrid': { redirect: { to: 'https://github.com/an0mal1a/self-debrid', statusCode: 301 } },
     '/projects/**': { redirect: { to: '/proyectos/**', statusCode: 301 } },
     '/github': { redirect: { to: '/laboratorio', statusCode: 301 } },
     '/system': { redirect: { to: '/laboratorio', statusCode: 301 } },

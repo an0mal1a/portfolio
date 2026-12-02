@@ -14,6 +14,7 @@ import type {
 } from '#shared/types/api'
 import { isUnpublishedClient } from '#shared/unpublished'
 import { PROJECTS_EN } from '../content/projects-en'
+import { PROJECTS_ES } from '../content/projects-es'
 
 // Cached upstream reads. `swr: true` serves the last good copy instantly and
 // refreshes it in the background; maxAge is how long a copy counts as fresh.
@@ -42,7 +43,7 @@ export const getProjects = defineCachedFunction(async (): Promise<Project[]> => 
 
 export function localizeProject(project: Project, locale: unknown): LocalizedProject {
   const en = locale === 'en' ? PROJECTS_EN[project.slug] : undefined
-  return en ? { ...project, ...en, lang: 'en' } : { ...project, lang: 'es' }
+  return en ? { ...project, ...en, lang: 'en' } : { ...project, ...PROJECTS_ES[project.slug], lang: 'es' }
 }
 
 export const getClients = defineCachedFunction(async (): Promise<Client[]> => {
