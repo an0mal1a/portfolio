@@ -29,4 +29,4 @@ The site, including the case studies, is in Spanish (default) and English (/en).
 - [Sobre mí](https://impablo.dev/sobre-mi): background, way of working, stack and certificates.
 - [Contacto](https://impablo.dev/contacto): contact form; replies personally, in Spanish or English. Phone: +34 679 78 57 46.
 - [Google Business Profile](https://maps.google.com/?cid=12510758620625845599): "Pablo Diez", web designer, serving Ibiza and Formentera.
-- Profiles: [LinkedIn](https://www.linkedin.com/in/an0mal1a/), [Instagram](https://www.instagram.com/impablo.dev/), [Facebook](https://www.facebook.com/an0m4l1a/), [X](https://x.com/_an0mal1a).
+- Profiles: [LinkedIn](https://www.linkedin.com/in/an0mal1a/), [YouTube](https://www.youtube.com/@impablodev), [Instagram](https://www.instagram.com/impablo.dev/), [Facebook](https://www.facebook.com/an0m4l1a/), [X](https://x.com/_an0mal1a).

@@ -2,6 +2,9 @@
 export const PROFILES = [
   { name: 'GitHub', url: 'https://github.com/an0mal1a' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/an0mal1a/' },
+  // Channel ID UCmcUA6bn-UPbB0fNMW4PGWA if the handle ever changes again. Never `@an0mal1a`:
+  // that is someone else's channel.
+  { name: 'YouTube', url: 'https://www.youtube.com/@impablodev' },
   { name: 'Instagram', url: 'https://www.instagram.com/impablo.dev/' },
   { name: 'Facebook', url: 'https://www.facebook.com/an0m4l1a/' },
   { name: 'X (Twitter)', url: 'https://x.com/_an0mal1a' },
