@@ -1,17 +1,24 @@
 <script setup lang="ts">
-import { ArrowUpRight, Maximize2, X } from '@lucide/vue'
+import type { Component } from 'vue'
+import { ArrowUpRight, BadgeCheck, GraduationCap, Landmark, Maximize2, X } from '@lucide/vue'
 import type Lenis from 'lenis'
-import { CERTIFICATES, STUDIES, type Credential } from '~/content/credentials'
+import { CERTIFICATES, ISSUERS, TRAINING, type Credential, type TrainingRow } from '~/content/credentials'
 
 /**
- * The degree as one ruled row, then every certificate with its real document, what
- * it covered and what it left behind. Clicking a document opens it whole; without
- * JavaScript the link opens the image.
+ * The training as a compact table (degree, internship, certificates summed up),
+ * then every certificate with its real document, what it covered and what it left
+ * behind. Clicking a document opens it whole; without JavaScript the link opens
+ * the image.
  */
 const { t, locale } = useI18n()
 const { number, date } = useFormat()
 const cdn = useCdn()
 const lang = computed(() => (locale.value === 'en' ? 'en' as const : 'es' as const))
+
+const ICON: Record<TrainingRow['icon'], Component> = { degree: GraduationCap, internship: Landmark, certificates: BadgeCheck }
+const years = CERTIFICATES.map(c => c.date.slice(0, 4)).sort()
+const rowName = (r: TrainingRow) => (typeof r.name === 'string' ? r.name : r.name[lang.value].replace('{n}', String(CERTIFICATES.length)))
+const rowWhen = (r: TrainingRow) => (r.id === 'certificates' ? `${years[0]}–${years.at(-1)}` : r.when[lang.value])
 
 const [featured, ...rest] = CERTIFICATES as [Credential, ...Credential[]]
 const groups = [{ list: [featured], large: true }, { list: rest, large: false }]
@@ -45,16 +52,36 @@ onBeforeUnmount(closed)
       <p v-reveal="1" class="max-w-[46ch] text-ink-2">{{ t('about.credentials.lead') }}</p>
     </div>
 
-    <article v-for="c in STUDIES" :key="c.id" class="degree">
-      <div>
-        <h3 class="name" lang="es">{{ c.name }}</h3>
-        <p class="meta tabular">{{ meta(c) }}</p>
-      </div>
-      <div>
-        <p class="what">{{ c.what[lang] }}</p>
-        <p class="note">{{ c.note[lang] }}</p>
-      </div>
-    </article>
+    <table class="training">
+      <caption class="sr-only">{{ t('about.credentials.training') }}</caption>
+      <thead class="sr-only">
+        <tr>
+          <td />
+          <th scope="col">{{ t('about.credentials.cols.what') }}</th>
+          <th scope="col">{{ t('about.credentials.cols.where') }}</th>
+          <th scope="col">{{ t('about.credentials.cols.when') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="r in TRAINING" :key="r.id">
+          <td class="t-icon"><component :is="ICON[r.icon]" :stroke-width="1.5" aria-hidden="true" /></td>
+          <th scope="row" class="t-what">
+            <span class="t-name" :lang="typeof r.name === 'string' ? 'es' : undefined">{{ rowName(r) }}</span>
+            <span class="t-detail">{{ r.detail[lang] }}</span>
+          </th>
+          <td class="t-where">
+            <template v-if="r.id === 'certificates'">
+              <span class="sr-only">{{ r.where[lang] }}</span>
+              <span class="marks" aria-hidden="true">
+                <img v-for="i in ISSUERS" :key="i.name" :src="cdn(i.logo.src)" alt="" :width="i.logo.width" :height="i.logo.height" :style="{ '--k': i.scale }" loading="lazy" decoding="async">
+              </span>
+            </template>
+            <template v-else>{{ r.where[lang] }}</template>
+          </td>
+          <td class="t-when tabular">{{ rowWhen(r) }}</td>
+        </tr>
+      </tbody>
+    </table>
 
     <ul v-for="g in groups" :key="String(g.large)" :class="g.large ? 'lead-doc' : 'docs'">
       <li v-for="c in g.list" :key="c.id">
@@ -105,16 +132,31 @@ onBeforeUnmount(closed)
 .head { display: grid; gap: 1.5rem var(--gutter); align-items: end; }
 @media (min-width: 64rem) { .head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 
-.degree {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  padding: 2rem 0 clamp(2.5rem, 5vw, 4rem);
-  border-top: 1px solid var(--color-line);
-  display: grid;
-  gap: 1.25rem var(--gutter);
+/* The training, as a compact table: icon, what and its detail, where, when. */
+.training { width: 100%; margin-top: clamp(2.5rem, 5vw, 4rem); border-collapse: collapse; border-top: 1px solid var(--color-line); }
+.training tbody tr { border-bottom: 1px solid var(--color-line); }
+.training th, .training td { padding: 1.375rem 0; text-align: left; vertical-align: top; font-weight: inherit; }
+.t-icon { width: 3.5rem; }
+.t-icon svg { width: 1.75rem; height: 1.75rem; color: var(--color-ink); }
+.t-name { display: block; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem); font-weight: 700; line-height: 1.3; letter-spacing: -0.012em; text-wrap: balance; }
+.t-detail { display: block; margin-top: 0.375rem; max-width: 60ch; font-size: 0.9375rem; line-height: 1.5; color: var(--color-mute); }
+.t-where { padding-inline: var(--gutter) 1.5rem !important; color: var(--color-ink-2); }
+.t-when { white-space: nowrap; text-align: right !important; color: var(--color-ink-2); }
+.marks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem 1.25rem; padding-top: 0.25rem; opacity: 0.8; }
+.marks img { width: auto; height: calc(1.125rem * var(--k)); }
+@media (min-width: 64rem) {
+  .t-what { width: 52%; }
 }
-@media (min-width: 64rem) { .degree { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
-.degree .name { max-width: 18ch; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem); letter-spacing: -0.025em; }
-.degree .what { margin-top: 0; }
+@media (max-width: 47.99rem) {
+  .training, .training tbody { display: block; }
+  .training tbody tr { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; grid-template-areas: "icon what what" "icon where when"; column-gap: 0.75rem; padding: 1.25rem 0; }
+  .training th, .training td { padding: 0; }
+  .t-icon { grid-area: icon; width: auto; }
+  .t-icon svg { width: 1.5rem; height: 1.5rem; }
+  .t-what { grid-area: what; }
+  .t-where { grid-area: where; margin-top: 0.75rem; padding: 0 !important; font-size: 0.9375rem; }
+  .t-when { grid-area: when; margin-top: 0.75rem; font-size: 0.9375rem; }
+}
 
 .name { font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem); font-weight: 720; line-height: 1.12; letter-spacing: -0.022em; text-wrap: balance; }
 .meta { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--color-mute); }

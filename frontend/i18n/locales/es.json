@@ -475,6 +475,12 @@
     "credentials": {
       "title": "Formación y certificados.",
       "lead": "Cada documento es el original. Debajo, qué hice y con qué me quedé; el enlace abre la verificación en la web de quien lo emite.",
+      "training": "Formación",
+      "cols": {
+        "what": "Qué",
+        "where": "Dónde",
+        "when": "Cuándo"
+      },
       "hours": "{n} horas",
       "verify": "Verificar",
       "verifyOf": "Verificar el certificado {name}",

@@ -40,6 +40,57 @@ export const STUDIES: Credential[] = [
   },
 ]
 
+/**
+ * The training table on About, one compact row each: the degree, the internship it
+ * included and the certificates below (summed up from CERTIFICATES).
+ */
+export interface TrainingRow {
+  id: string
+  icon: 'degree' | 'internship' | 'certificates'
+  /** Official names stay in Spanish (`lang="es"`). */
+  name: Localized | string
+  detail: Localized
+  where: Localized
+  when: Localized
+}
+
+export const TRAINING: TrainingRow[] = [
+  {
+    id: 'smr',
+    icon: 'degree',
+    name: 'Grado Medio en Sistemas Microinformáticos y Redes',
+    detail: {
+      es: 'Montaje y mantenimiento de equipos, sistemas operativos, redes locales, servicios en red, seguridad y aplicaciones web.',
+      en: 'Building and maintaining computers, operating systems, local networks, network services, security and web applications.',
+    },
+    where: { es: 'IES Sa Colomina, Ibiza', en: 'IES Sa Colomina, Ibiza' },
+    when: { es: '2022–2024', en: '2022–2024' },
+  },
+  {
+    id: 'internship',
+    icon: 'internship',
+    name: { es: 'Prácticas en sistemas y web', en: 'Systems and web internship' },
+    detail: {
+      es: 'Mantenimiento de sus sistemas, mejoras en páginas del portal municipal y una auditoría de seguridad de sus equipos Windows.',
+      en: 'Maintaining its systems, improving pages of the municipal portal and a security audit of its Windows machines.',
+    },
+    where: { es: 'Ayuntamiento de Eivissa', en: 'Ibiza Town Council' },
+    when: { es: 'feb–jun 2024', en: 'Feb–Jun 2024' },
+  },
+  {
+    id: 'certificates',
+    icon: 'certificates',
+    /** `{n}` is replaced with how many certificates there are; `when` spans their years. */
+    name: { es: '{n} certificados verificables', en: '{n} verifiable certificates' },
+    detail: {
+      es: 'Seguridad ofensiva, Python, Linux y Rust, cada uno con su documento y su enlace de verificación.',
+      en: 'Offensive security, Python, Linux and Rust, each with its document and verification link.',
+    },
+    where: { es: 'Hack4u, Mastermind y Rustlang en Español', en: 'Hack4u, Mastermind and Rustlang en Español' },
+    when: { es: '2023–2026', en: '2023–2026' },
+  },
+]
+
 /** The first one is shown large; the rest follow newest first. */
 export const CERTIFICATES: Credential[] = [
   {
