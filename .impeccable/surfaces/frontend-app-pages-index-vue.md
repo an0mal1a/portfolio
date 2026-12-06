@@ -17,11 +17,11 @@ THESIS: A product keynote for one independent builder. Pablo presents his own wo
 
 OWN-WORLD: Warm film black `#0C0B0A`, off-white `#EEEAE3` type, warm greys for secondary text, one tally red-orange `#FF4D2E` reserved for the primary action and live states. Heavy tight geometric grotesk display, fully rounded pills, generous air. Depth only from light: a warm key light on the portrait, screens glowing on black, soft floor reflections. No borders-as-decoration, no cards, no glass.
 
-STORY: Understands: one developer in Ibiza designs, builds and ships webs, custom software and AI automations. Believes: real products recorded as they run today (Vestta, Post Producciones, Tierras de Ibiza, La Casa de Susana, Brisa), live data and a verifiable security response. Does: "Cuéntame tu proyecto". Headings chain into one story (origin, products, still running, built daily, unseen work, your project); never film-production vocabulary.
+STORY: Understands: one developer in Ibiza designs, builds and ships webs, custom software and AI automations, and also repairs the machines they run on (computers, phones) and prints in 3D. Believes: real products recorded as they run today (Vestta, Post Producciones, Tierras de Ibiza, La Casa de Susana, Brisa), live data and a verifiable security response. Does: "Cuéntame tu proyecto". Headings chain into one story (origin, products, still running, built daily, unseen work, your project); never film-production vocabulary.
 
 FIRST VIEWPORT: Full-height stage that ends at the buttons. Nav: P mark + PABLO left, five links right. Pablo's portrait centred, frontal, warm key light, filling the upper 55%. H1 "Webs y software a medida, hechos en Ibiza." centred in two lines over his chest, lead below, tally pill "Cuéntame tu proyecto" + text link "Ver proyectos". Nothing else above the fold.
 
-FORM: Escenario de keynote, the model's pick (option 2 of the ordered list), steered by the owner with the assigned direction's palette (seed:e53a6c1fa3e3f5ef). Signature entrance "Mezcla": headline words rise large in the centre, settle into place, and the key light comes up on Pablo; then lead and actions arrive out of blur. Signature section: Vestta's real tour recording on a screen in perspective beside left-aligned copy, turning towards the visitor on scroll.
+FORM: Escenario de keynote, the model's pick (option 2 of the ordered list), steered by the owner with the assigned direction's palette (seed:e53a6c1fa3e3f5ef). Signature entrance "Mezcla": headline words rise large in the centre, settle into place, and the key light comes up on Pablo; then lead and actions arrive out of blur. Signature section: Vestta's real tour recording on a screen in perspective beside left-aligned chapters, turning towards the visitor on scroll; each chapter plays its own stretch of the recording (standing up under the header on phones).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
@@ -29,3 +29,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 - Portrait: the owner will shoot a real photo to the approved composition (`.impeccable/explore/round2/guia-foto.png`). The generated portrait is a placeholder until then.
 - La Casa de Susana is not published yet (preview `lacasadesusana.vercel.app`): show it without a public link until it is.
+
+## Decisions
+
+- 2026-12-06: the hero foot shows the client marks instead of the issuer marks; no separate logo band between the stage and Vestta.
+- 2026-12-06: "Elige cómo empezamos" (a tabbed panel replaying the work rail's recordings) became a services index plus the workshop ("Fuera de la pantalla"), which leads to `/informatico-ibiza`.

@@ -71,11 +71,12 @@ Constraints:
 - 3 real clients with logos: Post Producciones, Tierras de Ibiza, La Casa de Susana.
 - GitHub: 36 visible repositories, 17 languages, ~2,750 contributions in the last year, 15 followers; profile links to LinkedIn, X and Hack The Box.
 - Stack evidence from shipped work: Nuxt/Vue, Tailwind, FastAPI, PostgreSQL, Redis, Docker, Rust/Axum, C/C++, WhatsApp Business API, LLM pipelines, SSE.
-- Studies and certificates (`frontend/app/content/credentials.ts`, shown on About): Grado Medio SMR, Hack4u, Mastermind and Rustlang en Español. A verification link is only published after opening the issuer's page.
+- Studies and certificates (`frontend/app/content/credentials.ts`, shown on About): Grado Medio SMR (with its internship at the Ayuntamiento de Eivissa, Feb–Jun 2024), Hack4u, Mastermind and Rustlang en Español. A verification link is only published after opening the issuer's page.
 - CV: `frontend/public/cv/pablo-diez-cv.pdf`, the owner's PDF without the phone number (owner decision). Remove the phone again whenever it is replaced.
 - Owner portrait: `frontend/public/images/portfolio-color.png` (1122×1402 studio headshot, neutral grey backdrop, black t-shirt). Ship it through optimized AVIF/WebP, never the 2.6 MB PNG.
 - Primary conversion action (owner-confirmed): the contact form backed by `POST /contact`.
 - Working facts (owner-confirmed 2026-12-02, published on the web design landing and in `llms.txt`): a typical business website is live 2 to 4 weeks after the first conversation; after launch the owner offers monthly maintenance and changes on demand; he meets clients in person anywhere on Ibiza and on Formentera and works remotely elsewhere. Prices are still not published: a written proposal follows the first conversation.
+- Workshop services (owner-confirmed 2026-12-06, published on `/informatico-ibiza` and in `llms.txt`): besides software, the owner diagnoses and repairs computers and phones (hardware, software and tune-ups), recovers data, builds and upgrades computers, and prints parts in 3D, designing the model when there is none. His vocational degree (SMR) backs it. Home visits, pickup, turnaround times and prices are not confirmed: never claim them.
 - Owner-confirmed anti-goals: generic agency template, cold/corporate tone, "hacker theatre" (green terminals, glitch, matrix), and anything slow. The owner loves animation when it is well crafted and purposeful.
 - Absent and must not be fabricated: testimonials, star ratings, revenue/traffic results for clients, certifications beyond that list, pricing, team size, years-of-experience claims.
 

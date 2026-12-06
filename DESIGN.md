@@ -144,7 +144,7 @@ Motion is choreographed and earned: the stage entrance ("Mezcla"), the Vestta sc
 - Gantari everywhere; Azeret Mono only for literal machine text.
 - Fully rounded pills for every control; softly rounded screens and panels.
 - Real product recordings on "screens"; one portrait under a key light.
-- Hairline rules divide content; there are no card grids.
+- Hairline rules divide content; there are no card grids. The one exception is the About certificates, which the owner asked for as cards (2026-12-06): each carries its own real document, so no two read alike.
 
 ## Colors
 
@@ -268,11 +268,20 @@ A real recording of a shipped product (`frontend/public/media/<name>.{av1.mp4,mp
 ### Stage (home hero)
 Full-height (`max(100svh, 40rem)`), the portrait covering the stage from the top, the centred display headline over the chest, lead in 90% ink, then the large tally pill and a "Ver proyectos" link-more. Nothing else above the fold.
 
-### Issuer marks (hero)
-Hack4u, Mastermind and Rustlang en Español in the site's ink under the hero actions, at 0.6 opacity, full on hover; one link to the certificates on About. Wide screens show the marks alone; phones add a hairline and "Formación certificada", which goes on phones shorter than 45rem. They never outweigh the two actions (owner decision, 2026-11-24).
+### Clients (hero foot)
+The three client marks (Post Producciones, Tierras de Ibiza, La Casa de Susana) in the site's ink under the hero actions, at 0.62 opacity, full on hover, each linking to its case study; "Clientes en Ibiza" sits before them in mute. Wide screens set them inline after the actions; phones put them under a hairline, and the title goes on phones shorter than 45rem. They replaced the issuer marks (owner decision, 2026-12-06) and never outweigh the two actions. The issuers' marks now live in the About training table.
 
-### Certificate (About)
-The issuer's real document in a 10:7 frame (`--radius-screen`, dimmed to 0.86, full light on hover), then name, issuer · date · hours in mute, what it covered in ink-2, the owner's note at 600 in ink, and the verification link. One certificate leads at 7/5; the rest are two columns, no card around them. Hack4u's 3:2 documents are shown whole on black. The document opens in a `<dialog>`; without JavaScript the link opens the image.
+### Vestta chapters (home)
+The flagship told in four chapters, each a stretch of the real tour recording (`STRETCH` in `VesttaFeature.vue`). Wide screens: copy and chapters on the left, the screen sticky on the right, bleeding past the edge and turning from 30 to 12 degrees as it arrives. Phones: the screen sticks under the header on a ground floor and stands up from a 38 degree tilt and 40% brightness; the chapters pass beneath it. The chapter being read plays its stretch on a loop and fills its hairline rule in ink as it runs; pressing a chapter plays it at once. Without JS every chapter is readable and the recording loops whole.
+
+### Story (About)
+"Cómo llegué hasta aquí", one chapter per year: the year large in mute (ink once reached), a 700 title and the body in ink-2, all hanging from a 1px course on the left with a dot per year. The course fills in ink to the chapter being read. Text in `app/content/story.ts`, true facts only; without JS or motion the course is lit whole.
+
+### Training table (About)
+A real `<table>` of three rows (degree, internship, certificates summed up with the issuers' marks), hairline rules, no fill: Lucide icon at 1.5 stroke, name at 700 with its detail in mute, place in ink-2, dates right-aligned. Phones fold each row into icon, text, then place and dates on one line.
+
+### Certificates (About)
+The issuer's real document (`--radius-screen`, dimmed to 0.86, full light on hover). Introducción al Hacking leads at 7/5 with what it covered and the owner's note at 600 (owner decision, 2026-12-06). The rest follow newest first as cards, three to a row from 64rem and two from 48rem: `raise` fill, the document flush on top at 16:10, name, issuer · date · hours, the note clamped to three lines and the verify link. On a fine pointer a card leans up to 3-4 degrees towards the pointer and catches a soft light. Phones show compact rows with the document as a thumbnail. Hack4u's 3:2 documents are shown whole on black. Any document opens in a full-screen `<dialog>` with the full text beside it (below on phones); without JS the link opens the image.
 
 ### Client stage (About)
 Logo centred over a still of the client's own site, defocused (blur 7px) and dimmed to 0.36; under a mouse the logo leaves, the still sharpens and the recording plays. Name bottom left, public address bottom right; an unpublished site shows the name only. Clients without a recording are ruled rows: ink-tone logo, name, address.
@@ -283,8 +292,11 @@ Set in one ink tone on transparent, about 2rem tall, beside the client's name (h
 ### Project cover
 A project with no interface to record gets one sober still in the site's light (film black, warm key, at most one tally point): `frontend/public/covers`. Never a stock image, never hacker theatre.
 
-### Shop window (home services)
-One panel. Left: the three services as vertical tabs at title scale (`mute`, `ink` when picked, hairline between), then the picked service's pitch and a ghost pill. Right: a screen that plays real work of that kind, pills with the projects' names under it, and a link to the case. A resting pointer (140ms) previews; click or arrow keys pick. Screens cut: the new one comes up from 30% brightness over the old. Tabs are links, so without JS they open the landing.
+### Services index (home)
+"Del código al destornillador." Every service built on a screen is one ruled row leading to its landing: name at title scale, pitch in ink-2, what it includes in mute, a chevron. On a fine pointer the row under it takes the light (the others drop to 50%), its name steps in 0.5rem and a still of real work of that kind lights up beside it (64rem and up). Phones show plain rows.
+
+### Workshop (home, repair landing)
+"Fuera de la pantalla.": computers, phones and 3D printing in three columns (rows with the icon beside them on phones), each a Lucide icon at 1.5 stroke, a 700 name and one line; the icons draw themselves in once when the block comes into view. On `/informatico-ibiza`, which has no recording to show, the same three sit in a panel beside the h1.
 
 ### Project premiere (case page)
 Centred page h1, tagline and actions; then the recording starts at 70% width and grows to the edges (cap 106rem) as it rises under the header, held there for 28svh (64rem and up; phones grow from 90%, reduced motion shows it static). Facts follow as one row of ruled columns. The case reads in chapters (its h2s) with a sticky index whose current chapter is `ink`; lists become hairline rows and a blockquote is set large at 700. The next project waits at the end as a huge name beside its screen, turned 16 degrees, which faces you on hover. Opening a project from the grid or from that link grows its screen into place (`view-transition-name: project-screen`).
@@ -305,7 +317,9 @@ A year of GitHub contributions as 10px cells: five steps of ink wash (6%, 20%, 3
 - **Eases:** `--ease-out-expo` for movement, `--ease-out-quart` for colour and opacity, `--ease-in-out-expo` for the stage settle.
 - **Stage entrance "Mezcla":** headline words rise from 118% (75ms stagger), the headline settles from large-and-centred into place while the portrait rises out of black (opacity 0 to 1 together with brightness from 15%, 1.9s; the owner found brightness alone too abrupt), then lead and actions arrive out of 8px blur, then the nav. A pre-paint flag holds the start pose only when JS runs and motion is allowed; a CSS failsafe reveals everything at 2.8s; if hydration lands after 2.6s the entrance is skipped.
 - **v-reveal:** headings and leads rise 1.75rem out of a 6px blur once, staggered 110ms, and only when they start below the fold.
-- **Scroll-driven:** the Vestta screen turns from 30 to 12 degrees as it reaches the middle of the viewport (64rem and up only).
+- **Scroll-driven:** the Vestta screen turns from 30 to 12 degrees as it arrives (64rem and up) or stands up from 38 degrees (phones); the About story's course fills to the chapter being read.
+- **Once:** the workshop icons draw their strokes in (1.6s, 160ms stagger).
+- **Pointer:** certificate cards lean towards a fine pointer and catch its light; service rows dim around the one under the pointer.
 - **Reduced motion:** every transition and animation collapses to its final state; videos stay on posters; graphs and sheets render whole.
 
 ## Do's and Don'ts
