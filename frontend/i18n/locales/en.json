@@ -116,30 +116,36 @@
       ]
     },
     "vestta": {
-      "title": "Vestta was born inside an estate agency.",
-      "body": "Too many tabs, duplicated data and manual chores. So I built the CRM that was missing: clients, properties, deals, documents and WhatsApp in one place.",
+      "title": "Vestta, the CRM born inside an estate agency.",
+      "body": "Too many tabs, duplicated data and manual chores. So I built what was missing: clients, properties, deals, documents and WhatsApp in one place.",
       "facts": [
         {
-          "t": "Multi-company",
-          "d": "Each agency with its own data, team and permissions."
-        },
-        {
+          "id": "capture",
           "t": "Automatic sourcing",
           "d": "Collects public listings and turns them into useful records."
         },
         {
+          "id": "matching",
           "t": "Matching that explains itself",
           "d": "Says what fits, what is missing and where the comparison is a stretch."
         },
         {
+          "id": "whatsapp",
           "t": "WhatsApp built in",
           "d": "Conversations live on the client record."
+        },
+        {
+          "id": "teams",
+          "t": "Multi-company",
+          "d": "Each agency with its own data, team and permissions."
         }
       ],
       "case": "Read the Vestta case study",
       "live": "See Vestta live",
       "note": "Real product recording, with fictional data.",
-      "video": "Recording of the Vestta CRM in use, with fictional data"
+      "video": "Recording of the Vestta CRM in use, with fictional data",
+      "chapters": "Chapters of the recording",
+      "play": "Show “{name}” in the recording"
     },
     "daily": {
       "title": "And it gets built every day.",

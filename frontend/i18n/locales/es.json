@@ -116,30 +116,36 @@
       ]
     },
     "vestta": {
-      "title": "Vestta nació dentro de una inmobiliaria.",
-      "body": "Demasiadas pestañas, datos repetidos y tareas a mano. Así que construí el CRM que faltaba: clientes, propiedades, oportunidades, documentos y WhatsApp en un mismo sitio.",
+      "title": "Vestta, el CRM que nació en una inmobiliaria.",
+      "body": "Demasiadas pestañas, datos repetidos y tareas a mano. Así que construí lo que faltaba: clientes, propiedades, oportunidades, documentos y WhatsApp en un mismo sitio.",
       "facts": [
         {
-          "t": "Multiempresa",
-          "d": "Cada agencia con sus datos, su equipo y sus permisos."
-        },
-        {
+          "id": "capture",
           "t": "Captación automática",
           "d": "Recoge anuncios públicos y los convierte en fichas útiles."
         },
         {
+          "id": "matching",
           "t": "Matching que se explica",
           "d": "Dice qué encaja, qué falta y dónde fuerza la comparación."
         },
         {
+          "id": "whatsapp",
           "t": "WhatsApp dentro",
           "d": "Las conversaciones viven en la ficha del cliente."
+        },
+        {
+          "id": "teams",
+          "t": "Multiempresa",
+          "d": "Cada agencia con sus datos, su equipo y sus permisos."
         }
       ],
       "case": "Leer el caso de Vestta",
       "live": "Ver Vestta en vivo",
       "note": "Grabación real del producto, con datos ficticios.",
-      "video": "Grabación del CRM de Vestta en uso, con datos ficticios"
+      "video": "Grabación del CRM de Vestta en uso, con datos ficticios",
+      "chapters": "Partes de la grabación",
+      "play": "Ver «{name}» en la grabación"
     },
     "daily": {
       "title": "Y se construye cada día.",

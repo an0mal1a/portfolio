@@ -24,6 +24,9 @@ onMounted(() => {
   io.observe(el)
   onBeforeUnmount(() => io.disconnect())
 })
+
+/** The element itself, for a parent that walks the recording chapter by chapter. */
+defineExpose({ el: video, reduced })
 </script>
 
 <template>
