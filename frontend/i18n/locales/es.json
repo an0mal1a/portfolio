@@ -148,7 +148,53 @@
       "note": "Grabación real del producto, con datos ficticios.",
       "video": "Grabación del CRM de Vestta en uso, con datos ficticios",
       "chapters": "Partes de la grabación",
-      "play": "Ver «{name}» en la grabación"
+      "play": "Ver «{name}» en la grabación",
+      "sheet": {
+        "tag": "SaaS",
+        "note": "En uso desde 2025",
+        "window": "Vestta CRM",
+        "status": "En uso",
+        "spec": [
+          {
+            "k": "Qué",
+            "v": [
+              "CRM inmobiliario multiempresa"
+            ]
+          },
+          {
+            "k": "Módulos",
+            "v": [
+              "Clientes",
+              "Propiedades",
+              "Oportunidades",
+              "Agenda",
+              "Documentos"
+            ]
+          },
+          {
+            "k": "Conecta",
+            "v": [
+              "La web de Tierras de Ibiza",
+              "La de La Casa de Susana",
+              "WhatsApp"
+            ]
+          },
+          {
+            "k": "Seguridad",
+            "v": [
+              "Permisos por empresa",
+              "Segundo factor"
+            ]
+          },
+          {
+            "k": "Desde",
+            "v": [
+              "Mayo de 2025, y sigue creciendo"
+            ]
+          }
+        ],
+        "at": "En la grabación: {from} a {to}"
+      }
     },
     "daily": {
       "title": "Y se construye cada día.",
