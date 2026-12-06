@@ -1,16 +1,12 @@
 <script setup lang="ts">
-import { ChevronRight, FileText } from '@lucide/vue'
+import { FileText } from '@lucide/vue'
 import type { Client } from '#shared/types/api'
 import { CERTIFICATES, CV_URL, STUDIES } from '~/content/credentials'
 
-const { t, tm, rt } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
 const { public: { siteUrl } } = useRuntimeConfig()
 const { data: clients } = await useFetch<Client[]>('/api/clients', { key: 'clients', default: () => [] })
-
-const list = <T,>(key: string) => tm(key) as T[]
-const principles = computed(() => list<{ title: string, body: string }>('about.principles').map(p => ({ title: rt(p.title), body: rt(p.body) })))
-const stack = computed(() => list<{ group: string, items: string }>('about.stack.groups').map(g => ({ group: rt(g.group), items: rt(g.items) })))
 
 usePageSeo({ title: t('seo.about.title'), description: t('seo.about.description'), type: 'profile' })
 useSchemaOrg([
@@ -59,31 +55,9 @@ useSchemaOrg([
 
     <AboutStory />
 
-    <section class="part container-x" aria-labelledby="principles-title">
-      <h2 id="principles-title" class="h-sub max-w-[16ch]">{{ t('about.principlesTitle') }}</h2>
-      <dl class="rows">
-        <div v-for="p in principles" :key="p.title">
-          <dt>{{ p.title }}</dt>
-          <dd>{{ p.body }}</dd>
-        </div>
-      </dl>
-    </section>
+    <AboutPrinciples />
 
-    <section class="part container-x" aria-labelledby="stack-title">
-      <div class="panel stack">
-        <div>
-          <h2 id="stack-title" class="h-sub">{{ t('about.stack.title') }}</h2>
-          <p class="mt-5 max-w-[44ch] text-ink-2">{{ t('about.stack.lead') }}</p>
-          <NuxtLinkLocale to="lab" class="link-more mt-8">{{ t('wall.lab') }} <ChevronRight aria-hidden="true" /></NuxtLinkLocale>
-        </div>
-        <dl class="stack-list">
-          <div v-for="g in stack" :key="g.group">
-            <dt>{{ g.group }}</dt>
-            <dd>{{ g.items }}</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
+    <AboutTools />
 
     <CredentialsSection />
 
@@ -102,17 +76,4 @@ useSchemaOrg([
 }
 @media (min-width: 64rem) { .intro { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
 .portrait { overflow: hidden; border-radius: var(--radius-panel); background: var(--color-raise); }
-.part { padding-top: var(--section); }
-.rows { margin-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--color-line); }
-.rows > div { display: grid; gap: 0.5rem var(--gutter); padding: 1.5rem 0; border-bottom: 1px solid var(--color-line); }
-@media (min-width: 48rem) { .rows > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; } }
-.rows dt { font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.4375rem); font-weight: 700; letter-spacing: -0.015em; }
-.rows dd { color: var(--color-ink-2); max-width: 56ch; }
-.stack { display: grid; gap: 2.5rem var(--gutter); padding: clamp(2rem, 5vw, 4rem); }
-@media (min-width: 64rem) { .stack { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
-.stack-list { border-top: 1px solid var(--color-line); }
-.stack-list > div { display: grid; gap: 0.375rem 1.5rem; padding: 1.125rem 0; border-bottom: 1px solid var(--color-line); }
-@media (min-width: 40rem) { .stack-list > div { grid-template-columns: 10rem 1fr; align-items: baseline; } }
-.stack-list dt { font-size: 0.9375rem; color: var(--color-mute); }
-.stack-list dd { font-size: 1.0625rem; color: var(--color-ink); }
 </style>

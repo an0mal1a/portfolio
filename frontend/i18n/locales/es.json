@@ -545,51 +545,47 @@
     "principlesTitle": "Cómo trabajo",
     "principles": [
       {
+        "tag": "Trato",
         "title": "Hablas con quien construye",
-        "body": "Sin comerciales ni capas intermedias. Las decisiones se toman con quien las va a programar."
+        "body": "Sin comerciales ni capas intermedias. Las decisiones se toman con quien las va a programar.",
+        "practice": [
+          "En persona en Ibiza y Formentera",
+          "En remoto, en toda España y fuera"
+        ]
       },
       {
+        "tag": "Pruebas",
         "title": "Pruebas antes que promesas",
-        "body": "Prefiero enseñarte algo funcionando que prometértelo. Este propio portfolio está construido así."
+        "body": "Prefiero enseñarte algo funcionando que prometértelo. Este propio portfolio está construido así.",
+        "practice": [
+          "Esta web: API en Rust, servicio en Python",
+          "Datos de GitHub en directo"
+        ]
       },
       {
+        "tag": "Seguridad",
         "title": "Seguridad como oficio",
-        "body": "No es un extra al final: está en el modelo de datos, en el servidor y en cómo se despliega."
+        "body": "No es un extra al final: está en el modelo de datos, en el servidor y en cómo se despliega.",
+        "practice": [
+          "Permisos en el servidor",
+          "Límites por visitante",
+          "Cabeceras revisadas"
+        ]
       },
       {
+        "tag": "Claridad",
         "title": "Claridad en lo que no sé",
-        "body": "Si algo no depende de mí o no es buena idea, te lo digo antes de que cueste dinero."
+        "body": "Si algo no depende de mí o no es buena idea, te lo digo antes de que cueste dinero.",
+        "practice": [
+          "Propuesta por escrito antes de empezar",
+          "Qué incluye, plazos y precio"
+        ]
       }
     ],
     "stack": {
       "title": "Herramientas.",
       "lead": "Elijo la tecnología según el problema. Estas son las que uso en proyectos reales en producción.",
-      "groups": [
-        {
-          "group": "Interfaz",
-          "items": "Nuxt, Vue, TypeScript, Tailwind CSS"
-        },
-        {
-          "group": "Servidor",
-          "items": "Rust (Axum), Python (FastAPI), C / C++"
-        },
-        {
-          "group": "Datos",
-          "items": "PostgreSQL, Redis"
-        },
-        {
-          "group": "IA",
-          "items": "Modelos de lenguaje, WhatsApp Business API, flujos con SSE"
-        },
-        {
-          "group": "Infraestructura",
-          "items": "Docker, Coolify, despliegue continuo"
-        },
-        {
-          "group": "Seguridad",
-          "items": "Pentesting, red teaming, revisión de código"
-        }
-      ]
+      "here": "Funciona en esta web"
     },
     "clients": "Clientes con los que he trabajado",
     "cv": "Ver mi CV (PDF)",
@@ -608,7 +604,8 @@
       "open": "Ver el certificado {name}",
       "docAlt": "Certificado de {name}, emitido por {issuer}",
       "close": "Cerrar"
-    }
+    },
+    "practice": "En la práctica"
   },
   "contactPage": {
     "lead": "Cuéntame qué haces y qué te gustaría tener. Te respondo yo, personalmente, y si encaja hablamos para concretarlo.",
