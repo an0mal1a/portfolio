@@ -21,7 +21,7 @@ docker-compose*.yml  Local and production stacks (Coolify)
 - **Nuxt 4** (`app/` directory layout, Nitro server), **Vue 3**, **TypeScript strict**.
 - **TailwindCSS 4** via `@tailwindcss/vite`; design tokens are CSS variables in `app/assets/css/main.css` (`@theme`).
 - **Lucide** icons through `@lucide/vue` only. No other icon sets, no emoji as icons.
-- Supporting modules: `@nuxtjs/i18n`, `@nuxt/image`, `@nuxtjs/sitemap`, `@nuxtjs/robots`, `nuxt-schema-org`, `lenis` (smooth scroll). The signature motion (the stage entrance in `HomeHero.vue`, the Vestta screen turning in perspective, the contribution graph lighting up, the security sheet checking each header, `v-reveal` on section headings) is hand-written with WAAPI, `requestAnimationFrame`, `IntersectionObserver` and CSS variables; `gsap` is installed but unused, so reach for it only when a sequence truly needs a timeline.
+- Supporting modules: `@nuxtjs/i18n`, `@nuxt/image`, `@nuxtjs/sitemap`, `@nuxtjs/robots`, `nuxt-schema-org`, `lenis` (smooth scroll). The signature motion (the stage entrance in `HomeHero.vue`, the Vestta tour walking its chapters, recordings playing in their windows on hover, the contribution graph lighting up, the security check reading each header, `v-reveal` on section headings) is hand-written with WAAPI, `requestAnimationFrame`, `IntersectionObserver` and CSS variables; `gsap` is installed but unused, so reach for it only when a sequence truly needs a timeline.
 - Package manager: **npm** (the Dockerfile runs `npm ci`). npm 12 blocks install scripts: approve new ones with `npm install-scripts approve <pkg>`; never disable the policy globally.
 
 ## Commands

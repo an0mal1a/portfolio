@@ -18,6 +18,9 @@ colors:
   on-tally: "#0c0b0a"
   error: "#f4a08d"
   screen-paper: "#f4f3f0"
+  ultra: "#5263e8"
+  oxide: "#b8644d"
+  paper: "#f1eee6"
 typography:
   display:
     fontFamily: "Gantari, Gantari Fallback, ui-sans-serif, system-ui, sans-serif"
@@ -69,6 +72,12 @@ typography:
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.65
+  register:
+    fontFamily: "Azeret Mono, Azeret Fallback, ui-monospace, monospace"
+    fontSize: "0.6875rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "0.18em"
 rounded:
   check: "0.375rem"
   field: "0.75rem"
@@ -124,6 +133,11 @@ components:
   screen:
     backgroundColor: "{colors.screen-paper}"
     rounded: "{rounded.screen}"
+  tag:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ground}"
+    rounded: "0"
+    padding: "0.4375rem 0.375rem 0.375rem 0.5625rem"
 ---
 
 # Design System: Pablo Diez
@@ -134,9 +148,9 @@ components:
 
 One independent builder presents his own work on a dark stage. The ground is warm film black, the type is a warm off-white, and the only colour in the room is a single red-orange tally light that means "act here" or "this is live". Shipped products walk on as real recordings playing on screens, never as illustrations or mockups. Depth comes from light: a warm key light on the portrait, screens glowing on black with a soft floor reflection, raised panels that catch a hairline of light along their top edge.
 
-Density is low and air is generous: one idea per section, one heading size for every story beat, large centred or split compositions rather than grids of tiles. Type does the heavy lifting: a heavy, tight geometric grotesk (Gantari) set big, with a quiet body below it. The system refuses the dark-dev-portfolio template (glass cards, stack-logo walls, gradient text, terminal theatre) and the cold luxury agency.
+The stage's paperwork is the owner's own brandboard (approved system change, 2026-12-07, after the owner found the minimal ruled rows "too Awwwards"): every section that lists work, services, protections, principles, tools or years is a **spec sheet**. Cells sit between a strong top and bottom rule with crop marks on two corners, divided by hairlines; each opens with a register line (a solid colour tag in mono capitals, a rule, a meta) and closes with spec rows; inside, real work plays in a browser window. Air stays generous: one idea per section and one heading size for every story beat. Type does the heavy lifting: a heavy, tight geometric grotesk (Gantari) set big, with a quiet body below it. The system refuses the dark-dev-portfolio template (glass cards, stack-logo walls, gradient text, terminal theatre) and the cold luxury agency.
 
-Motion is choreographed and earned: the stage entrance ("Mezcla"), the Vestta screen that turns towards the visitor, headings that rise in once, a contribution graph that lights up column by column. Everything renders its final state without JavaScript and under reduced motion.
+Motion is choreographed and earned: the stage entrance ("Mezcla"), the Vestta tour walking its chapters, real work that plays in its window when the pointer rests on it, headings that rise in once, a contribution graph that lights up column by column. Everything renders its final state without JavaScript and under reduced motion.
 
 **Key Characteristics:**
 - Warm film-black ground (no pure black, no cool greys); ink and greys share one warm hue.
@@ -144,7 +158,9 @@ Motion is choreographed and earned: the stage entrance ("Mezcla"), the Vestta sc
 - Gantari everywhere; Azeret Mono only for literal machine text.
 - Fully rounded pills for every control; softly rounded screens and panels.
 - Real product recordings on "screens"; one portrait under a key light.
-- Hairline rules divide content; there are no card grids. The one exception is the About certificates, which the owner asked for as cards (2026-12-06): each carries its own real document, so no two read alike.
+- Lists are spec sheets: cells ruled by hairlines between strong rules, opened by a register tag and closed by spec rows; never floating tiles. The one card grid is the About certificates, which the owner asked for (2026-12-06): each carries its own real document, so no two read alike.
+- Four brandboard tag colours (tally, ultramarine, oxide, paper) live only in register tags and the colophon slips.
+- Real work sits in a browser window: address pill, live status, the recording plays while a fine pointer rests on its cell.
 
 ## Colors
 
@@ -155,7 +171,7 @@ A warm monochrome stage with one signal colour.
 
 ### Neutral
 - **Film Black** (`ground`): the stage. Page background, header when solid, mobile sheet.
-- **Raised Black** (`raise`): one step up. Panels (security sheet, contact form, service process, lab system panel, about stack, the English-content note) and the project-figure fallback.
+- **Raised Black** (`raise`): one step up. Panels (the security live check, contact form, service process, lab system panel, the English-content note), the repair steps, the certificate cards and the project-figure fallback.
 - **Raised Black Hover** (`raise-2`): inline code backgrounds in case prose; hover on raised surfaces.
 - **Warm Ink** (`ink`): headings, primary text, active nav, selected chips, checked boxes, focus outline, the brand lockup (16.4:1 on ground).
 - **Warm Ink 2** (`ink-2`): body copy, leads, secondary links, pitch text (12.0:1).
@@ -165,11 +181,18 @@ A warm monochrome stage with one signal colour.
 - **Ink Wash** (`ink-wash`, hover `ink-wash-hover`): the fill of every quiet round control: ghost pill, rail arrows, service row chevron, FAQ toggle.
 - **Screen Paper** (`screen-paper`): the light letterbox behind product recordings while they load.
 
+### Brandboard tags
+The brand kit's palette, used only as the solid fill of register tags and the three colophon slips; never text colour, borders, icons or fills of anything else.
+- **Ultramarine** (`ultra`, `#5263E8`): white text on it (4.9:1).
+- **Oxide** (`oxide`, `#B8644D`): ground text on it (4.6:1).
+- **Warm Paper** (`paper`, `#F1EEE6`): ground text on it.
+- **Signal Orange** is `tally` itself, with `on-tally` text. **Outline** tags (`tag-line`) are transparent with a 1px `line-strong` inset and `ink-2` text: the quiet default for bench tools, tool groups and chapter times.
+
 ### Semantic
 - **Warm Error** (`error`): field errors, failed sends, degraded/down status dots, missing security headers. Warm so it belongs, pale so it never passes for the action colour (9.6:1).
 
 ### Named Rules
-**The One Tally Rule.** Tally marks exactly two things: the primary action and live data. Never a heading, an icon, a border, a hover tint, a highlight or decoration. If a screen shows tally on something that is neither, it is wrong.
+**The One Tally Rule.** Tally marks exactly two things: the primary action and live data (status dots, "En producción" in a window bar, a tool that runs this site, received headers). Never a heading, an icon, a border, a hover tint or a highlight. The one sanctioned exception is the brandboard: tally is one of the four register tag fills and the first colophon slip, always beside its sister colours, never alone as an accent.
 
 **The Faint Is Not Text Rule.** `faint` (about 2.5:1) is for marks only. Any readable text uses `mute` or brighter.
 
@@ -189,23 +212,25 @@ A warm monochrome stage with one signal colour.
 - **Lead** (400, `clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem)`, 1.5, `ink-2`): the paragraph under a section heading, 44-60ch.
 - **Body** (400, 1.0625rem, 1.55): prose, 44-64ch.
 - **Label** (600, 0.875rem): form labels, footer column titles, meta and readouts (meta at 400 in `mute`).
-- **Mono** (400-500, 0.8125rem, 1.65): literal HTTP header lines and the response line in the security sheet; inline `code` in case-study prose.
+- **Mono** (400-500, 0.8125rem, 1.65): literal HTTP header lines and the response line in the security live check; inline `code` in case-study prose.
+- **Register** (Azeret Mono 600, 0.6875rem, 0.18em tracking, capitals): the brandboard register only: tags, spec labels (500, 0.16em, `mute`), the meta at the end of a register line and the colophon line (0.28em).
 
 All headings get `text-wrap: balance`; paragraphs `text-wrap: pretty`. Numbers in data, meta and limits use tabular figures.
 
 ### Named Rules
-**The Literal Mono Rule.** Azeret Mono appears only where the text is literally machine text (an HTTP header line, a response line, inline code). Never as a "technical" costume for labels, numbers, nav or captions.
+**The Literal Mono Rule.** Azeret Mono appears where the text is literally machine text (an HTTP header line, a response line, inline code) and in the brandboard register (tags, spec labels, register meta, colophon). Never in nav, buttons, headings, body, captions or numbers outside the register.
 
-**The No Label-Above Rule.** Headings stand alone. No eyebrow, kicker, overline or section number above them, and no uppercase tracked labels anywhere.
+**The No Label-Above Rule.** Section headings (h1, h2) stand alone: no eyebrow, kicker, overline or section number above them. Inside a spec sheet, each cell opens with its register line above its own heading, as on the brandboard; uppercase tracked text lives only in that register.
 
 ## Layout
 
 - **Container:** `container-x`, max 90rem, side padding `--gutter` (`clamp(1rem, 5vw, 5rem)`), giving 16px on a 390px phone.
 - **Section rhythm:** every section opens with `padding-top: var(--section)` (`clamp(6rem, 3.5rem + 9vw, 11.25rem)`). The contact close also carries it at the bottom.
 - **Header:** fixed; `--header-h` (`clamp(4.25rem, 3.6rem + 1.6vw, 5.5rem)`) when solid. Anchors scroll with `scroll-padding-top: header + 1rem`.
-- **Compositions:** centred heading + lead for the stage, work and security; asymmetric splits otherwise (5fr / 7fr for Vestta, contact and the footer; 7fr / 5fr for page intros and the built-daily head; 4fr / 8fr for FAQ). Splits collapse to one column below 64rem.
-- **Lists as rows:** services, FAQs, "included", security headers and footer bottom are full-width rows separated by hairlines, not tiles. Where columns are used (for-whom, process steps, Vestta facts), each item hangs from a top hairline.
-- **Overflow on purpose:** the Vestta screen runs past the right edge (`margin-right: calc(-1 * gutter - 18vw)`); the work rail scrolls horizontally with scroll-snap (items `min(45rem, 82vw)`, 86vw on phones) and scroll padding equal to the gutter.
+- **Compositions:** centred heading + lead for the stage and work; every other home and About section opens with its heading and lead split 7fr / 5fr (also page intros and the built-daily head); 5fr / 7fr for contact and the footer; 4fr / 8fr for FAQ. Splits collapse to one column below 64rem.
+- **Sheets:** the section's cells sit between two `line-strong` rules (top and bottom) with crop marks outside two corners (hidden at 40rem and below); cells are divided by `line` hairlines, outer cells flush with the container edge, inner padding `clamp(1.25rem, 3vw, 3rem)`. Columns: 2 for services and principles, 3 for tools and the bench, 4 for protections and Vestta chapters; each steps down to 2 then 1.
+- **Lists as rows:** FAQs, "included", security headers, spec rows and footer bottom are full-width rows separated by hairlines.
+- **Overflow on purpose:** the work rail scrolls horizontally with scroll-snap (items `min(45rem, 82vw)`, 86vw on phones) and scroll padding equal to the gutter.
 - **Breakpoints in use:** 35rem, 40rem, 48rem, 56rem, 64rem (`lg`, the desktop switch for nav and splits), 72rem. Extra Tailwind breakpoints `xs` 24rem and `3xl` 112rem exist.
 - Verify at 390px and 1440px. No horizontal page scroll; only the rail and the contribution graph scroll sideways, inside themselves.
 
@@ -271,17 +296,30 @@ Full-height (`max(100svh, 40rem)`), the portrait covering the stage from the top
 ### Issuer marks (hero foot)
 Hack4u, Mastermind and Rustlang en Español in the site's ink under the hero actions, at 0.6 opacity, full on hover; one link to the certificates on About. Wide screens show the marks alone; phones add a hairline and "Formación certificada", which goes on phones shorter than 45rem. They never outweigh the two actions (owner decision, 2026-11-24, confirmed 2026-12-06 after trying the client marks there). The same marks sum up the certificates in the About training table.
 
-### Vestta chapters (home)
-The flagship told in four chapters, each a stretch of the real tour recording (`STRETCH` in `VesttaFeature.vue`). Wide screens: copy and chapters on the left, the screen sticky on the right, bleeding past the edge and turning from 30 to 12 degrees as it arrives. Phones: the screen sticks under the header on a ground floor and stands up from a 38 degree tilt and 40% brightness; the chapters pass beneath it. The chapter being read plays its stretch on a loop and fills its hairline rule in ink as it runs; pressing a chapter plays it at once. Without JS every chapter is readable and the recording loops whole.
+### Sheet primitives (`components/sheet/`)
+- **Register line** (`SheetReg`): a tag (`tag` + `tag-tally|ultra|oxide|paper|line`, mapped through `TAG_CLASS` in `app/utils/sheet.ts` so Tailwind sees the literal classes), a 1px `line-strong` rule that fills the row, and an optional meta in the register style. It opens every cell.
+- **Spec rows** (`SheetSpec`): a `<dl>` whose rows share one label column as wide as the longest label (subgrid); labels in the register style, values in 0.9375rem `ink`; several values are joined by a `faint` slash (read as commas) and may wrap between values.
+- **Window** (`SheetWindow`): real work in a browser window: a `#1b1916` bar with the address in a pill (Lucide lock) and a live status with a tally dot, then the still at 16:10. The recording is fetched on the first `pointerenter` of the closest `[data-window-host]` and plays while the pointer rests there (fine pointers only, never under reduced motion); a parent that drives its own recording (Vestta) passes it through the slot.
+- **Colophon** (`SheetColophon`): three skewed slips (tally, ultramarine, oxide), a rule and "Ideas into systems." in the register at 0.28em. Once per page, at the end of the page's main sheet (home services, About certificates); decorative, `aria-hidden`.
+- **Crop marks** (`crop-marks` utility): two 0.875rem corner marks in `ink-2`, 1.25rem outside the top-left and bottom-right corners of a sheet.
+
+### Vestta sheet (home)
+The flagship as a product sheet: the real tour plays in a window (8fr) beside its register line (oxide "SaaS", meta vestta.io), spec rows (what, modules, what it connects, security, since) and the case and live links (4fr). Below, the tour's four chapters are cells: a time tag (`tag-line`, `tag-paper` while playing), a 700 title that is a toggle button covering the cell and its line. The recording walks through the chapters' stretches (`STRETCH` in `VesttaFeature.vue`) and fills the playing chapter's top rule in ink; pressing a cell jumps there. Without JS the chapters read as a list and the poster stays.
 
 ### Story (About)
-"Cómo llegué hasta aquí", one chapter per year: the year large in mute (ink once reached), a 700 title and the body in ink-2, all hanging from a 1px course on the left with a dot per year. The course fills in ink to the chapter being read. Text in `app/content/story.ts`, true facts only; without JS or motion the course is lit whole.
+"Cómo llegué hasta aquí" as a builder's log inside a sheet: one entry per year hanging from a 1px course on the left with a dot per year. Each entry: the year at 740 and up to 4.25rem in mute (ink once reached), a register tag for what the year was about (tones run from outline in 2022 to tally for "Ahora"), a 720 title, the body in ink-2, then what the year left behind as spec rows, and the window of the work it shipped (vestta.io in 2025, Tierras de Ibiza in 2026) beside them from 72rem. The course fills in ink to the entry being read. Text in `app/content/story.ts`, true facts only; without JS or motion the course is lit whole.
+
+### Principles (About)
+"Cómo trabajo": four cells, two to a row from 56rem: register tag, a Lucide icon at stroke 1 (3.5rem) hanging beside the 720 title and its body, then one "En la práctica" spec row of facts the site can back.
+
+### Tools (About)
+"Herramientas.": six groups in a 3-column sheet (2 at 48rem, 1 on phones). Each: outline tag with the group's name and its count as meta, a Lucide icon at stroke 1, then the tools as hairline rows: name at 650, where it is used in mute when there is a place to point at, and a tally dot on the ones that run this site (`here` in `app/content/tools.ts`), explained by a legend under the sheet.
 
 ### Training table (About)
-A real `<table>` of three rows (degree, internship, certificates summed up with the issuers' marks), hairline rules, no fill: Lucide icon at 1.5 stroke, name at 700 with its detail in mute, place in ink-2, dates right-aligned. Phones fold each row into icon, text, then place and dates on one line.
+A real `<table>` of three rows (degree, internship, certificates summed up with the issuers' marks) between strong rules with crop marks: Lucide icon at 1.5 stroke (2.25rem), name at 700 with its detail in mute, place in ink-2, dates as an outline tag right-aligned. Phones fold each row into icon, text, then place and dates on one line.
 
 ### Certificates (About)
-The issuer's real document (`--radius-screen`, dimmed to 0.86, full light on hover). Introducción al Hacking leads at 7/5 with what it covered and the owner's note at 600 (owner decision, 2026-12-06). The rest follow newest first as cards, three to a row from 64rem and two from 48rem: `raise` fill, the document flush on top at 16:10, name, issuer · date · hours, the note clamped to three lines and the verify link. On a fine pointer a card leans up to 3-4 degrees towards the pointer and catches a soft light. Phones show compact rows with the document as a thumbnail. Hack4u's 3:2 documents are shown whole on black. Any document opens in a full-screen `<dialog>` with the full text beside it (below on phones); without JS the link opens the image.
+The issuer's real document (`--radius-screen`, dimmed to 0.86, full light on hover). Introducción al Hacking leads at 7/5 with what it covered and the owner's note at 600 (owner decision, 2026-12-06). The rest follow newest first as cards, three to a row from 64rem and two from 48rem: `raise` fill, the document flush on top at 16:10, a register line with the issuer's tag (Hack4u ultramarine, Mastermind paper, Rustlang oxide) and the year, name, date · hours, the note clamped to three lines and the verify link. The featured document carries the same register line. On a fine pointer a card leans up to 3-4 degrees towards the pointer and catches a soft light. Phones show compact rows with the document as a thumbnail. Hack4u's 3:2 documents are shown whole on black. Any document opens in a full-screen `<dialog>` with the full text beside it (below on phones); without JS the link opens the image.
 
 ### Client stage (About)
 Logo centred over a still of the client's own site, defocused (blur 7px) and dimmed to 0.36; under a mouse the logo leaves, the still sharpens and the recording plays. Name bottom left, public address bottom right; an unpublished site shows the name only. Clients without a recording are ruled rows: ink-tone logo, name, address.
@@ -292,11 +330,11 @@ Set in one ink tone on transparent, about 2rem tall, beside the client's name (h
 ### Project cover
 A project with no interface to record gets one sober still in the site's light (film black, warm key, at most one tally point): `frontend/public/covers`. Never a stock image, never hacker theatre.
 
-### Services index (home)
-"Del código al destornillador." Every service built on a screen is one ruled row leading to its landing: name at title scale, pitch in ink-2, what it includes in mute, a chevron. On a fine pointer the row under it takes the light (the others drop to 50%), its name steps in 0.5rem and a still of real work of that kind lights up beside it (64rem and up). Phones show plain rows.
+### Services sheet (home)
+"Del código al destornillador." The four services built on a screen are cells, two to a row from 64rem, each leading to its landing (the name is the link; its `::after` covers the cell): register line with the service's tag colour (Web tally, Software ultramarine, CRM oxide, IA paper) and its note as meta, the name at title scale, the pitch, the window of a real product of that kind (`SHEETS` in `app/content/services.ts`), spec rows and "Ver el servicio". The sheet closes with the colophon after the bench.
 
 ### Workshop (home, repair landing)
-"Fuera de la pantalla.": computers, phones and 3D printing in three columns (rows with the icon beside them on phones), each a Lucide icon at 1.5 stroke, a 700 name and one line; the icons draw themselves in once when the block comes into view. On `/informatico-ibiza`, which has no recording to show, the same three sit in a panel beside the h1.
+"Fuera de la pantalla." on the home: computers, phones and 3D printing as a 3-column bench under a strong rule, each with an outline tag, a Lucide icon at stroke 1 (4rem) drawn in once when the bench comes into view, a 720 name, one line and spec rows (what gets repaired, upgraded, built). Below, how a repair goes as four raised chevron stops with icons (one column of raised rows on phones). On `/informatico-ibiza`, which has no recording to show, the same three sit in a panel beside the h1.
 
 ### Project premiere (case page)
 Centred page h1, tagline and actions; then the recording starts at 70% width and grows to the edges (cap 106rem) as it rises under the header, held there for 28svh (64rem and up; phones grow from 90%, reduced motion shows it static). Facts follow as one row of ruled columns. The case reads in chapters (its h2s) with a sticky index whose current chapter is `ink`; lists become hairline rows and a blockquote is set large at 700. The next project waits at the end as a huge name beside its screen, turned 16 degrees, which faces you on hover. Opening a project from the grid or from that link grows its screen into place (`view-transition-name: project-screen`).
@@ -304,8 +342,8 @@ Centred page h1, tagline and actions; then the recording starts at 70% width and
 ### Repository explorer (lab)
 Language chips, search and sort in one row over the list. Each row is a repository with its name, description, language, stars and forks and a line on a shared year axis from creation to last push: 50% ink, full ink when it moved in the last 60 days. Repositories kept off the site are listed in `app/content/repos.ts`.
 
-### Security sheet
-A panel whose header is the literal response line in mono (`HTTP 200 · impablo.dev`) and whose rows are literal header lines in mono with a plain-language explanation beside them. Each row's dot: `ink-2` configured (server render), `faint` pending, `tally` received, `error` missing.
+### Security sheet (home)
+"Lo que no se ve también está hecho." told from the client's side (owner decision, 2026-12-07: the literal header rules were the wrong hook): four cells (forms, access, server, audit), each with its tag, a Lucide icon at stroke 1, a 720 title in plain words, its body and spec rows saying where it already works (the contact form's 3 per minute, Vestta's access rules, the API's 120 per minute, the Hack4u training and the Ayuntamiento audit). The live proof stays folded under it as one raised line ("Compruébalo en esta web", the count, a toggle): it opens into the literal response line and header lines in mono with a plain-language explanation beside each. Each row's dot: `ink-2` configured (server render), `tally` received, `error` missing. Without JS the `<details>` still opens.
 
 ### Contribution graph
 A year of GitHub contributions as 10px cells: five steps of ink wash (6%, 20%, 38%, 62%, full ink), today in tally. Pointing at a day rings it and floats an `ink` label with its count and date, as on GitHub; a less/more legend sits below. In the lab, the weekday and month bars under it are toggles: the picked one is full ink, every other day drops to 22%, and the sentence under the graph is rewritten.
@@ -317,28 +355,30 @@ A year of GitHub contributions as 10px cells: five steps of ink wash (6%, 20%, 3
 - **Eases:** `--ease-out-expo` for movement, `--ease-out-quart` for colour and opacity, `--ease-in-out-expo` for the stage settle.
 - **Stage entrance "Mezcla":** headline words rise from 118% (75ms stagger), the headline settles from large-and-centred into place while the portrait rises out of black (opacity 0 to 1 together with brightness from 15%, 1.9s; the owner found brightness alone too abrupt), then lead and actions arrive out of 8px blur, then the nav. A pre-paint flag holds the start pose only when JS runs and motion is allowed; a CSS failsafe reveals everything at 2.8s; if hydration lands after 2.6s the entrance is skipped.
 - **v-reveal:** headings and leads rise 1.75rem out of a 6px blur once, staggered 110ms, and only when they start below the fold.
-- **Scroll-driven:** the Vestta screen turns from 30 to 12 degrees as it arrives (64rem and up) or stands up from 38 degrees (phones); the About story's course fills to the chapter being read.
-- **Once:** the workshop icons draw their strokes in (1.6s, 160ms stagger).
-- **Pointer:** certificate cards lean towards a fine pointer and catch its light; service rows dim around the one under the pointer.
+- **Scroll-driven:** the About story's course fills to the entry being read.
+- **Playback:** the Vestta tour walks its chapters and fills the playing chapter's rule in ink.
+- **Once:** the bench icons draw their strokes in (1.6s, 160ms stagger).
+- **Pointer:** a cell with a window plays its recording while a fine pointer rests on it (the still crossfades into the video in 0.4s); certificate cards lean towards a fine pointer and catch its light.
 - **Reduced motion:** every transition and animation collapses to its final state; videos stay on posters; graphs and sheets render whole.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep tally for the primary action and live data only (status dots, today's graph cell, received security headers, lab sync progress).
+- **Do** keep tally for the primary action and live data only (status dots, today's graph cell, received security headers, lab sync progress), plus its place among the four brandboard tag colours.
+- **Do** build lists as spec sheets: register line, content, spec rows, real work in a window.
 - **Do** set every readable text in `ink`, `ink-2` or `mute`; keep `faint` for non-text marks.
 - **Do** use one heading size per level (`h-section` for home beats, `h-page` for page h1s, `h-sub` inside pages) and let the heading stand alone.
 - **Do** show real material: product recordings from `public/media` (AV1 + H.264 + poster), real API data, the real portrait.
-- **Do** separate content with hairline rows and top rules; use at most one raised panel per section.
+- **Do** separate content with hairline rows and strong sheet rules; use at most one raised panel per section.
 - **Do** make every control a pill, with Lucide icons (`@lucide/vue`) only.
 - **Do** render the final state on the server, without JS and under reduced motion; hold animations back only for content that starts below the fold.
 
 ### Don't:
 - **Don't** use tally on headings, icons, borders, hovers or decoration.
-- **Don't** put eyebrows, kickers, overlines, section numbers or uppercase tracked labels above or beside headings.
+- **Don't** put eyebrows, kickers, overlines or section numbers above section headings; uppercase tracked text belongs to the register (tags, spec labels, meta, colophon) only.
 - **Don't** use gradient text, glass or backdrop blur, coloured glows, or decorative borders around containers.
-- **Don't** build identical card grids or a hero-metric template (big number, small label, repeated).
-- **Don't** use Azeret Mono outside literal machine text.
+- **Don't** build floating card grids or a hero-metric template (big number, small label, repeated); don't fall back to bare minimal rows where a sheet with real work belongs.
+- **Don't** use Azeret Mono outside literal machine text and the register.
 - **Don't** use pure black or cool greys; the neutrals are all warm.
 - **Don't** stretch, rotate, outline, shadow or apply custom colours to the P mark.
 - **Don't** use hacker theatre (green terminals, glitch, matrix), illustrations of products, or stock imagery.
