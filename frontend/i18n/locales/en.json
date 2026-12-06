@@ -236,7 +236,7 @@
   },
   "security": {
     "title": "What you cannot see is done too.",
-    "lead": "I come from offensive security: before building systems I learned how they break. This is the response your browser just received from this site. Each line is a protection, next to what it means for you.",
+    "lead": "I come from offensive security: before building systems I learnt how they break. This is what everything I build ships with, and where you can see it working.",
     "checked": "{n} of {total} checked",
     "failed": "Your browser could not run the check.",
     "missing": "Not received",
@@ -249,18 +249,91 @@
       "x-frame-options": "Nobody can embed this site inside another to trick you.",
       "content-security-policy": "It cannot be framed, load plugins or change its base address."
     },
-    "limits": {
-      "contact": {
-        "value": "3 per minute",
-        "body": "Messages the contact form accepts from one connection, behind a captcha you will rarely see."
-      },
-      "api": {
-        "value": "120 per minute",
-        "body": "Requests the API accepts per visitor. The rest wait their turn."
-      }
-    },
     "evidence": "Security case study: Nightmare Framework",
-    "configured": "{total} protections configured"
+    "configured": "{total} protections configured",
+    "cells": [
+      {
+        "tag": "Forms",
+        "title": "Messages from people, not bots.",
+        "body": "A captcha you will hardly ever see and a limit on messages per connection, so what reaches you comes from real clients.",
+        "spec": [
+          {
+            "k": "Limit",
+            "v": [
+              "3 messages per minute"
+            ]
+          },
+          {
+            "k": "Where",
+            "v": [
+              "This site's contact form"
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Access",
+        "title": "Everyone sees only their own.",
+        "body": "Per-company permissions decided on the server, protected sessions and two-factor sign-in. Every operation is traced.",
+        "spec": [
+          {
+            "k": "Where",
+            "v": [
+              "Vestta CRM"
+            ]
+          },
+          {
+            "k": "Includes",
+            "v": [
+              "Permissions",
+              "Sessions",
+              "Two-factor"
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Server",
+        "title": "It holds when someone pushes.",
+        "body": "Every public endpoint takes a set number of requests per visitor; the rest wait their turn and the site stays up.",
+        "spec": [
+          {
+            "k": "Limit",
+            "v": [
+              "120 requests per minute"
+            ]
+          },
+          {
+            "k": "Where",
+            "v": [
+              "This site's API"
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Audit",
+        "title": "Checked by someone who knows how to attack it.",
+        "body": "Before a system goes into real use I review its security looking for what an attacker would look for.",
+        "spec": [
+          {
+            "k": "Training",
+            "v": [
+              "Introduction to Hacking, Hack4u"
+            ]
+          },
+          {
+            "k": "Internship",
+            "v": [
+              "Audit of Ibiza Town Council's Windows machines"
+            ]
+          }
+        ]
+      }
+    ],
+    "liveTitle": "Check it on this site",
+    "liveShow": "Show the headers",
+    "liveLead": "The security headers your browser just received when it opened this page, and what each one means."
   },
   "contact": {
     "title": "Tell me about your project.",

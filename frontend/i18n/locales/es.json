@@ -236,7 +236,7 @@
   },
   "security": {
     "title": "Lo que no se ve también está hecho.",
-    "lead": "Vengo de la seguridad ofensiva: antes de construir sistemas aprendí cómo se rompen. Esta es la respuesta que tu navegador acaba de recibir de esta web. Cada línea es una protección, junto a lo que significa para ti.",
+    "lead": "Vengo de la seguridad ofensiva: antes de construir sistemas aprendí cómo se rompen. Esto es lo que lleva de serie lo que construyo, y dónde lo puedes ver funcionando.",
     "checked": "{n} de {total} comprobadas",
     "failed": "No se ha podido comprobar desde tu navegador.",
     "missing": "No recibida",
@@ -249,18 +249,91 @@
       "x-frame-options": "Nadie puede incrustar esta web dentro de otra para engañarte.",
       "content-security-policy": "No se puede enmarcar, cargar plugins ni cambiar su dirección base."
     },
-    "limits": {
-      "contact": {
-        "value": "3 por minuto",
-        "body": "Mensajes que acepta el formulario desde una misma conexión, con un captcha que casi nunca verás."
-      },
-      "api": {
-        "value": "120 por minuto",
-        "body": "Peticiones que acepta la API por visitante. El resto espera su turno."
-      }
-    },
     "evidence": "Caso de seguridad: Nightmare Framework",
-    "configured": "{total} protecciones configuradas"
+    "configured": "{total} protecciones configuradas",
+    "cells": [
+      {
+        "tag": "Formularios",
+        "title": "Mensajes de personas, no de bots.",
+        "body": "Un captcha que casi nunca verás y un límite de mensajes por conexión, para que lo que te llega sea de clientes de verdad.",
+        "spec": [
+          {
+            "k": "Límite",
+            "v": [
+              "3 mensajes por minuto"
+            ]
+          },
+          {
+            "k": "Dónde",
+            "v": [
+              "El formulario de esta web"
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Accesos",
+        "title": "Cada uno ve solo lo suyo.",
+        "body": "Permisos por empresa decididos en el servidor, sesiones protegidas y segundo factor. Cada operación queda trazada.",
+        "spec": [
+          {
+            "k": "Dónde",
+            "v": [
+              "Vestta CRM"
+            ]
+          },
+          {
+            "k": "Incluye",
+            "v": [
+              "Permisos",
+              "Sesiones",
+              "Segundo factor"
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Servidor",
+        "title": "Aguanta aunque la fuercen.",
+        "body": "Cada punto público acepta un número de peticiones por visitante; el resto espera su turno y la web sigue en pie.",
+        "spec": [
+          {
+            "k": "Límite",
+            "v": [
+              "120 peticiones por minuto"
+            ]
+          },
+          {
+            "k": "Dónde",
+            "v": [
+              "La API de esta web"
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "Auditoría",
+        "title": "Revisado por quien sabe atacarlo.",
+        "body": "Antes de abrir un sistema al uso real reviso su seguridad buscando lo que buscaría un atacante.",
+        "spec": [
+          {
+            "k": "Formación",
+            "v": [
+              "Introducción al Hacking, Hack4u"
+            ]
+          },
+          {
+            "k": "Prácticas",
+            "v": [
+              "Auditoría de los equipos Windows del Ayuntamiento de Eivissa"
+            ]
+          }
+        ]
+      }
+    ],
+    "liveTitle": "Compruébalo en esta web",
+    "liveShow": "Ver las cabeceras",
+    "liveLead": "Las cabeceras de seguridad que tu navegador acaba de recibir al abrir esta página, y lo que significa cada una."
   },
   "contact": {
     "title": "Cuéntame tu proyecto.",
