@@ -228,6 +228,7 @@
       "web": "A website",
       "software": "Custom software",
       "automation": "AI automation",
+      "repair": "Repair or 3D printing",
       "other": "Something else"
     },
     "name": "Name",

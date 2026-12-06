@@ -107,6 +107,7 @@ export default defineNuxtConfig({
       'custom-software': { es: '/desarrollo-software-a-medida', en: '/custom-software-development' },
       'custom-crm': { es: '/crm-a-medida', en: '/custom-crm' },
       'ai-automation': { es: '/automatizacion-ia', en: '/ai-automation' },
+      'it-support': { es: '/informatico-ibiza', en: '/computer-repair-ibiza' },
       'projects/index': { es: '/proyectos', en: '/work' },
       'projects/[slug]': { es: '/proyectos/[slug]', en: '/work/[slug]' },
       'lab': { es: '/laboratorio', en: '/lab' },

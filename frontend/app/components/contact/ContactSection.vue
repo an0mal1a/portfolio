@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { Clock, Languages, MapPin, Phone } from '@lucide/vue'
 import { PHONE } from '~/content/profiles'
+import type { ContactKind } from '~/content/services'
 
 /** The close of every page: the invitation on the left, the form on a raised panel. */
-const props = withDefaults(defineProps<{ title?: string, lead?: string, as?: 'h1' | 'h2' }>(), { title: undefined, lead: undefined, as: 'h2' })
+const props = withDefaults(defineProps<{ title?: string, lead?: string, as?: 'h1' | 'h2', kind?: ContactKind }>(), { title: undefined, lead: undefined, as: 'h2', kind: undefined })
 const { t } = useI18n()
 const onCall = () => trackEvent('phone_click')
 </script>
@@ -24,7 +25,7 @@ const onCall = () => trackEvent('phone_click')
       </ul>
     </div>
     <div class="panel form-panel">
-      <ContactForm />
+      <ContactForm :kind="props.kind" />
     </div>
   </section>
 </template>

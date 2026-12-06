@@ -10,6 +10,7 @@ The site, including the case studies, is in Spanish (default) and English (/en).
 - After launch: monthly maintenance and changes on demand.
 - Pricing: a written proposal with scope, timeline and price after a first conversation; no published price list.
 - Websites are coded by hand with Nuxt (Vue), no WordPress or page builders. Backends in Rust (Axum) and Python (FastAPI), PostgreSQL, Docker.
+- Besides software, repairs computers and phones and prints parts in 3D in Ibiza; his vocational training is in microcomputer systems and networks.
 - Built Vestta, a multi-company real estate CRM (properties, clients, deals, documents, WhatsApp agent) in real use.
 
 ## Services
@@ -17,7 +18,8 @@ The site, including the case studies, is in Spanish (default) and English (/en).
 - [Desarrollo de software a medida](https://impablo.dev/desarrollo-software-a-medida): custom internal tools, APIs and SaaS platforms.
 - [CRM a medida](https://impablo.dev/crm-a-medida): custom CRM development, connected to the company's website and WhatsApp.
 - [Automatización con IA](https://impablo.dev/automatizacion-ia): WhatsApp bots, AI workflows and integrations that remove repetitive work.
-- English versions: [Web design in Ibiza](https://impablo.dev/en/web-design-ibiza), [Custom software](https://impablo.dev/en/custom-software-development), [Custom CRM](https://impablo.dev/en/custom-crm), [AI automation](https://impablo.dev/en/ai-automation)
+- [Informático en Ibiza](https://impablo.dev/informatico-ibiza): diagnosis and repair of computers and phones (hardware, software and tune-ups), data recovery, custom builds and upgrades, and 3D printing with the model designed when needed.
+- English versions: [Web design in Ibiza](https://impablo.dev/en/web-design-ibiza), [Custom software](https://impablo.dev/en/custom-software-development), [Custom CRM](https://impablo.dev/en/custom-crm), [AI automation](https://impablo.dev/en/ai-automation), [Computer repair in Ibiza](https://impablo.dev/en/computer-repair-ibiza)
 
 ## Work and evidence
 - [Proyectos](https://impablo.dev/proyectos): case studies of websites, SaaS platforms, automations and tools in production.

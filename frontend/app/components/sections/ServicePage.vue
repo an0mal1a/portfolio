@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ArrowRight, ChevronRight } from '@lucide/vue'
-import { ZONES, getServices, type ServiceId } from '~/content/services'
+import { KIND_BY_SERVICE, ZONES, getServices, type ServiceId } from '~/content/services'
 
 /** Shared template of the service landings (one search intent per URL). */
 const props = defineProps<{ id: ServiceId }>()
@@ -63,6 +63,16 @@ useSchemaOrg([
           <span>{{ t(`work.types.${heroProject.project_type}`) }}</span>
         </p>
       </NuxtLink>
+      <!-- Work done with the hands has no recording: what reaches the workshop instead. -->
+      <ul v-else-if="service.tools" class="panel intro-tools">
+        <li v-for="tool in service.tools" :key="tool.icon">
+          <ToolIcon :icon="tool.icon" class="tool-icon" />
+          <div>
+            <p class="tool-name">{{ tool.title }}</p>
+            <p class="tool-body">{{ tool.body }}</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <section class="part container-x" aria-labelledby="for-whom">
@@ -137,7 +147,7 @@ useSchemaOrg([
     </section>
 
     <FaqList :items="service.faq" :title="t('home.faq.title')" :heading-id="`${props.id}-faq`" />
-    <ContactSection />
+    <ContactSection :kind="KIND_BY_SERVICE[props.id]" />
   </div>
 </template>
 
@@ -158,6 +168,12 @@ useSchemaOrg([
   letter-spacing: -0.036em;
 }
 .part { padding-top: var(--section); }
+.intro-tools { padding: clamp(0.5rem, 1.5vw, 1rem) clamp(1.5rem, 3vw, 2.25rem); }
+.intro-tools li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 1.125rem; padding: 1.375rem 0; }
+.intro-tools li + li { border-top: 1px solid var(--color-line); }
+.tool-icon { width: 2.25rem; height: 2.25rem; color: var(--color-ink); }
+.tool-name { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
+.tool-body { margin-top: 0.375rem; color: var(--color-ink-2); }
 .for-whom { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: grid; gap: 2.5rem var(--gutter); }
 @media (min-width: 48rem) { .for-whom { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .for-whom li { border-top: 1px solid var(--color-line); padding-top: 1.5rem; }

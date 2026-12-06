@@ -1,6 +1,6 @@
 import type { ProjectType } from '#shared/types/api'
 
-export type ServiceId = 'web-design' | 'custom-software' | 'custom-crm' | 'ai-automation'
+export type ServiceId = 'web-design' | 'custom-software' | 'custom-crm' | 'ai-automation' | 'it-support'
 type Locale = 'es' | 'en'
 
 /** Where the work happens and for which local businesses (owner-confirmed zones). */
@@ -39,7 +39,13 @@ export interface ServiceContent {
   /** Project to lead the landing with, when it has an image. */
   heroSlug?: string
   local?: ServiceLocal
+  /** What reaches the workshop, for services worked with the hands rather than on a screen. */
+  tools?: ServiceTool[]
 }
+
+/** Lucide icon names used by the workshop (see ServiceToolIcon). */
+export type ServiceToolIcon = 'laptop' | 'smartphone' | 'printer-3d'
+export interface ServiceTool { icon: ServiceToolIcon, title: string, body: string }
 
 /** Municipalities of Ibiza plus Formentera, where the owner meets clients in person. */
 export const ZONES = ['Eivissa', 'Sant Antoni de Portmany', 'Santa Eulària des Riu', 'Sant Josep de sa Talaia', 'Sant Joan de Labritja', 'Formentera']
@@ -215,6 +221,51 @@ const es: Record<ServiceId, ServiceContent> = {
     ],
     workTitle: 'La automatización, dentro de un producto real',
   },
+  'it-support': {
+    id: 'it-support',
+    projectTypes: [],
+    name: 'Informático en Ibiza',
+    pitch: 'Diagnóstico y reparación de ordenadores y móviles, recuperación de datos, montaje de equipos e impresión 3D.',
+    includes: ['Diagnóstico', 'Hardware y software', 'Recuperación de datos', 'Montaje y ampliación', 'Impresión 3D'],
+    tools: [
+      { icon: 'laptop', title: 'Ordenadores', body: 'Portátiles y sobremesa: diagnóstico, reparación, puesta a punto, montaje y ampliaciones (RAM, SSD).' },
+      { icon: 'smartphone', title: 'Móviles', body: 'Diagnóstico, pantallas, baterías y conectores de carga, puesta a punto y recuperación de datos.' },
+      { icon: 'printer-3d', title: 'Impresión 3D', body: 'Piezas, prototipos y repuestos impresos en 3D. Si no tienes el modelo, lo diseño yo.' },
+    ],
+    deliverables: [
+      { title: 'Diagnóstico', body: 'Encuentro qué falla y te lo explico claro, con lo que propongo hacer, antes de reparar nada.' },
+      { title: 'Reparación de hardware', body: 'Pantallas, baterías, conectores de carga y sustitución de piezas en ordenadores y móviles.' },
+      { title: 'Software y puesta a punto', body: 'Formateo, instalación de sistemas, limpieza de virus, equipos que van lentos y copias de seguridad.' },
+      { title: 'Recuperación de datos', body: 'Fotos, documentos y archivos de discos, móviles o tarjetas dañados o que no arrancan.' },
+      { title: 'Montaje y ampliación', body: 'Ordenadores montados a medida del uso que les vas a dar, más memoria RAM y cambio a SSD.' },
+      { title: 'Impresión 3D y modelado', body: 'Imprimo piezas, prototipos y repuestos, y diseño el modelo en 3D a partir de tu idea, un boceto o unas medidas.' },
+    ],
+    seo: {
+      title: 'Informático en Ibiza · Reparación de ordenadores y móviles',
+      description: 'Informático en Ibiza: diagnóstico y reparación de ordenadores y móviles, puesta a punto, recuperación de datos, montaje de equipos e impresión 3D con diseño del modelo.',
+    },
+    h1: 'Informático en Ibiza: reparo ordenadores y móviles, e imprimo en 3D.',
+    lead: 'Diagnostico y reparo portátiles, ordenadores de sobremesa y móviles, recupero datos, monto y amplío equipos, e imprimo piezas en 3D diseñando el modelo si hace falta. Mi formación de base es de sistemas, y hablas siempre directamente conmigo.',
+    forWhom: [
+      { title: 'Un ordenador o un móvil que falla', body: 'Va lento, no arranca, tiene la pantalla rota o la batería no aguanta. Lo diagnostico y te digo qué tiene.' },
+      { title: 'Negocios que necesitan sus equipos a punto', body: 'Puesta a punto, copias de seguridad y equipos montados para el trabajo de cada día.' },
+      { title: 'Una pieza que ya no se vende', body: 'Un repuesto, un soporte o un prototipo impreso en 3D, con el modelo diseñado a medida si no existe.' },
+    ],
+    steps: [
+      { title: 'Me cuentas qué pasa', body: 'Por el formulario o por teléfono: qué equipo es, qué hace y desde cuándo.' },
+      { title: 'Diagnóstico', body: 'Busco la causa y te explico qué tiene y qué propongo, antes de tocar nada.' },
+      { title: 'Reparación o impresión', body: 'Reparo, pongo a punto o imprimo la pieza, con el modelo diseñado si hace falta.' },
+      { title: 'Entrega', body: 'Compruebo contigo que todo funciona y te explico qué se ha hecho.' },
+    ],
+    faq: [
+      { q: '¿Cuánto cuesta una reparación?', a: 'Depende de la avería. Primero la diagnostico y te digo qué tiene, qué propongo y cuánto costaría, y decides tú antes de que toque nada.' },
+      { q: '¿Puedes recuperar los datos de un equipo que no arranca?', a: 'Muchas veces sí: depende de si falla el sistema o el propio disco o memoria. Lo compruebo en el diagnóstico y te digo qué se puede recuperar antes de seguir.' },
+      { q: '¿Me puedes montar un ordenador a medida?', a: 'Sí. Elegimos las piezas según el uso que le vas a dar, lo monto y te lo entrego instalado y listo para trabajar. También amplío equipos que ya tienes, con más RAM o un SSD.' },
+      { q: '¿Haces impresión 3D por encargo?', a: 'Sí. Imprimo piezas, prototipos y repuestos. Si no tienes el archivo, diseño el modelo en 3D a partir de tu idea, un boceto o las medidas de la pieza.' },
+      { q: '¿Por qué un desarrollador repara ordenadores?', a: 'Porque mi formación empezó por los sistemas: el Grado Medio en Sistemas Microinformáticos y Redes es montaje y mantenimiento de equipos, redes y sistemas operativos. Debajo de cada programa hay una máquina, y también me ocupo de ella.' },
+    ],
+    workTitle: '',
+  },
 }
 
 const en: Record<ServiceId, ServiceContent> = {
@@ -388,11 +439,56 @@ const en: Record<ServiceId, ServiceContent> = {
     ],
     workTitle: 'Automation inside a real product',
   },
+  'it-support': {
+    id: 'it-support',
+    projectTypes: [],
+    name: 'Computer repair in Ibiza',
+    pitch: 'Diagnosis and repair of computers and phones, data recovery, custom builds and 3D printing.',
+    includes: ['Diagnosis', 'Hardware and software', 'Data recovery', 'Builds and upgrades', '3D printing'],
+    tools: [
+      { icon: 'laptop', title: 'Computers', body: 'Laptops and desktops: diagnosis, repair, tune-ups, custom builds and upgrades (RAM, SSD).' },
+      { icon: 'smartphone', title: 'Phones', body: 'Diagnosis, screens, batteries and charging ports, tune-ups and data recovery.' },
+      { icon: 'printer-3d', title: '3D printing', body: 'Parts, prototypes and spares printed in 3D. If you have no model, I design it.' },
+    ],
+    deliverables: [
+      { title: 'Diagnosis', body: 'I find what is wrong and explain it plainly, with what I suggest doing, before repairing anything.' },
+      { title: 'Hardware repair', body: 'Screens, batteries, charging ports and replacement parts for computers and phones.' },
+      { title: 'Software and tune-ups', body: 'Reinstalls, operating systems, virus removal, slow machines and backups.' },
+      { title: 'Data recovery', body: 'Photos, documents and files from damaged drives, phones or cards, or ones that will not boot.' },
+      { title: 'Builds and upgrades', body: 'Computers built for the way you will use them, more RAM and a move to SSD.' },
+      { title: '3D printing and modelling', body: 'I print parts, prototypes and spares, and design the 3D model from your idea, a sketch or a few measurements.' },
+    ],
+    seo: {
+      title: 'Computer and phone repair in Ibiza · Pablo Diez',
+      description: 'Computer repair in Ibiza: diagnosis and repair of computers and phones, tune-ups, data recovery, custom builds and 3D printing with the model designed for you.',
+    },
+    h1: 'Computer repair in Ibiza: I fix computers and phones, and print in 3D.',
+    lead: 'I diagnose and repair laptops, desktops and phones, recover data, build and upgrade computers, and print parts in 3D, designing the model when needed. My training started with systems, and you always deal with me directly.',
+    forWhom: [
+      { title: 'A computer or phone that fails', body: 'Slow, will not start, a broken screen or a battery that does not last. I diagnose it and tell you what is wrong.' },
+      { title: 'Businesses that need their machines ready', body: 'Tune-ups, backups and computers built for the everyday work.' },
+      { title: 'A part nobody sells any more', body: 'A spare, a bracket or a prototype printed in 3D, with the model designed for you if it does not exist.' },
+    ],
+    steps: [
+      { title: 'Tell me what happens', body: 'Through the form or by phone: which device, what it does and since when.' },
+      { title: 'Diagnosis', body: 'I find the cause and explain what is wrong and what I suggest, before touching anything.' },
+      { title: 'Repair or print', body: 'I repair, tune up or print the part, designing the model when needed.' },
+      { title: 'Hand-over', body: 'We check together that everything works and I explain what was done.' },
+    ],
+    faq: [
+      { q: 'How much does a repair cost?', a: 'It depends on the fault. I diagnose it first and tell you what is wrong, what I suggest and what it would cost, and you decide before I touch anything.' },
+      { q: 'Can you recover data from a machine that will not start?', a: 'Often, yes: it depends on whether the system or the drive itself has failed. I check it during the diagnosis and tell you what can be recovered before going on.' },
+      { q: 'Can you build me a custom computer?', a: 'Yes. We pick the parts for the way you will use it, I build it and hand it over installed and ready to work. I also upgrade the machines you already have with more RAM or an SSD.' },
+      { q: 'Do you do 3D printing to order?', a: 'Yes. I print parts, prototypes and spares. If you have no file, I design the 3D model from your idea, a sketch or the measurements of the part.' },
+      { q: 'Why does a developer repair computers?', a: 'Because my training started with systems: my vocational degree in microcomputer systems and networks is building and maintaining computers, networks and operating systems. Under every program there is a machine, and I look after that too.' },
+    ],
+    workTitle: '',
+  },
 }
 
 /**
- * Shipped work shown for each service in the home showcase: a real recording in
- * /public/media and the case study behind it.
+ * Shipped work behind each service: a real recording in /public/media and the case
+ * study behind it. The home index lights up the first one's still on hover.
  */
 export interface ServiceWork { slug: string, name: string, media: string }
 
@@ -413,6 +509,7 @@ const SERVICE_WORK: Record<ServiceId, { slug: string, name: Record<Locale, strin
   'ai-automation': [
     { slug: 'vestta', name: { es: 'El agente de WhatsApp de Vestta', en: 'Vestta\'s WhatsApp agent' }, media: 'vestta-whatsapp' },
   ],
+  'it-support': [],
 }
 
 export function getServiceWork(id: ServiceId, locale: string): ServiceWork[] {
@@ -420,11 +517,25 @@ export function getServiceWork(id: ServiceId, locale: string): ServiceWork[] {
   return SERVICE_WORK[id].map(w => ({ ...w, name: w.name[l] }))
 }
 
+/** The services built on a screen, as rows of the home index. */
+export const DIGITAL_SERVICES: ServiceId[] = ['web-design', 'custom-software', 'custom-crm', 'ai-automation']
+
 /** The three services of the home shop window. */
 export const SERVICE_IDS: ServiceId[] = ['web-design', 'custom-software', 'ai-automation']
 
 /** Every service landing, in the order the footer lists them. */
-export const SERVICE_PAGES: ServiceId[] = ['web-design', 'custom-software', 'custom-crm', 'ai-automation']
+export const SERVICE_PAGES: ServiceId[] = [...DIGITAL_SERVICES, 'it-support']
+
+/** What the contact form asks first ("¿Qué necesitas?"), preselected on each landing. */
+export const CONTACT_KINDS = ['web', 'software', 'automation', 'repair', 'other'] as const
+export type ContactKind = typeof CONTACT_KINDS[number]
+export const KIND_BY_SERVICE: Record<ServiceId, ContactKind> = {
+  'web-design': 'web',
+  'custom-software': 'software',
+  'custom-crm': 'software',
+  'ai-automation': 'automation',
+  'it-support': 'repair',
+}
 
 /** The landing a case study proves, so each case links the service it belongs to. */
 const SERVICE_BY_SLUG: Record<string, ServiceId> = { vestta: 'custom-crm' }

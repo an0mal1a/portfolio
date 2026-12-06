@@ -1,21 +1,22 @@
 <script setup lang="ts">
 import { ArrowRight, Check, LoaderCircle } from '@lucide/vue'
+import { CONTACT_KINDS, type ContactKind } from '~/content/services'
 
 /**
  * Lead form. Posts straight to the Rust API from the browser (per-visitor rate
  * limit). Every state is spoken through a live region.
  */
-const props = withDefaults(defineProps<{ idPrefix?: string }>(), { idPrefix: 'contact' })
+const props = withDefaults(defineProps<{ idPrefix?: string, kind?: ContactKind }>(), { idPrefix: 'contact', kind: 'web' })
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { state, error, retryAfter, send, reset } = useContactForm()
 
-const kinds = ['web', 'software', 'automation', 'other'] as const
-type Kind = typeof kinds[number]
+const kinds = CONTACT_KINDS
+type Kind = ContactKind
 
 const captcha = useTemplateRef('captcha')
 
-const form = reactive({ kind: 'web' as Kind, name: '', email: '', phone: '', message: '', consent: false, website: '' })
+const form = reactive({ kind: props.kind as Kind, name: '', email: '', phone: '', message: '', consent: false, website: '' })
 const touched = reactive({ name: false, email: false, message: false, consent: false })
 
 const emailOk = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim()))
