@@ -1,4 +1,5 @@
 import type { ProjectType } from '#shared/types/api'
+import type { SpecRow, TagTone } from '~/utils/sheet'
 
 export type ServiceId = 'web-design' | 'custom-software' | 'custom-crm' | 'ai-automation' | 'it-support'
 type Locale = 'es' | 'en'
@@ -45,7 +46,15 @@ export interface ServiceContent {
 
 /** Lucide icon names used by the workshop (see ServiceToolIcon). */
 export type ServiceToolIcon = 'laptop' | 'smartphone' | 'printer-3d'
-export interface ServiceTool { icon: ServiceToolIcon, title: string, body: string }
+export interface ServiceTool {
+  icon: ServiceToolIcon
+  title: string
+  body: string
+  /** Its tag on the workshop sheet. */
+  tag: string
+  /** What it covers, as spec rows (owner-confirmed scope only). */
+  spec: SpecRow[]
+}
 
 /** Municipalities of Ibiza plus Formentera, where the owner meets clients in person. */
 export const ZONES = ['Eivissa', 'Sant Antoni de Portmany', 'Santa Eulària des Riu', 'Sant Josep de sa Talaia', 'Sant Joan de Labritja', 'Formentera']
@@ -228,9 +237,9 @@ const es: Record<ServiceId, ServiceContent> = {
     pitch: 'Diagnóstico y reparación de ordenadores y móviles, recuperación de datos, montaje de equipos e impresión 3D.',
     includes: ['Diagnóstico', 'Hardware y software', 'Recuperación de datos', 'Montaje y ampliación', 'Impresión 3D'],
     tools: [
-      { icon: 'laptop', title: 'Ordenadores', body: 'Portátiles y sobremesa: diagnóstico, reparación, puesta a punto, montaje y ampliaciones (RAM, SSD).' },
-      { icon: 'smartphone', title: 'Móviles', body: 'Diagnóstico, pantallas, baterías y conectores de carga, puesta a punto y recuperación de datos.' },
-      { icon: 'printer-3d', title: 'Impresión 3D', body: 'Piezas, prototipos y repuestos impresos en 3D. Si no tienes el modelo, lo diseño yo.' },
+      { icon: 'laptop', tag: 'Hardware', title: 'Ordenadores', body: 'Portátiles y sobremesa: diagnóstico, reparación, puesta a punto, montaje y ampliaciones (RAM, SSD).', spec: [{ k: 'Reparo', v: ['Hardware', 'Software', 'Puesta a punto'] }, { k: 'Amplío', v: ['RAM', 'SSD'] }, { k: 'Monto', v: 'Equipos a medida de su uso' }] },
+      { icon: 'smartphone', tag: 'Móvil', title: 'Móviles', body: 'Diagnóstico, pantallas, baterías y conectores de carga, puesta a punto y recuperación de datos.', spec: [{ k: 'Cambio', v: ['Pantallas', 'Baterías', 'Conectores'] }, { k: 'Recupero', v: ['Fotos', 'Documentos', 'Archivos'] }] },
+      { icon: 'printer-3d', tag: '3D', title: 'Impresión 3D', body: 'Piezas, prototipos y repuestos impresos en 3D. Si no tienes el modelo, lo diseño yo.', spec: [{ k: 'Imprimo', v: ['Piezas', 'Prototipos', 'Repuestos'] }, { k: 'Diseño', v: 'El modelo, desde una idea, un boceto o unas medidas' }] },
     ],
     deliverables: [
       { title: 'Diagnóstico', body: 'Encuentro qué falla y te lo explico claro, con lo que propongo hacer, antes de reparar nada.' },
@@ -446,9 +455,9 @@ const en: Record<ServiceId, ServiceContent> = {
     pitch: 'Diagnosis and repair of computers and phones, data recovery, custom builds and 3D printing.',
     includes: ['Diagnosis', 'Hardware and software', 'Data recovery', 'Builds and upgrades', '3D printing'],
     tools: [
-      { icon: 'laptop', title: 'Computers', body: 'Laptops and desktops: diagnosis, repair, tune-ups, custom builds and upgrades (RAM, SSD).' },
-      { icon: 'smartphone', title: 'Phones', body: 'Diagnosis, screens, batteries and charging ports, tune-ups and data recovery.' },
-      { icon: 'printer-3d', title: '3D printing', body: 'Parts, prototypes and spares printed in 3D. If you have no model, I design it.' },
+      { icon: 'laptop', tag: 'Hardware', title: 'Computers', body: 'Laptops and desktops: diagnosis, repair, tune-ups, custom builds and upgrades (RAM, SSD).', spec: [{ k: 'I repair', v: ['Hardware', 'Software', 'Tune-ups'] }, { k: 'I upgrade', v: ['RAM', 'SSD'] }, { k: 'I build', v: 'Machines made for how you use them' }] },
+      { icon: 'smartphone', tag: 'Phone', title: 'Phones', body: 'Diagnosis, screens, batteries and charging ports, tune-ups and data recovery.', spec: [{ k: 'I replace', v: ['Screens', 'Batteries', 'Charging ports'] }, { k: 'I recover', v: ['Photos', 'Documents', 'Files'] }] },
+      { icon: 'printer-3d', tag: '3D', title: '3D printing', body: 'Parts, prototypes and spares printed in 3D. If you have no model, I design it.', spec: [{ k: 'I print', v: ['Parts', 'Prototypes', 'Spares'] }, { k: 'I design', v: 'The model, from an idea, a sketch or measurements' }] },
     ],
     deliverables: [
       { title: 'Diagnosis', body: 'I find what is wrong and explain it plainly, with what I suggest doing, before repairing anything.' },
@@ -517,8 +526,121 @@ export function getServiceWork(id: ServiceId, locale: string): ServiceWork[] {
   return SERVICE_WORK[id].map(w => ({ ...w, name: w.name[l] }))
 }
 
-/** The services built on a screen, as rows of the home index. */
-export const DIGITAL_SERVICES: ServiceId[] = ['web-design', 'custom-software', 'custom-crm', 'ai-automation']
+/** The services built on a screen, as cells of the home spec sheet. */
+export const DIGITAL_SERVICES = ['web-design', 'custom-software', 'custom-crm', 'ai-automation'] as const satisfies readonly ServiceId[]
+export type DigitalServiceId = typeof DIGITAL_SERVICES[number]
+
+/**
+ * How each screen service reads on the home sheet: its tag in a brand colour, a
+ * note at the end of its register line, the window of real work and its spec rows.
+ * Every value is owner-confirmed (no prices, no results).
+ */
+export interface ServiceSheet {
+  tone: TagTone
+  tag: string
+  note: string
+  window: { media: string, label: string, status: string, lock: boolean }
+  spec: SpecRow[]
+}
+
+const SHEETS: Record<Locale, Record<DigitalServiceId, ServiceSheet>> = {
+  es: {
+    'web-design': {
+      tone: 'tally',
+      tag: 'Web',
+      note: '2–4 semanas',
+      window: { media: 'tierras', label: 'tierrasdeibiza.com', status: 'En producción', lock: true },
+      spec: [
+        { k: 'Incluye', v: ['Diseño a medida', 'SEO local', 'Formularios y reservas'] },
+        { k: 'Stack', v: ['Nuxt', 'Vue', 'ES · EN'] },
+        { k: 'Hechas', v: ['Tierras de Ibiza', 'Post Producciones', 'Vestta.io'] },
+      ],
+    },
+    'custom-software': {
+      tone: 'ultra',
+      tag: 'Software',
+      note: 'Por módulos',
+      window: { media: 'brisa', label: 'brisaops.com', status: 'En producción', lock: true },
+      spec: [
+        { k: 'Incluye', v: ['Paneles internos', 'APIs', 'Integraciones'] },
+        { k: 'Stack', v: ['Rust', 'Python', 'PostgreSQL'] },
+        { k: 'Hecho', v: ['Brisa Operations', 'Vestta CRM'] },
+      ],
+    },
+    'custom-crm': {
+      tone: 'oxide',
+      tag: 'CRM',
+      note: 'Multiempresa',
+      window: { media: 'vestta-tour', label: 'Vestta CRM', status: 'En uso', lock: true },
+      spec: [
+        { k: 'Incluye', v: ['Modelo de datos propio', 'Permisos por empresa'] },
+        { k: 'Conecta', v: ['Tu web', 'WhatsApp', 'IA con límites'] },
+        { k: 'Hecho', v: 'Vestta, que recibe los contactos de dos webs' },
+      ],
+    },
+    'ai-automation': {
+      tone: 'paper',
+      tag: 'IA',
+      note: 'Con límites',
+      window: { media: 'vestta-whatsapp', label: 'Vestta · WhatsApp', status: 'En uso', lock: true },
+      spec: [
+        { k: 'Incluye', v: ['WhatsApp Business API', 'Flujos y avisos'] },
+        { k: 'Regla', v: 'Redacta y propone; decide una persona' },
+        { k: 'Hecho', v: 'El agente de WhatsApp de Vestta' },
+      ],
+    },
+  },
+  en: {
+    'web-design': {
+      tone: 'tally',
+      tag: 'Web',
+      note: '2–4 weeks',
+      window: { media: 'tierras', label: 'tierrasdeibiza.com', status: 'Live', lock: true },
+      spec: [
+        { k: 'Includes', v: ['Custom design', 'Local SEO', 'Forms and bookings'] },
+        { k: 'Stack', v: ['Nuxt', 'Vue', 'ES · EN'] },
+        { k: 'Built', v: ['Tierras de Ibiza', 'Post Producciones', 'Vestta.io'] },
+      ],
+    },
+    'custom-software': {
+      tone: 'ultra',
+      tag: 'Software',
+      note: 'In modules',
+      window: { media: 'brisa', label: 'brisaops.com', status: 'Live', lock: true },
+      spec: [
+        { k: 'Includes', v: ['Internal dashboards', 'APIs', 'Integrations'] },
+        { k: 'Stack', v: ['Rust', 'Python', 'PostgreSQL'] },
+        { k: 'Built', v: ['Brisa Operations', 'Vestta CRM'] },
+      ],
+    },
+    'custom-crm': {
+      tone: 'oxide',
+      tag: 'CRM',
+      note: 'Multi-company',
+      window: { media: 'vestta-tour', label: 'Vestta CRM', status: 'In use', lock: true },
+      spec: [
+        { k: 'Includes', v: ['Your own data model', 'Per-company permissions'] },
+        { k: 'Connects', v: ['Your website', 'WhatsApp', 'AI with limits'] },
+        { k: 'Built', v: 'Vestta, which takes the leads of two websites' },
+      ],
+    },
+    'ai-automation': {
+      tone: 'paper',
+      tag: 'AI',
+      note: 'With limits',
+      window: { media: 'vestta-whatsapp', label: 'Vestta · WhatsApp', status: 'In use', lock: true },
+      spec: [
+        { k: 'Includes', v: ['WhatsApp Business API', 'Flows and alerts'] },
+        { k: 'Rule', v: 'It drafts and suggests; a person decides' },
+        { k: 'Built', v: 'Vestta\'s WhatsApp agent' },
+      ],
+    },
+  },
+}
+
+export function getServiceSheet(id: DigitalServiceId, locale: string): ServiceSheet {
+  return SHEETS[locale === 'en' ? 'en' : 'es'][id]
+}
 
 /** Every service landing, in the order the footer lists them. */
 export const SERVICE_PAGES: ServiceId[] = [...DIGITAL_SERVICES, 'it-support']
