@@ -3,6 +3,7 @@ import type { Component } from 'vue'
 import { ArrowUpRight, BadgeCheck, GraduationCap, Landmark, Maximize2, X } from '@lucide/vue'
 import type Lenis from 'lenis'
 import { CERTIFICATES, ISSUERS, TRAINING, type Credential, type TrainingRow } from '~/content/credentials'
+import type { TagTone } from '~/utils/sheet'
 
 /**
  * The training as a compact table (degree, internship, certificates summed up),
@@ -21,9 +22,12 @@ const rowName = (r: TrainingRow) => (typeof r.name === 'string' ? r.name : r.nam
 const rowWhen = (r: TrainingRow) => (r.id === 'certificates' ? `${years[0]}–${years.at(-1)}` : r.when[lang.value])
 
 const [featured, ...rest] = CERTIFICATES as [Credential, ...Credential[]]
+const TONE: Record<string, TagTone> = { 'Hack4u': 'ultra', 'Mastermind': 'paper', 'Rustlang en Español': 'oxide' }
+const toneOf = (c: Credential): TagTone => TONE[c.issuer] ?? 'line'
 
 const when = (c: Credential) => (c.date.length === 10 ? date(c.date, { month: 'long', year: 'numeric' }) : c.date)
-const meta = (c: Credential) => [c.issuer, when(c), c.hours && t('about.credentials.hours', { n: number(c.hours) })].filter(Boolean).join(' · ')
+const meta = (c: Credential) => [when(c), c.hours && t('about.credentials.hours', { n: number(c.hours) })].filter(Boolean).join(' · ')
+const fullMeta = (c: Credential) => `${c.issuer} · ${meta(c)}`
 const src = (c: Credential, w: 800 | 1600) => cdn(`/certificates/${c.doc!.file}-${w}.webp`)
 const srcset = (c: Credential) => `${src(c, 800)} 800w, ${src(c, 1600)} ${c.doc!.width}w`
 
@@ -77,7 +81,7 @@ function untilt(e: PointerEvent) {
       <p v-reveal="1" class="max-w-[46ch] text-ink-2">{{ t('about.credentials.lead') }}</p>
     </div>
 
-    <table class="training">
+    <table class="training crop-marks">
       <caption class="sr-only">{{ t('about.credentials.training') }}</caption>
       <thead class="sr-only">
         <tr>
@@ -103,7 +107,7 @@ function untilt(e: PointerEvent) {
             </template>
             <template v-else>{{ r.where[lang] }}</template>
           </td>
-          <td class="t-when tabular">{{ rowWhen(r) }}</td>
+          <td class="t-when"><span class="tag tag-line tabular">{{ rowWhen(r) }}</span></td>
         </tr>
       </tbody>
     </table>
@@ -114,6 +118,7 @@ function untilt(e: PointerEvent) {
         <span class="zoom" aria-hidden="true"><Maximize2 /></span>
       </a>
       <div class="text">
+        <SheetReg :tag="featured.issuer" :tone="toneOf(featured)" :meta="featured.date.slice(0, 4)" />
         <h3 class="name" lang="es">{{ featured.name }}</h3>
         <p class="meta tabular">{{ meta(featured) }}</p>
         <p class="what">{{ featured.what[lang] }}</p>
@@ -132,6 +137,7 @@ function untilt(e: PointerEvent) {
           <span class="zoom" aria-hidden="true"><Maximize2 /></span>
         </a>
         <div class="text">
+          <SheetReg class="reg" :tag="c.issuer" :tone="toneOf(c)" :meta="c.date.slice(0, 4)" />
           <h3 class="name" lang="es">{{ c.name }}</h3>
           <p class="meta tabular">{{ meta(c) }}</p>
           <p class="note">{{ c.note[lang] }}</p>
@@ -142,6 +148,8 @@ function untilt(e: PointerEvent) {
       </li>
     </ul>
 
+    <SheetColophon class="colophon" />
+
     <dialog ref="dialog" class="lightbox" data-lenis-prevent :aria-label="shown?.name" @click="backdrop" @close="closed">
       <div v-if="shown?.doc" class="lb-stage">
         <button type="button" class="close" :aria-label="t('about.credentials.close')" @click="close"><X aria-hidden="true" /></button>
@@ -149,7 +157,7 @@ function untilt(e: PointerEvent) {
           <img class="lb-doc" :src="src(shown, 1600)" :width="shown.doc.width" :height="shown.doc.height" :alt="t('about.credentials.docAlt', { name: shown.name, issuer: shown.issuer })">
           <div class="lb-text">
             <p class="name" lang="es">{{ shown.name }}</p>
-            <p class="meta tabular">{{ meta(shown) }}</p>
+            <p class="meta tabular">{{ fullMeta(shown) }}</p>
             <p class="what">{{ shown.what[lang] }}</p>
             <p class="note">{{ shown.note[lang] }}</p>
             <a v-if="shown.verify" :href="shown.verify" target="_blank" rel="noopener" class="link-more verify">{{ t('about.credentials.verify') }} <ArrowUpRight aria-hidden="true" /></a>
@@ -166,15 +174,15 @@ function untilt(e: PointerEvent) {
 @media (min-width: 64rem) { .head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 
 /* The training, as a compact table: icon, what and its detail, where, when. */
-.training { width: 100%; margin-top: clamp(2.5rem, 5vw, 4rem); border-collapse: collapse; border-top: 1px solid var(--color-line); }
-.training tbody tr { border-bottom: 1px solid var(--color-line); }
-.training th, .training td { padding: 1.375rem 0; text-align: left; vertical-align: top; font-weight: inherit; }
-.t-icon { width: 3.5rem; }
-.t-icon svg { width: 1.75rem; height: 1.75rem; color: var(--color-ink); }
+.training { position: relative; width: 100%; margin-top: clamp(2.5rem, 5vw, 4rem); border-collapse: collapse; border-block: 1px solid var(--color-line-strong); }
+.training tbody tr + tr { border-top: 1px solid var(--color-line); }
+.training th, .training td { padding: 1.75rem 0; text-align: left; vertical-align: top; font-weight: inherit; }
+.t-icon { width: 4.25rem; }
+.t-icon svg { width: 2.25rem; height: 2.25rem; color: var(--color-ink); }
 .t-name { display: block; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem); font-weight: 700; line-height: 1.3; letter-spacing: -0.012em; text-wrap: balance; }
 .t-detail { display: block; margin-top: 0.375rem; max-width: 60ch; font-size: 0.9375rem; line-height: 1.5; color: var(--color-mute); }
 .t-where { padding-inline: var(--gutter) 1.5rem !important; color: var(--color-ink-2); }
-.t-when { white-space: nowrap; text-align: right !important; color: var(--color-ink-2); }
+.t-when { white-space: nowrap; text-align: right !important; }
 .marks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem 1.25rem; padding-top: 0.25rem; opacity: 0.8; }
 .marks img { width: auto; height: calc(1.125rem * var(--k)); }
 @media (min-width: 64rem) {
@@ -196,6 +204,7 @@ function untilt(e: PointerEvent) {
 .what { margin-top: 1rem; max-width: 60ch; color: var(--color-ink-2); }
 .note { margin-top: 1rem; max-width: 54ch; font-size: 1.125rem; font-weight: 600; line-height: 1.45; letter-spacing: -0.008em; text-wrap: pretty; color: var(--color-ink); }
 .verify { margin-top: 1.25rem; }
+.colophon { margin-top: clamp(4rem, 8vw, 6rem); }
 
 .lead-doc { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
 .item { display: grid; gap: 1.5rem; align-content: start; }
@@ -236,6 +245,8 @@ function untilt(e: PointerEvent) {
 }
 .card .doc { aspect-ratio: 16 / 10; border-radius: 0; box-shadow: none; }
 .card .text { display: flex; flex-direction: column; padding: 1.25rem 1.375rem 1.375rem; }
+.card .reg { margin-bottom: 1rem; }
+.lead-doc .text :deep(.reg) { margin-bottom: 1.25rem; }
 .card .name { max-width: none; font-size: 1.1875rem; font-weight: 700; line-height: 1.22; letter-spacing: -0.015em; }
 .card .meta { margin-top: 0.375rem; font-size: 0.875rem; }
 .card .note {
@@ -253,8 +264,9 @@ function untilt(e: PointerEvent) {
 .card .verify { margin-top: auto; padding-top: 1.125rem; align-self: flex-start; }
 /* Phones: compact rows, the document as a thumbnail beside the name. */
 @media (max-width: 47.99rem) {
-  .card { grid-template-columns: 6.5rem minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "doc name" "doc meta" "note note" "verify verify"; column-gap: 1rem; padding: 1rem; }
+  .card { grid-template-columns: 6.5rem minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "reg reg" "doc name" "doc meta" "note note" "verify verify"; column-gap: 1rem; padding: 1rem; }
   .card .text { display: contents; }
+  .card .reg { grid-area: reg; margin-bottom: 1rem; }
   .card .doc { grid-area: doc; align-self: start; aspect-ratio: 10 / 7; border-radius: calc(var(--radius-screen) * 0.45); }
   .card .zoom { display: none; }
   .card .name { grid-area: name; align-self: end; font-size: 1.0625rem; }
