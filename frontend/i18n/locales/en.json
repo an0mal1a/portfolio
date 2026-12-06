@@ -26,8 +26,8 @@
       "Custom websites and software,",
       "made in Ibiza."
     ],
-    "clients": "Clients in Ibiza",
-    "clientCase": "Read the {name} case study"
+    "issuers": "Certified training",
+    "issuersLabel": "Training certified by {list}: see the certificates"
   },
   "facts": {
     "label": "Live data",

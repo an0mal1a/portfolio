@@ -18,13 +18,3 @@ export const HIDDEN_CLIENT_NAMES: ReadonlySet<string> = new Set([
 
 /** Marks for the rows below the stages. */
 export const ROW_LOGOS: Readonly<Record<string, ClientLogo>> = {}
-
-/**
- * The clients at the foot of the home stage, each mark leading to its case study.
- * `scale` evens out their optical size: Post's mark is wide, the other two are tall.
- */
-export const STAGE_CLIENTS: readonly { name: string, slug: string, logo: ClientLogo, scale: number }[] = [
-  { name: 'Post Producciones', slug: 'postproducciones-web', logo: LOGO_BY_SLUG['postproducciones-web']!, scale: 0.92 },
-  { name: 'Tierras de Ibiza', slug: 'tierradeibiza-web', logo: LOGO_BY_SLUG['tierradeibiza-web']!, scale: 1.16 },
-  { name: 'La Casa de Susana', slug: 'lacasadesusana-web', logo: LOGO_BY_SLUG['lacasadesusana-web']!, scale: 1.16 },
-]

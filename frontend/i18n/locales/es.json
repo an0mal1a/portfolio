@@ -26,8 +26,8 @@
       "Webs y software a medida,",
       "hechos en Ibiza."
     ],
-    "clients": "Clientes en Ibiza",
-    "clientCase": "Leer el caso de {name}"
+    "issuers": "Formación certificada",
+    "issuersLabel": "Formación certificada por {list}: ver los certificados"
   },
   "facts": {
     "label": "Datos en vivo",

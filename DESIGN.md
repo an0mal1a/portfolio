@@ -268,8 +268,8 @@ A real recording of a shipped product (`frontend/public/media/<name>.{av1.mp4,mp
 ### Stage (home hero)
 Full-height (`max(100svh, 40rem)`), the portrait covering the stage from the top, the centred display headline over the chest, lead in 90% ink, then the large tally pill and a "Ver proyectos" link-more. Nothing else above the fold.
 
-### Clients (hero foot)
-The three client marks (Post Producciones, Tierras de Ibiza, La Casa de Susana) in the site's ink under the hero actions, at 0.62 opacity, full on hover, each linking to its case study; "Clientes en Ibiza" sits before them in mute. Wide screens set them inline after the actions; phones put them under a hairline, and the title goes on phones shorter than 45rem. They replaced the issuer marks (owner decision, 2026-12-06) and never outweigh the two actions. The issuers' marks now live in the About training table.
+### Issuer marks (hero foot)
+Hack4u, Mastermind and Rustlang en Español in the site's ink under the hero actions, at 0.6 opacity, full on hover; one link to the certificates on About. Wide screens show the marks alone; phones add a hairline and "Formación certificada", which goes on phones shorter than 45rem. They never outweigh the two actions (owner decision, 2026-11-24, confirmed 2026-12-06 after trying the client marks there). The same marks sum up the certificates in the About training table.
 
 ### Vestta chapters (home)
 The flagship told in four chapters, each a stretch of the real tour recording (`STRETCH` in `VesttaFeature.vue`). Wide screens: copy and chapters on the left, the screen sticky on the right, bleeding past the edge and turning from 30 to 12 degrees as it arrives. Phones: the screen sticks under the header on a ground floor and stands up from a 38 degree tilt and 40% brightness; the chapters pass beneath it. The chapter being read plays its stretch on a loop and fills its hairline rule in ink as it runs; pressing a chapter plays it at once. Without JS every chapter is readable and the recording loops whole.

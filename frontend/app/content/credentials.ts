@@ -222,7 +222,7 @@ export const CERTIFICATES: Credential[] = [
 /** Owner's CV, published without the phone number. */
 export const CV_URL = '/cv/pablo-diez-cv.pdf'
 
-/** Issuers' marks, in the site's ink. `scale` evens out their optical size. */
+/** Issuers' marks (hero foot, About training table), in the site's ink. `scale` evens out their optical size. */
 export const ISSUERS: readonly { name: string, logo: ClientLogo, scale: number }[] = [
   { name: 'Hack4u', logo: { src: '/logos/hack4u.webp', width: 392, height: 96 }, scale: 1 },
   { name: 'Mastermind', logo: { src: '/logos/mastermind.webp', width: 751, height: 96 }, scale: 0.62 },

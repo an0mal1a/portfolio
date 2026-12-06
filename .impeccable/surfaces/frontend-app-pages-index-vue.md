@@ -32,5 +32,5 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Decisions
 
-- 2026-12-06: the hero foot shows the client marks instead of the issuer marks; no separate logo band between the stage and Vestta.
+- 2026-12-06: the hero foot keeps the issuer marks (Hack4u, Mastermind, Rust). The client marks were tried there and the owner preferred the issuers; no separate logo band between the stage and Vestta.
 - 2026-12-06: "Elige cómo empezamos" (a tabbed panel replaying the work rail's recordings) became a services index plus the workshop ("Fuera de la pantalla"), which leads to `/informatico-ibiza`.
