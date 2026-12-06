@@ -74,10 +74,11 @@
   },
   "home": {
     "services": {
-      "title": "Choose where we start.",
-      "lead": "Three ways to work with me. In all of them you talk directly to the person who designs, builds and ships your project.",
-      "more": "See the service",
-      "made": "Projects of this kind"
+      "title": "From code to screwdriver.",
+      "lead": "I design and build websites and custom software, and I also fix the machines they run on. Either way, you deal directly with the person doing the work.",
+      "workshop": "Off the screen.",
+      "workshopLead": "My training started with systems: building and maintaining computers. That is why I also repair computers and phones, and print parts in 3D.",
+      "workshopMore": "See the repair service"
     },
     "work": {
       "title": "Then other businesses came along.",

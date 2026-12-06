@@ -74,10 +74,11 @@
   },
   "home": {
     "services": {
-      "title": "Elige cómo empezamos.",
-      "lead": "Tres formas de trabajar conmigo. En todas hablas directamente con quien diseña, programa y publica tu proyecto.",
-      "more": "Ver el servicio",
-      "made": "Proyectos hechos de este tipo"
+      "title": "Del código al destornillador.",
+      "lead": "Diseño y programo webs y software a medida, y también reparo las máquinas en las que funcionan. En todo hablas directamente con quien lo hace.",
+      "workshop": "Fuera de la pantalla.",
+      "workshopLead": "Mi formación de base es de sistemas: montaje y mantenimiento de equipos. Por eso también reparo ordenadores y móviles, e imprimo piezas en 3D.",
+      "workshopMore": "Ver el servicio técnico"
     },
     "work": {
       "title": "Después vinieron otros negocios.",

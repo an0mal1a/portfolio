@@ -520,9 +520,6 @@ export function getServiceWork(id: ServiceId, locale: string): ServiceWork[] {
 /** The services built on a screen, as rows of the home index. */
 export const DIGITAL_SERVICES: ServiceId[] = ['web-design', 'custom-software', 'custom-crm', 'ai-automation']
 
-/** The three services of the home shop window. */
-export const SERVICE_IDS: ServiceId[] = ['web-design', 'custom-software', 'ai-automation']
-
 /** Every service landing, in the order the footer lists them. */
 export const SERVICE_PAGES: ServiceId[] = [...DIGITAL_SERVICES, 'it-support']
 
