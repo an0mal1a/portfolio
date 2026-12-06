@@ -57,6 +57,8 @@ useSchemaOrg([
       </figure>
     </section>
 
+    <AboutStory />
+
     <section class="part container-x" aria-labelledby="principles-title">
       <h2 id="principles-title" class="h-sub max-w-[16ch]">{{ t('about.principlesTitle') }}</h2>
       <dl class="rows">

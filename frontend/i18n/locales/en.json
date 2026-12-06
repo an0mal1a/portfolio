@@ -417,6 +417,10 @@
     "p1": "I'm Pablo Diez, an independent full-stack developer in Ibiza. I design and code websites, custom software and AI automations, from the database to the last screen.",
     "p2": "I come from offensive security: I started out researching how systems get attacked, and then moved on to building them. That way of looking stays with you: every technical decision is also weighed from the side of someone trying to break it.",
     "p3": "I work with island businesses, companies from abroad and founders who need to take an idea to production. Always directly, with no middlemen: the person who listens is the person who builds.",
+    "story": {
+      "title": "How I got here.",
+      "lead": "In order: from the first systems class to what is in production today."
+    },
     "principlesTitle": "How I work",
     "principles": [
       {

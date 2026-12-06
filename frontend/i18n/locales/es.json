@@ -417,6 +417,10 @@
     "p1": "Soy Pablo Diez, desarrollador full-stack independiente en Ibiza. Diseño y programo webs, software a medida y automatizaciones con IA, de la base de datos a la última pantalla.",
     "p2": "Vengo de la seguridad ofensiva: empecé investigando cómo se atacan los sistemas y después me dediqué a construirlos. Esa forma de mirar se queda: cada decisión técnica la pienso también desde el lado de quien intentaría romperla.",
     "p3": "Trabajo con negocios de la isla, empresas de fuera y fundadores que necesitan llevar una idea a producción. Siempre directamente, sin intermediarios: quien te escucha es quien construye.",
+    "story": {
+      "title": "Cómo llegué hasta aquí.",
+      "lead": "Por orden: de la primera clase de sistemas a lo que hoy está en producción."
+    },
     "principlesTitle": "Cómo trabajo",
     "principles": [
       {
