@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import { STORY, STORY_INTRO } from '~/content/story'
+import { STORY, STORY_INTRO, STORY_SIGN, type StoryChapter } from '~/content/story'
 
 /**
- * The story as a builder's log: one entry per year hanging from a course down the
- * left, each with its tag, what it left behind (spec rows) and, when it shipped
- * something, the window of that work (its recording plays while a fine pointer
- * rests on the entry). As the visitor reads, the course fills to the entry being
+ * The owner's story, in their own words, as a builder's log: one entry per age
+ * or year hanging from a course down the left, each with its tag, the owner's
+ * paragraphs, what it left behind (spec rows) and, when it shipped something, the
+ * window of that work (its recording plays while a fine pointer rests on the
+ * entry). The owner's sign-off closes the log. As the visitor reads, the course fills to the entry being
  * read and each year it reaches lights up. Without JavaScript or with reduced
  * motion the whole course is lit and nothing moves.
  */
 const { t, locale } = useI18n()
 const lang = computed(() => (locale.value === 'en' ? 'en' as const : 'es' as const))
 const intro = computed(() => STORY_INTRO[lang.value] || t('about.story.lead'))
+const markOf = (c: StoryChapter) => (typeof c.mark === 'string' ? c.mark : c.mark[lang.value])
 
 const list = ref<HTMLElement | null>(null)
 const items = ref<HTMLElement[]>([])
@@ -51,12 +53,14 @@ onMounted(() => {
     <div ref="list" class="timeline crop-marks">
       <span class="course" aria-hidden="true" />
       <ol class="chapters">
-        <li v-for="(c, i) in STORY" :key="c.year" ref="items" class="chapter" :class="{ reached: i <= reached }" :data-window-host="c.window ? '' : undefined">
-          <p class="year tabular">{{ c.year }}</p>
+        <li v-for="(c, i) in STORY" :key="markOf(c)" ref="items" class="chapter" :class="{ reached: i <= reached }" :data-window-host="c.window ? '' : undefined">
+          <p class="mark tabular">{{ markOf(c) }}<span v-if="c.unit" class="unit">{{ c.unit[lang] }}</span></p>
           <div class="entry">
             <SheetReg :tag="c.tag[lang]" :tone="c.tone" />
             <h3 class="title">{{ c.title[lang] }}</h3>
-            <p class="body">{{ c.body[lang] }}</p>
+            <div class="body">
+              <p v-for="(para, j) in c.body[lang]" :key="j">{{ para }}</p>
+            </div>
             <div class="proof" :class="{ 'with-window': c.window }">
               <SheetSpec :rows="c.spec[lang]" />
               <SheetWindow v-if="c.window" :media="c.window.media" :label="c.window.label" :status="c.window.status[lang]" />
@@ -64,6 +68,7 @@ onMounted(() => {
           </div>
         </li>
       </ol>
+      <p class="sign">{{ STORY_SIGN[lang] }}</p>
     </div>
   </section>
 </template>
@@ -114,7 +119,7 @@ onMounted(() => {
   transition: background-color 0.5s var(--ease-out-quart), box-shadow 0.5s var(--ease-out-quart);
 }
 .chapter.reached::before { background: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); }
-.year {
+.mark {
   font-size: clamp(2.25rem, 1.5rem + 2.6vw, 4.25rem);
   font-weight: 740;
   line-height: 0.9;
@@ -122,13 +127,20 @@ onMounted(() => {
   color: var(--color-mute);
   transition: color 0.6s var(--ease-out-quart);
 }
-.chapter.reached .year { color: var(--color-ink); }
+/* "años" under an age, small enough to keep the mark one word. */
+.unit { display: block; margin-top: 0.5rem; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; line-height: 1.2; }
+.chapter.reached .mark { color: var(--color-ink); }
 .entry { display: grid; align-content: start; min-width: 0; }
 .title { margin-top: 1.25rem; font-size: clamp(1.3125rem, 1.05rem + 0.8vw, 1.75rem); font-weight: 720; line-height: 1.15; letter-spacing: -0.022em; }
-.body { margin-top: 0.75rem; max-width: 62ch; color: var(--color-ink-2); }
+.body { display: grid; gap: 1rem; margin-top: 0.75rem; max-width: 64ch; color: var(--color-ink-2); }
+.body p { text-wrap: pretty; }
 .proof { display: grid; gap: 1.75rem; margin-top: 1.5rem; }
 
+/* The owner's sign-off, set like a signature under the log. */
+.sign { padding: 0 0 var(--pad) 2rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); font-weight: 740; letter-spacing: -0.03em; color: var(--color-ink); }
+
 @media (min-width: 48rem) {
+  .sign { padding-left: calc(2.5rem + clamp(7rem, 14vw, 12rem) + 1.5rem); }
   .chapter { grid-template-columns: clamp(7rem, 14vw, 12rem) minmax(0, 1fr); padding-left: 2.5rem; }
   .chapter + .chapter::after { left: 2.5rem; }
   .chapter::before { top: calc(var(--pad) + 1rem); }
@@ -138,6 +150,6 @@ onMounted(() => {
   .proof.with-window { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; gap: clamp(1.75rem, 3vw, 3rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chapter::before, .year { transition: none; }
+  .chapter::before, .mark { transition: none; }
 }
 </style>

@@ -1,108 +1,202 @@
 import type { TagTone } from '~/utils/sheet'
 
 /**
- * The owner's story on About, one chapter per year, in first person, as a
- * builder's log: each year carries its tag, what it left behind (spec rows) and,
- * when there is one, the window of the work it shipped.
+ * The owner's story on About, in their own words, as a builder's log: each entry
+ * is an age or a year with its tag, the owner's paragraphs, what it left behind
+ * (spec rows) and, when it shipped something, the window of that work.
  *
- * DRAFT: every chapter below is assembled only from facts already published on the
- * site (credentials.ts, the case studies and their dates in the database). The owner
- * is writing the real text: replace `intro` and each chapter's `title` and `body`
- * here, in both languages. Never add a fact that is not true; never add
- * years-of-experience claims (PRODUCT.md › Evidence on Hand).
+ * The Spanish text is the owner's final version (2026-12-07), kept word for word:
+ * change it only when the owner does. The English is a faithful translation of it.
+ * The spec rows hold facts the owner confirmed or the site already publishes.
+ * Never add a fact that is not true; never add years-of-experience claims
+ * (PRODUCT.md › Evidence on Hand).
  */
 type Localized = Record<'es' | 'en', string>
 type LocalizedRows = Record<'es' | 'en', { k: string, v: string[] }[]>
 
 export interface StoryChapter {
-  /** The year, shown large beside the chapter. */
-  year: string
-  /** What the year was about, on the brandboard tag; the tones run from outline (the start) to tally (now). */
+  /** The large mark beside the entry: an age or a year. */
+  mark: string | Localized
+  /** Set under an age ("años"). */
+  unit?: Localized
+  /** What the entry is about, on the brandboard tag; the tones run from outline (the start) to tally (now). */
   tag: Localized
   tone: TagTone
   title: Localized
-  body: Localized
-  /** What the year left behind: places, certificates, repositories, shipped work. */
+  /** The owner's paragraphs. */
+  body: Record<'es' | 'en', string[]>
+  /** What the entry left behind: places, courses, repositories, shipped work. */
   spec: LocalizedRows
-  /** The window of the work the year shipped (a recording in /public/media). */
+  /** The window of the work the entry shipped (a recording in /public/media). */
   window?: { media: string, label: string, status: Localized }
 }
 
-/** Optional opening paragraph in the owner's words; hidden while empty. */
+/** Optional opening paragraph above the log; hidden while empty. */
 export const STORY_INTRO: Localized = { es: '', en: '' }
 
+/** The owner's sign-off, set after the last entry. */
+export const STORY_SIGN: Localized = { es: 'Mi vida.', en: 'My life.' }
+
+const YEARS: Localized = { es: 'años', en: 'years old' }
 const LIVE: Localized = { es: 'En producción', en: 'In production' }
 
 export const STORY: StoryChapter[] = [
   {
-    year: '2022',
-    tag: { es: 'Sistemas', en: 'Systems' },
+    mark: '6',
+    unit: YEARS,
+    tag: { es: 'Ordenadores', en: 'Computers' },
     tone: 'line',
-    title: { es: 'Empecé por las máquinas.', en: 'I started with the machines.' },
+    title: { es: 'Mi primer ordenador.', en: 'My first computer.' },
     body: {
-      es: 'Entro en el Grado Medio en Sistemas Microinformáticos y Redes del IES Sa Colomina: montar y mantener equipos, sistemas operativos y redes. Ahí aprendo que debajo de cada aplicación hay una máquina, y alguien que la mantiene.',
-      en: 'I start the vocational degree in microcomputer systems and networks at IES Sa Colomina: building and maintaining computers, operating systems and networks. That is where I learn that under every application there is a machine, and someone who looks after it.',
+      es: [
+        'Me llamo Pablo Diez. Desde muy pequeño tuve una figura paterna que me introdujo en el mundo de la tecnología. Desde que tengo uso de razón he trasteado con componentes, ordenadores o cualquier aparato electrónico que encontraba por casa. A día de hoy estoy seguro de que habré roto una infinidad de dispositivos en casa, pero también sé que mis padres no lo veían como «el niño rompiendo cosas»: lo veían como alguien que estaba experimentando y aprendiendo.',
+        'A los 6 años experimenté con mi primer ordenador. Era de mi tía, que decía que ya no funcionaba; yo no quise creérmelo y conseguí hacerlo funcionar. Como «premio» por haberlo arreglado, me lo regalaron. No era gran cosa: un Windows, exactamente un Windows XP.',
+        'Desde ese momento empecé a adentrarme en el mundo de internet, que, como todo, tiene su parte buena y su parte mala. Yo solo era un niño, e hice lo que haría cualquier niño con un ordenador: disfrutar.',
+        'Con el tiempo aprendí lo que era «buscarme la vida» para solucionar cosas que la gente de mi alrededor no sabía contestarme. Avanzaba rápido para ser un niño: descubrí que podía encontrar la solución a cualquier problema con un par de búsquedas, porque, por aquel entonces, los problemas con los que me topaba ya los había resuelto alguien y los había publicado en algún foro.',
+        'Con los años me di cuenta de que la solución a los problemas con los que me topaba ya no era tan fácil de encontrar, y eso me hizo entender que podía ser yo quien fuese la «salvación» de otra persona.',
+      ],
+      en: [
+        'My name is Pablo Diez. From a very young age I had a father figure who introduced me to the world of technology. For as long as I can remember I have tinkered with components, computers or any electronic device I could find around the house. To this day I am sure I must have broken countless devices at home, but I also know my parents never saw it as “the kid breaking things”: they saw someone who was experimenting and learning.',
+        'At 6 I experimented with my first computer. It was my aunt’s, and she said it no longer worked; I refused to believe it and got it running. As a “reward” for fixing it, they gave it to me. It was nothing special: a Windows machine, Windows XP to be exact.',
+        'From that moment I started finding my way into the internet, which, like everything, has its good side and its bad side. I was just a kid, and I did what any kid with a computer would do: enjoy it.',
+        'Over time I learnt what it meant to “figure things out on my own” to solve things the people around me couldn’t answer. I moved fast for a kid: I found I could solve any problem with a couple of searches, because back then the problems I ran into had already been solved by someone and posted on some forum.',
+        'Over the years I realised the solutions to the problems I ran into were no longer so easy to find, and that made me see that I could be someone else’s “lifeline”.',
+      ],
     },
     spec: {
-      es: [{ k: 'Dónde', v: ['IES Sa Colomina, Ibiza'] }, { k: 'Aprendí', v: ['Montaje', 'Sistemas operativos', 'Redes'] }],
-      en: [{ k: 'Where', v: ['IES Sa Colomina, Ibiza'] }, { k: 'Learnt', v: ['Building', 'Operating systems', 'Networks'] }],
+      es: [{ k: 'Primer equipo', v: ['Windows XP, el ordenador de mi tía'] }, { k: 'Aprendí', v: ['Buscando en foros'] }],
+      en: [{ k: 'First machine', v: ['Windows XP, my aunt’s computer'] }, { k: 'Learnt', v: ['Searching forums'] }],
     },
   },
   {
-    year: '2023',
-    tag: { es: 'Seguridad', en: 'Security' },
-    tone: 'paper',
-    title: { es: 'Primero, cómo se protege.', en: 'First, how to protect it.' },
+    mark: '11',
+    unit: YEARS,
+    tag: { es: 'Móviles', en: 'Phones' },
+    tone: 'line',
+    title: { es: 'Del ordenador al móvil.', en: 'From computers to phones.' },
     body: {
-      es: 'En febrero saco mi primer certificado, sobre cómo protegerse en la red, y en marzo aprendo Python. Tres semanas después subo a GitHub un escáner de puertos, el repositorio público más antiguo que conservo. Ese año empiezo SecurEntry, un gestor de contraseñas, y en octubre Nightmare Framework, un framework de C2 para laboratorios de pentesting.',
-      en: 'In February I earn my first certificate, on staying safe online, and in March I learn Python. Three weeks later I push a port scanner to GitHub, the oldest public repository I still keep. That year I start SecurEntry, a password manager, and in October Nightmare Framework, a C2 framework for pentesting labs.',
+      es: [
+        'A los 11 años di el salto a los móviles y los smartwatches, algo que entonces me parecía súper complejo y delicado. Como cualquiera, empecé siguiendo al pie de la letra vídeos de YouTube.',
+        'Hasta los 15 años esas fueron mis dos principales habilidades. Tenía un repertorio de herramientas de todo tipo, desde microdestornilladores hasta pulseras antiestáticas (totalmente necesarias para los ordenadores antiguos, por cierto).',
+      ],
+      en: [
+        'At 11 I made the jump to phones and smartwatches, which back then seemed super complex and delicate to me. Like anyone, I started by following YouTube videos to the letter.',
+        'Until I was 15, those were my two main skills. I had a collection of tools of every kind, from precision screwdrivers to anti-static wristbands (absolutely essential for old computers, by the way).',
+      ],
     },
     spec: {
-      es: [{ k: 'Certificados', v: ['Seguridad en la red', 'Python', 'Hacking ético'] }, { k: 'Repositorios', v: ['Escáner de puertos', 'SecurEntry', 'Nightmare Framework'] }],
-      en: [{ k: 'Certificates', v: ['Online safety', 'Python', 'Ethical hacking'] }, { k: 'Repositories', v: ['Port scanner', 'SecurEntry', 'Nightmare Framework'] }],
+      es: [{ k: 'Reparo', v: ['Móviles', 'Smartwatches', 'Ordenadores'] }, { k: 'Para', v: ['Amigos', 'Familia', 'Gente de Ibiza que llega por el boca a boca'] }],
+      en: [{ k: 'Repairs', v: ['Phones', 'Smartwatches', 'Computers'] }, { k: 'For', v: ['Friends', 'Family', 'People in Ibiza who hear by word of mouth'] }],
     },
   },
   {
-    year: '2024',
+    mark: '15',
+    unit: YEARS,
     tag: { es: 'Hacking', en: 'Hacking' },
-    tone: 'ultra',
-    title: { es: 'Aprender cómo se rompe.', en: 'Learning how it breaks.' },
+    tone: 'paper',
+    title: { es: 'El camino del hacking.', en: 'The hacking path.' },
     body: {
-      es: 'Termino Introducción al Hacking de Hack4u: el OWASP Top 10 explotado a mano, escalada de privilegios y máquinas resueltas de principio a fin. Es lo que más cambió mi forma de programar. De febrero a junio hago las prácticas en el Ayuntamiento de Eivissa: sus sistemas, el portal municipal y una auditoría de seguridad de sus equipos Windows.',
-      en: 'I complete Hack4u\'s Introduction to Hacking: the OWASP Top 10 exploited by hand, privilege escalation and machines solved end to end. It is what changed how I write code the most. From February to June I intern at Ibiza Town Council: its systems, the municipal portal and a security audit of its Windows machines.',
+      es: [
+        'Los 15 fueron el punto en el que, como muchos jóvenes, te preguntas qué hacer con tu vida. En realidad no me atraía dedicarme a reparar ordenadores o móviles y, después de pensarlo mucho, al acabar 4.º de la ESO decidí ir por el camino del hacking.',
+        'Al principio, aprender hacking se me iba un poco de las manos: no encontraba buen material ni contenido de calidad actualizado. Hasta que di con el canal de S4vitar (Marcelo Vázquez), que por entonces no tenía ninguna plataforma de cursos: solo su canal de YouTube y sus directos.',
+      ],
+      en: [
+        'Fifteen was the point where, like many young people, you ask yourself what to do with your life. Repairing computers or phones didn’t really appeal to me as a career and, after a lot of thought, when I finished secondary school I decided to go down the hacking path.',
+        'At first, learning hacking got a bit out of hand: I couldn’t find good material or quality, up-to-date content. Until I came across the channel of S4vitar (Marcelo Vázquez), who back then had no course platform at all: just his YouTube channel and his live streams.',
+      ],
     },
     spec: {
-      es: [{ k: 'Formación', v: ['Introducción al Hacking, 53\u00A0h', 'Entorno Linux'] }, { k: 'Prácticas', v: ['Ayuntamiento de Eivissa, de febrero a junio'] }, { k: 'Título', v: ['Grado Medio en Sistemas Microinformáticos y Redes'] }],
-      en: [{ k: 'Training', v: ['Introduction to Hacking, 53\u00A0h', 'Linux environment'] }, { k: 'Internship', v: ['Ibiza Town Council, February to June'] }, { k: 'Degree', v: ['Microcomputer Systems and Networks'] }],
+      es: [{ k: 'Decido', v: ['Hacking, al acabar 4.º de la ESO'] }, { k: 'Aprendo con', v: ['El canal de S4vitar'] }],
+      en: [{ k: 'Decided', v: ['Hacking, after secondary school'] }, { k: 'Learnt with', v: ['S4vitar’s channel'] }],
     },
   },
   {
-    year: '2025',
+    mark: '2023',
+    tag: { es: 'Programación', en: 'Programming' },
+    tone: 'paper',
+    title: { es: 'La pared de la programación.', en: 'The programming wall.' },
+    body: {
+      es: [
+        'En el camino de aprender hacking me topé con una pared bastante alta: la programación. Para ser un buen destructor, la mejor base era ser un buen constructor: llegar a saber cómo está hecho algo para identificar sus posibles puntos de entrada.',
+        'Nate Gentile era (y es) un creador al que seguía desde hacía tiempo, y no mucho antes había creado Mastermind (mastermind.ac), su academia. Mastermind ocupa un lugar sagrado en mis recuerdos: dejando un poco de lado el hacking (todavía no tenía nivel para los CTF), me adentré en la programación con su curso de Python, súper completo, detallado, con ejercicios en cada capítulo y muy interactivo.',
+        'Ese curso coincidió con el inicio del Grado Medio en Sistemas Microinformáticos y Redes, en el IES Sa Colomina, que empecé al acabar 4.º. El grado se me hizo muy sencillo; tanto, que pedí hacer la prueba de acceso a grado superior, pero me dijeron que hasta los 19 no podía. Así que aproveché las horas a mi manera: como la clase me resultaba sencilla, mientras tanto yo iba avanzando con el curso de Python.',
+        'Al acabar el curso empecé a juntar aficiones, programación y ciberseguridad, y creé un escáner de puertos, servicios y vulnerabilidades que no necesitaba el binario de Nmap. Encontré un repositorio desactualizado llamado «nmap_vscan», lo pasé a Python 3, lo arreglé y lo publiqué en PyPI para poder usarlo en mi escáner.',
+        'Con las bases de programación asentadas, me metí de lleno en el mundo del hacking, desde Metasploitable hasta Hack The Box. Pero, como te imaginarás, no fue de un salto: pasé por el curso de S4vitar en Mastermind, por su contenido público en YouTube y sus directos, y por su propia plataforma, Hack4u.',
+      ],
+      en: [
+        'On the way to learning hacking I hit a pretty high wall: programming. To be a good destroyer, the best foundation was being a good builder: getting to know how something is made in order to spot its possible entry points.',
+        'Nate Gentile was (and still is) a creator I had followed for a long time, and not long before he had founded Mastermind (mastermind.ac), his academy. Mastermind holds a sacred place in my memories: setting hacking aside for a while (I wasn’t at CTF level yet), I got into programming with its Python course, super complete, detailed, with exercises in every chapter and very interactive.',
+        'That course coincided with the start of my vocational degree in Microcomputer Systems and Networks at IES Sa Colomina, which I began after finishing secondary school. The degree felt very easy to me; so easy that I asked to sit the entrance exam for the higher-level degree, but they told me I couldn’t until I was 19. So I made use of the hours my own way: since the classes were easy for me, I kept working through the Python course in the meantime.',
+        'When I finished the course I started combining my hobbies, programming and cybersecurity, and built a port, service and vulnerability scanner that didn’t need the Nmap binary. I found an outdated repository called “nmap_vscan”, ported it to Python 3, fixed it and published it on PyPI so I could use it in my scanner.',
+        'With the programming basics in place, I threw myself fully into hacking, from Metasploitable to Hack The Box. But, as you can imagine, it didn’t happen in one leap: I went through S4vitar’s course on Mastermind, his public content on YouTube and his live streams, and his own platform, Hack4u.',
+      ],
+    },
+    spec: {
+      es: [{ k: 'Grado', v: ['Sistemas Microinformáticos y Redes, IES Sa Colomina'] }, { k: 'Cursos', v: ['Python', 'Hacking ético, con Mastermind'] }, { k: 'Publico', v: ['Escáner de puertos', 'nmap_vscan en PyPI', 'SecurEntry'] }],
+      en: [{ k: 'Degree', v: ['Microcomputer Systems and Networks, IES Sa Colomina'] }, { k: 'Courses', v: ['Python', 'Ethical hacking, with Mastermind'] }, { k: 'Published', v: ['Port scanner', 'nmap_vscan on PyPI', 'SecurEntry'] }],
+    },
+  },
+  {
+    mark: '2024',
+    tag: { es: 'Prácticas', en: 'Internship' },
+    tone: 'ultra',
+    title: { es: 'Un profesor más.', en: 'Another teacher in the class.' },
+    body: {
+      es: [
+        'En el segundo año del grado llegó un punto en el que era como un profesor más en la clase: un apoyo cercano para mis compañeros. Lo que de pequeño buscaba en los foros, ahora lo daba yo en persona.',
+        'Las prácticas también las hice adelantadas. Mi profesor fue el único del instituto al que le permitieron algo así, y me dejó hacerlas a la par que el curso: de febrero a junio de 2024, por la mañana hacía media jornada de prácticas en el Ayuntamiento de Eivissa y, de 15:30 a 21:30, estaba en el instituto. En el Ayuntamiento me encargué del mantenimiento de sus sistemas, mejoré páginas del portal municipal y llegué a hacer una auditoría de seguridad de sus equipos Windows: por primera vez, lo que había aprendido atacando máquinas de laboratorio servía para proteger un sistema real.',
+        'Con el tiempo acabé dándome cuenta de que prefería construir de forma segura antes que dedicarme a «destruir».',
+      ],
+      en: [
+        'In the second year of the degree I reached a point where I was like another teacher in the class: someone close my classmates could lean on. What I used to look for in forums as a kid, I was now giving in person.',
+        'I also did my internship early. My teacher was the only one at the school who was allowed to do something like this, and let me do it alongside the course: from February to June 2024, I spent the mornings on a half-day internship at Ibiza Town Council and, from 3:30 to 9:30 pm, I was at school. At the Town Council I looked after their systems, improved pages of the municipal portal and even carried out a security audit of their Windows machines: for the first time, what I had learnt attacking lab machines was helping protect a real system.',
+        'Over time I came to realise that I preferred building securely to devoting myself to “destroying”.',
+      ],
+    },
+    spec: {
+      es: [{ k: 'Prácticas', v: ['Ayuntamiento de Eivissa, de febrero a junio'] }, { k: 'Auditoría', v: ['Dos dominios Windows'] }, { k: 'Certificado', v: ['Introducción al Hacking, Hack4u'] }, { k: 'Título', v: ['Grado Medio en Sistemas Microinformáticos y Redes'] }],
+      en: [{ k: 'Internship', v: ['Ibiza Town Council, February to June'] }, { k: 'Audit', v: ['Two Windows domains'] }, { k: 'Certificate', v: ['Introduction to Hacking, Hack4u'] }, { k: 'Degree', v: ['Microcomputer Systems and Networks'] }],
+    },
+  },
+  {
+    mark: '2025',
     tag: { es: 'Producto', en: 'Product' },
     tone: 'oxide',
-    title: { es: 'Dentro de una inmobiliaria.', en: 'Inside an estate agency.' },
+    title: { es: 'Construir de verdad.', en: 'Building for real.' },
     body: {
-      es: 'Vivo el día a día de una inmobiliaria: demasiadas pestañas, datos repetidos y tareas a mano. En mayo empiezo Vestta, el CRM que le faltaba. En octubre publico la web de Vestta y la de NextLevelApps.',
-      en: 'I live the day-to-day of an estate agency: too many tabs, duplicated data and manual chores. In May I start Vestta, the CRM it was missing. In October I publish the Vestta website and NextLevelApps\'.',
+      es: [
+        'La ocasión de hacerlo de verdad llegó cuando me tocó vivir el día a día de una inmobiliaria: demasiadas pestañas abiertas, datos repetidos y tareas que se hacían a mano porque ninguna herramienta terminaba de hablar con las demás. En mayo de 2025 empecé Vestta, el CRM que le faltaba, y hoy es una plataforma para agencias inmobiliarias que reúne clientes, propiedades, oportunidades, documentos y WhatsApp en un mismo sitio.',
+      ],
+      en: [
+        'The chance to do it for real came when I found myself living the day-to-day of an estate agency: too many open tabs, duplicated data and tasks done by hand because no tool really talked to the others. In May 2025 I started Vestta, the CRM it was missing, and today it is a platform for estate agencies that brings clients, properties, opportunities, documents and WhatsApp together in one place.',
+      ],
     },
     spec: {
-      es: [{ k: 'Empiezo', v: ['Vestta CRM, en mayo'] }, { k: 'Publico', v: ['vestta.io', 'NextLevelApps'] }, { k: 'Certificado', v: ['Python Ofensivo, Hack4u'] }],
-      en: [{ k: 'Started', v: ['Vestta CRM, in May'] }, { k: 'Published', v: ['vestta.io', 'NextLevelApps'] }, { k: 'Certificate', v: ['Offensive Python, Hack4u'] }],
+      es: [{ k: 'Antes', v: ['Proyectos propios para empezar un negocio'] }, { k: 'Empiezo', v: ['Vestta CRM, en mayo'] }, { k: 'Publico', v: ['vestta.io', 'NextLevelApps'] }],
+      en: [{ k: 'Before', v: ['My own projects to start a business'] }, { k: 'Started', v: ['Vestta CRM, in May'] }, { k: 'Published', v: ['vestta.io', 'NextLevelApps'] }],
     },
-    window: { media: 'vestta-web', label: 'vestta.io', status: LIVE },
+    window: { media: 'vestta-tour', label: 'Vestta CRM', status: { es: 'En uso', en: 'In use' } },
   },
   {
-    year: '2026',
+    mark: { es: 'Hoy', en: 'Today' },
     tag: { es: 'Ahora', en: 'Now' },
     tone: 'tally',
-    title: { es: 'En producción.', en: 'In production.' },
+    title: { es: 'Seguir escribiéndola.', en: 'Still writing it.' },
     body: {
-      es: 'Aprendo Rust y, menos de un mes después, abro mi primer repositorio en él; hoy la API de esta web está escrita en Rust. Publico la web de Tierras de Ibiza, conectada con Vestta, y la de Post Producciones, y La Casa de Susana está en camino.',
-      en: 'I learn Rust and, less than a month later, open my first repository in it; today the API behind this site is written in Rust. I publish the Tierras de Ibiza website, connected to Vestta, and Post Producciones\', and La Casa de Susana is on its way.',
+      es: [
+        'A día de hoy he hecho innumerables proyectos: gestores de contraseñas con interfaz gráfica en Python y PySimpleGUI (que en su momento era totalmente libre de usar), como SecurEntry; crackers de Wi-Fi; Nightmare Framework, un framework ofensivo en C (un RAT); páginas web, CRM... Entre las webs, las de Tierras de Ibiza, Post Producciones y NextLevelApps, y la de La Casa de Susana en camino. Y sigo aprendiendo: en 2026 aprendí Rust, y hoy la API de mi propia web está escrita en él.',
+        'Y aunque a los 15 no me atraía dedicarme a reparar, hoy también arreglo ordenadores y móviles para otros, e imprimo piezas en 3D.',
+        'He disfrutado cada paso y cada decisión de mi camino, porque me han llevado a ser la persona que soy hoy: con más ganas de aprender, de seguir avanzando y, sobre todo, con muchas ganas de volver a leer esta historia y seguir escribiéndola.',
+      ],
+      en: [
+        'To date I have built countless projects: password managers with a graphical interface in Python and PySimpleGUI (which back then was completely free to use), like SecurEntry; Wi-Fi crackers; Nightmare Framework, an offensive framework in C (a RAT); websites, CRMs… Among the websites, those for Tierras de Ibiza, Post Producciones and NextLevelApps, with La Casa de Susana on its way. And I keep learning: in 2026 I learnt Rust, and today the API behind my own website is written in it.',
+        'And although at 15 repairing didn’t appeal to me as a career, today I also fix computers and phones for others, and 3D print parts.',
+        'I have enjoyed every step and every decision along the way, because they have made me the person I am today: keener to learn, to keep moving forward and, above all, keen to read this story again and keep writing it.',
+      ],
     },
     spec: {
-      es: [{ k: 'Aprendo', v: ['Rust, con Rustlang en Español'] }, { k: 'Publico', v: ['Tierras de Ibiza', 'Post Producciones', 'Esta web'] }, { k: 'En camino', v: ['La Casa de Susana'] }],
-      en: [{ k: 'Learnt', v: ['Rust, with Rustlang en Español'] }, { k: 'Published', v: ['Tierras de Ibiza', 'Post Producciones', 'This site'] }, { k: 'On its way', v: ['La Casa de Susana'] }],
+      es: [{ k: 'Trabajo', v: ['Por cuenta propia, como autónomo'] }, { k: 'Publico', v: ['Tierras de Ibiza', 'Post Producciones', 'Esta web'] }, { k: 'En camino', v: ['La Casa de Susana'] }, { k: 'Aprendo', v: ['Rust'] }],
+      en: [{ k: 'Work', v: ['Self-employed, on my own account'] }, { k: 'Published', v: ['Tierras de Ibiza', 'Post Producciones', 'This site'] }, { k: 'On its way', v: ['La Casa de Susana'] }, { k: 'Learning', v: ['Rust'] }],
     },
     window: { media: 'tierras', label: 'tierrasdeibiza.com', status: LIVE },
   },
