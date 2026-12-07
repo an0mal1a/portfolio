@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-23T23:20:51+00:00",
+  "generatedAt": "2026-12-07T10:45:25+00:00",
   "title": "Design System: Pablo Diez",
   "extensions": {
     "colorMeta": {
@@ -34,6 +34,21 @@
           "#ffcfb9"
         ]
       },
+      "on-tally": {
+        "role": "primary",
+        "displayName": "On Tally",
+        "canonical": "oklch(15.0% 0.003 67.5)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262524",
+          "#434240",
+          "#626160",
+          "#838281",
+          "#a6a5a3",
+          "#cac9c7",
+          "#efeeed"
+        ]
+      },
       "ground": {
         "role": "neutral",
         "displayName": "Film Black",
@@ -49,9 +64,39 @@
           "#efeeed"
         ]
       },
+      "tile": {
+        "role": "neutral",
+        "displayName": "Graphite Tile",
+        "canonical": "oklch(20.6% 0.004 67.6)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262422",
+          "#44413e",
+          "#63605d",
+          "#84817e",
+          "#a7a4a1",
+          "#cbc8c5",
+          "#f0eeeb"
+        ]
+      },
+      "tile-2": {
+        "role": "neutral",
+        "displayName": "Lighter Graphite",
+        "canonical": "oklch(24.6% 0.008 72.3)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#45423d",
+          "#64615b",
+          "#85827c",
+          "#a8a49e",
+          "#ccc8c2",
+          "#f1eee9"
+        ]
+      },
       "raise": {
         "role": "neutral",
-        "displayName": "Raised Black",
+        "displayName": "Raised Black (panels)",
         "canonical": "oklch(18.8% 0.005 67.5)",
         "tonalRamp": [
           "#0c0b0a",
@@ -139,51 +184,6 @@
           "#f2eee8"
         ]
       },
-      "error": {
-        "role": "semantic",
-        "displayName": "Warm Error",
-        "canonical": "oklch(78.5% 0.105 33.4)",
-        "tonalRamp": [
-          "#190402",
-          "#42140b",
-          "#6f2819",
-          "#934838",
-          "#b86a58",
-          "#de8c7a",
-          "#ffb19e",
-          "#ffded1"
-        ]
-      },
-      "screen-paper": {
-        "role": "neutral",
-        "displayName": "Screen Paper",
-        "canonical": "oklch(96.4% 0.004 91.4)",
-        "tonalRamp": [
-          "#0b0b0a",
-          "#252523",
-          "#43423f",
-          "#62615f",
-          "#83827f",
-          "#a6a5a2",
-          "#cac9c6",
-          "#efeeec"
-        ]
-      },
-      "on-tally": {
-        "role": "primary",
-        "displayName": "On Tally",
-        "canonical": "oklch(15.0% 0.003 67.5)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#262524",
-          "#434240",
-          "#626160",
-          "#838281",
-          "#a6a5a3",
-          "#cac9c7",
-          "#efeeed"
-        ]
-      },
       "line": {
         "role": "neutral",
         "displayName": "Hairline",
@@ -243,6 +243,36 @@
           "#ccc9c2",
           "#f1eee9"
         ]
+      },
+      "error": {
+        "role": "semantic",
+        "displayName": "Warm Error",
+        "canonical": "oklch(78.5% 0.105 33.4)",
+        "tonalRamp": [
+          "#190402",
+          "#42140b",
+          "#6f2819",
+          "#934838",
+          "#b86a58",
+          "#de8c7a",
+          "#ffb19e",
+          "#ffded1"
+        ]
+      },
+      "screen-paper": {
+        "role": "neutral",
+        "displayName": "Screen Paper",
+        "canonical": "oklch(96.4% 0.004 91.4)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#43423f",
+          "#62615f",
+          "#83827f",
+          "#a6a5a2",
+          "#cac9c6",
+          "#efeeec"
+        ]
       }
     },
     "typographyMeta": {
@@ -256,27 +286,39 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Every home section heading (h-section)."
+        "purpose": "Every home and About section heading (h-section)."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Headings inside inner page sections (h-sub)."
+        "purpose": "Sub-section headings (h-sub)."
+      },
+      "tile-title": {
+        "displayName": "Tile Title",
+        "purpose": "Heading inside a tile or open grid item; service tiles a step larger."
       },
       "item": {
         "displayName": "Item",
-        "purpose": "Row and list item headings."
+        "purpose": "Trades, story subtitles, card names, service-landing rows."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Paragraph under a section heading, ink-2."
+        "purpose": "Paragraph under a section heading, ink-2, about 46ch."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Prose, 44-64ch."
+        "purpose": "Prose, 40-60ch."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "The story article only, ink-2, line-height 1.7."
+      },
+      "secondary": {
+        "displayName": "Secondary",
+        "purpose": "Grey lines under titles: meta, fact names, notes, counts, group names (600)."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Form labels, footer column titles, meta."
+        "purpose": "Form labels and legends."
       },
       "mono": {
         "displayName": "Literal Mono",
@@ -285,14 +327,29 @@
     },
     "shadows": [
       {
-        "name": "panel",
-        "value": "0 1px 0 rgb(238 234 227 / 0.06) inset, 0 40px 80px -40px rgb(0 0 0 / 0.9)",
-        "purpose": "Every raised panel."
+        "name": "screen-edge",
+        "value": "0 0 0 1px rgb(238 234 227 / 0.08), 0 40px 80px -40px rgb(0 0 0 / 0.9)",
+        "purpose": "The Vestta screen."
       },
       {
-        "name": "screen",
+        "name": "rising-still",
+        "value": "0 0 0 1px rgb(238 234 227 / 0.06), 0 -20px 50px -30px rgb(0 0 0 / 0.8)",
+        "purpose": "A product still rising from a tile's bottom edge."
+      },
+      {
+        "name": "popover",
+        "value": "0 0 0 1px rgb(238 234 227 / 0.08), 0 28px 56px -16px rgb(0 0 0 / 0.75)",
+        "purpose": "Story link preview."
+      },
+      {
+        "name": "lit-document",
         "value": "0 1px 0 rgb(238 234 227 / 0.1) inset, 0 36px 70px -24px rgb(0 0 0 / 0.85)",
-        "purpose": "Product recordings on the stage (rail and figures use 0 30px 60px -28px/-30px)."
+        "purpose": "Featured certificate, case premiere; rail and figures use 0 30px 60px -28px/-30px."
+      },
+      {
+        "name": "panel",
+        "value": "0 1px 0 rgb(238 234 227 / 0.06) inset, 0 40px 80px -40px rgb(0 0 0 / 0.9)",
+        "purpose": "The raised panel (contact form, lab, service landings)."
       },
       {
         "name": "field-focus",
@@ -302,24 +359,24 @@
       {
         "name": "focus-outline",
         "value": "outline: 2px solid #eeeae3; outline-offset: 4px",
-        "purpose": "Global :focus-visible."
+        "purpose": "Global :focus-visible; tiles outline whole when their link has focus."
       }
     ],
     "motion": [
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Movement: rises, slides, chevron nudges, screen turns."
+        "purpose": "Movement: rises, lifts, chevron nudges, card lean."
       },
       {
         "name": "ease-out-quart",
         "value": "cubic-bezier(0.25, 1, 0.5, 1)",
-        "purpose": "Colour, opacity and fill transitions (0.2-0.35s)."
+        "purpose": "Colour, opacity and fill transitions (0.2-0.45s)."
       },
       {
         "name": "ease-in-out-expo",
         "value": "cubic-bezier(0.87, 0, 0.13, 1)",
-        "purpose": "The stage headline settling into place (1.3s)."
+        "purpose": "The stage headline settling into place."
       },
       {
         "name": "reveal",
@@ -327,9 +384,29 @@
         "purpose": "v-reveal for headings and leads that start below the fold."
       },
       {
+        "name": "segment-fill",
+        "value": "rAF, scaleX(--run) from 0 to 1 over the chapter's stretch",
+        "purpose": "Vestta segmented control: the playing segment fills, then hands over."
+      },
+      {
+        "name": "caption-swap",
+        "value": "opacity 0.45s, translateY 0.375rem over 0.6s",
+        "purpose": "Vestta caption crossfade to the playing chapter."
+      },
+      {
+        "name": "tile-hover",
+        "value": "background tile to tile-2 0.3s; still lifts 0.375rem over 0.7s; recording fades in 0.4s",
+        "purpose": "Service tiles and cards under a fine pointer."
+      },
+      {
+        "name": "preview-lift",
+        "value": "opacity 0.22s, 0.375rem lift over 0.35s",
+        "purpose": "Story link preview appearing."
+      },
+      {
         "name": "stage-failsafe",
         "value": "2.8s",
-        "purpose": "CSS reveals the stage if the entrance script never runs; entrance skipped if hydration lands after 2.6s."
+        "purpose": "CSS reveals the stage if the entrance script never runs."
       },
       {
         "name": "status-breathe",
@@ -379,7 +456,7 @@
       "refersTo": "button-primary",
       "description": "Tally pill: the one primary action (contact, form submit).",
       "html": "<button class=\"ds-pill ds-pill-tally\">Cuéntame tu proyecto <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
-      "css": ".ds-pill{display:inline-flex;align-items:center;justify-content:center;gap:.5em;height:3.25rem;padding:0 1.6rem;border:0;border-radius:999px;font-family: 'Gantari', 'Gantari Fallback', ui-sans-serif, system-ui, sans-serif;font-size:1rem;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(.25,1,.5,1),transform .25s cubic-bezier(.16,1,.3,1)} .ds-pill svg{width:1.1em;height:1.1em;transition:transform .3s cubic-bezier(.16,1,.3,1)} .ds-pill:hover svg{transform:translateX(.15em)} .ds-pill:active{transform:scale(.98)} .ds-pill:focus-visible{outline:2px solid #eeeae3;outline-offset:4px} .ds-pill-tally{background:var(--color-tally,#ff4d2e);color:var(--color-on-tally,#0c0b0a)} .ds-pill-tally:hover{background:var(--color-tally-hover,#ff6a4f)}"
+      "css": ".ds-pill{display:inline-flex;align-items:center;justify-content:center;gap:.5em;height:3.25rem;padding:0 1.6rem;border:0;border-radius:999px;font-family:'Gantari','Gantari Fallback',ui-sans-serif,system-ui,sans-serif;font-size:1rem;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(.25,1,.5,1),transform .25s cubic-bezier(.16,1,.3,1)} .ds-pill svg{width:1.1em;height:1.1em;transition:transform .3s cubic-bezier(.16,1,.3,1)} .ds-pill:hover svg{transform:translateX(.15em)} .ds-pill:active{transform:scale(.98)} .ds-pill:focus-visible{outline:2px solid #eeeae3;outline-offset:4px} .ds-pill-tally{background:var(--color-tally,#ff4d2e);color:var(--color-on-tally,#0c0b0a)} .ds-pill-tally:hover{background:var(--color-tally-hover,#ff6a4f)}"
     },
     {
       "name": "Ghost Button",
@@ -387,7 +464,55 @@
       "refersTo": "button-ghost",
       "description": "Quiet companion pill on an ink wash.",
       "html": "<button class=\"ds-pill ds-pill-ghost\">Ver el caso</button>",
-      "css": ".ds-pill{display:inline-flex;align-items:center;justify-content:center;gap:.5em;height:3.25rem;padding:0 1.6rem;border:0;border-radius:999px;font-family: 'Gantari', 'Gantari Fallback', ui-sans-serif, system-ui, sans-serif;font-size:1rem;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(.25,1,.5,1),transform .25s cubic-bezier(.16,1,.3,1)} .ds-pill svg{width:1.1em;height:1.1em;transition:transform .3s cubic-bezier(.16,1,.3,1)} .ds-pill:hover svg{transform:translateX(.15em)} .ds-pill:active{transform:scale(.98)} .ds-pill:focus-visible{outline:2px solid #eeeae3;outline-offset:4px} .ds-pill-ghost{background:rgb(238 234 227 / .08);color:var(--color-ink,#eeeae3);font-weight:600} .ds-pill-ghost:hover{background:rgb(238 234 227 / .14)}"
+      "css": ".ds-pill{display:inline-flex;align-items:center;justify-content:center;gap:.5em;height:3.25rem;padding:0 1.6rem;border:0;border-radius:999px;font-family:'Gantari','Gantari Fallback',ui-sans-serif,system-ui,sans-serif;font-size:1rem;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .2s cubic-bezier(.25,1,.5,1),transform .25s cubic-bezier(.16,1,.3,1)} .ds-pill svg{width:1.1em;height:1.1em;transition:transform .3s cubic-bezier(.16,1,.3,1)} .ds-pill:hover svg{transform:translateX(.15em)} .ds-pill:active{transform:scale(.98)} .ds-pill:focus-visible{outline:2px solid #eeeae3;outline-offset:4px} .ds-pill-ghost{background:var(--color-ink-wash,rgb(238 234 227 / .08));color:var(--color-ink,#eeeae3);font-weight:600} .ds-pill-ghost:hover{background:var(--color-ink-wash-hover,rgb(238 234 227 / .14))}"
+    },
+    {
+      "name": "Round Button",
+      "kind": "button",
+      "refersTo": "round-button",
+      "description": "44px ink-wash circle: carousel paddles, pause/play.",
+      "html": "<button class=\"ds-round\" aria-label=\"Pausar\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg></button>",
+      "css": ".ds-round{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:999px;background:var(--color-ink-wash,rgb(238 234 227 / .08));color:var(--color-ink,#eeeae3);cursor:pointer;transition:background-color .25s cubic-bezier(.25,1,.5,1),opacity .25s} .ds-round svg{width:1.25rem;height:1.25rem} .ds-round:hover{background:var(--color-ink-wash-hover,rgb(238 234 227 / .14))} .ds-round:disabled{opacity:.35} .ds-round:focus-visible{outline:2px solid #eeeae3;outline-offset:4px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented-control",
+      "description": "Chapter control under the Vestta screen; the active segment fills as its stretch plays.",
+      "html": "<div class=\"ds-seg\" role=\"group\"><button class=\"on\" aria-pressed=\"true\" style=\"--run:.45\"><span class=\"f\"></span><span class=\"l\">Captación</span></button><button aria-pressed=\"false\"><span class=\"f\"></span><span class=\"l\">Matching</span></button><button aria-pressed=\"false\"><span class=\"f\"></span><span class=\"l\">WhatsApp</span></button><button aria-pressed=\"false\"><span class=\"f\"></span><span class=\"l\">Equipos</span></button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--color-tile,#1a1816)} .ds-seg button{position:relative;display:inline-flex;align-items:center;height:2.5rem;padding:0 1.125rem;overflow:hidden;border:0;border-radius:999px;background:none;font-family:'Gantari','Gantari Fallback',ui-sans-serif,system-ui,sans-serif;font-size:.9375rem;font-weight:600;white-space:nowrap;color:var(--color-mute,#8a847b);cursor:pointer;transition:color .3s cubic-bezier(.25,1,.5,1),background-color .3s cubic-bezier(.25,1,.5,1)} .ds-seg button:hover{color:var(--color-ink,#eeeae3)} .ds-seg button.on{background:var(--color-tile-2,#25221e);color:var(--color-ink,#eeeae3)} .ds-seg .f{position:absolute;inset:0;border-radius:inherit;background:rgb(238 234 227 / .1);transform:scaleX(0);transform-origin:0 50%} .ds-seg button.on .f{transform:scaleX(var(--run,0))} .ds-seg .l{position:relative} .ds-seg button:focus-visible{outline:2px solid #eeeae3;outline-offset:-2px}"
+    },
+    {
+      "name": "Service Tile",
+      "kind": "card",
+      "refersTo": "tile",
+      "description": "Graphite bento tile: the name is the link, the real still rises from the bottom edge.",
+      "html": "<a href=\"#\" class=\"ds-tile\"><span class=\"t\"><b>Software a medida</b><span class=\"p\">CRMs, paneles y plataformas que se adaptan a cómo trabaja tu equipo.</span><span class=\"m\">Ver el servicio <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></span></span><span class=\"shot\"></span></a>",
+      "css": ".ds-tile{display:grid;max-width:30rem;overflow:hidden;border-radius:clamp(1.25rem,.95rem + .9vw,1.75rem);background:var(--color-tile,#1a1816);color:var(--color-ink,#eeeae3);text-decoration:none;font-family:'Gantari','Gantari Fallback',ui-sans-serif,system-ui,sans-serif;transition:background-color .3s cubic-bezier(.25,1,.5,1)} .ds-tile:hover{background:var(--color-tile-2,#25221e)} .ds-tile:focus-visible{outline:2px solid #eeeae3;outline-offset:4px} .ds-tile .t{display:grid;justify-items:start;padding:2.25rem 2.25rem 0} .ds-tile b{font-size:2rem;font-weight:720;line-height:1.06;letter-spacing:-.028em} .ds-tile .p{margin-top:.75rem;color:var(--color-ink-2,#cfc9bf);font-size:1.0625rem;line-height:1.55} .ds-tile .m{display:inline-flex;align-items:center;gap:.25em;margin-top:1.25rem;font-weight:600} .ds-tile .m svg{width:1.1em;height:1.1em;transition:transform .3s cubic-bezier(.16,1,.3,1)} .ds-tile:hover .m svg{transform:translateX(3px)} .ds-tile .shot{display:block;aspect-ratio:16/10;margin:2rem 2.25rem 0;border-radius:.75rem .75rem 0 0;background:var(--color-screen-paper,#f4f3f0);box-shadow:0 0 0 1px rgb(238 234 227 / .06),0 -20px 50px -30px rgb(0 0 0 / .8);transition:transform .7s cubic-bezier(.16,1,.3,1)} .ds-tile:hover .shot{transform:translateY(-.375rem)}"
+    },
+    {
+      "name": "Inset Grouped List",
+      "kind": "custom",
+      "refersTo": "group-list",
+      "description": "Rounded graphite group, hairlines inset from the text, group name in grey above; tally dot = runs this site.",
+      "html": "<div class=\"ds-group\"><p class=\"h\">Frontend</p><ul><li><span><b>Nuxt</b><i>impablo.dev, Tierras de Ibiza</i></span><em aria-label=\"Funciona en esta web\"></em></li><li><span><b>Vue</b><i>Vestta</i></span><em aria-label=\"Funciona en esta web\"></em></li><li><span><b>TailwindCSS</b></span></li></ul></div>",
+      "css": ".ds-group{max-width:22rem;font-family:'Gantari','Gantari Fallback',ui-sans-serif,system-ui,sans-serif} .ds-group .h{margin:0;padding:0 1.125rem .625rem;font-size:.9375rem;font-weight:600;color:var(--color-mute,#8a847b)} .ds-group ul{margin:0;padding:0;list-style:none;border-radius:1.125rem;background:var(--color-tile,#1a1816);overflow:hidden} .ds-group li{position:relative;display:flex;align-items:center;gap:1rem;min-height:3.25rem;padding:.75rem 1.125rem} .ds-group li+li::before{content:'';position:absolute;top:0;left:1.125rem;right:0;border-top:1px solid var(--color-line,rgb(238 234 227 / .12))} .ds-group span{display:grid;gap:.125rem} .ds-group b{font-size:1.0625rem;font-weight:600;color:var(--color-ink,#eeeae3)} .ds-group i{font-style:normal;font-size:.875rem;color:var(--color-mute,#8a847b)} .ds-group em{margin-left:auto;width:.4375rem;height:.4375rem;border-radius:999px;background:var(--color-tally,#ff4d2e)}"
+    },
+    {
+      "name": "Link Preview",
+      "kind": "custom",
+      "refersTo": "popover",
+      "description": "Graphite popover on a story reference: title, source, one line.",
+      "html": "<p class=\"ds-ref-p\">Empecé a seguir a <a href=\"#\" class=\"ds-ref\">S4vitar</a> y su academia.</p><div class=\"ds-pop\"><p class=\"t\">nmap_vscan</p><p class=\"s\">github.com/an0mal1a</p><p class=\"l\">Escáner de versiones de servicios sobre nmap, escrito para aprender.</p><p class=\"m\">Python · ★ 12 · 2023</p></div>",
+      "css": ".ds-ref-p{margin:0 0 1rem;font-family:'Gantari','Gantari Fallback',ui-sans-serif,system-ui,sans-serif;font-size:1.125rem;line-height:1.7;color:var(--color-ink-2,#cfc9bf)} .ds-ref{color:var(--color-ink,#eeeae3);text-decoration:underline;text-decoration-color:rgb(238 234 227 / .32);text-decoration-thickness:1px;text-underline-offset:.22em;transition:text-decoration-color .2s} .ds-ref:hover,.ds-ref:focus-visible{text-decoration-color:currentColor} .ds-pop{width:20rem;padding:1rem 1.125rem 1.125rem;border-radius:1.125rem;background:var(--color-tile-2,#25221e);box-shadow:0 0 0 1px rgb(238 234 227 / .08),0 28px 56px -16px rgb(0 0 0 / .75);font-family:'Gantari','Gantari Fallback',ui-sans-serif,system-ui,sans-serif} .ds-pop p{margin:0} .ds-pop .t{font-size:1.0625rem;font-weight:700;letter-spacing:-.012em;color:var(--color-ink,#eeeae3)} .ds-pop .s,.ds-pop .m{margin-top:.125rem;font-size:.8125rem;color:var(--color-mute,#8a847b)} .ds-pop .l{margin-top:.625rem;font-size:.875rem;line-height:1.45;color:var(--color-ink-2,#cfc9bf)} .ds-pop .m{margin-top:.75rem}"
+    },
+    {
+      "name": "Trade With Icon Well",
+      "kind": "custom",
+      "refersTo": "icon-well",
+      "description": "Open-grid item: Lucide icon in a rounded graphite square, name, one line.",
+      "html": "<div class=\"ds-trade\"><span class=\"w\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z\"/><path d=\"M20.054 15.987H3.946\"/></svg></span><b>Ordenadores</b><p>Portátiles y sobremesa: diagnóstico, reparación, puesta a punto y ampliaciones.</p></div>",
+      "css": ".ds-trade{display:grid;max-width:20rem;font-family:'Gantari','Gantari Fallback',ui-sans-serif,system-ui,sans-serif} .ds-trade .w{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:1rem;background:var(--color-tile,#1a1816);color:var(--color-ink,#eeeae3)} .ds-trade svg{width:1.75rem;height:1.75rem} .ds-trade b{margin-top:1.25rem;font-size:1.375rem;font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--color-ink,#eeeae3)} .ds-trade p{margin:.5rem 0 0;color:var(--color-ink-2,#cfc9bf);line-height:1.55}"
     },
     {
       "name": "Link More",
@@ -395,15 +520,7 @@
       "refersTo": null,
       "description": "Inline link that leads somewhere: weight 600, chevron nudges on hover.",
       "html": "<a href=\"#\" class=\"ds-more\">Ver proyectos <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></a>",
-      "css": ".ds-more{display:inline-flex;align-items:center;gap:.25em;font-family: 'Gantari', 'Gantari Fallback', ui-sans-serif, system-ui, sans-serif;font-size:1.0625rem;font-weight:600;color:var(--color-ink,#eeeae3);text-decoration:none} .ds-more svg{width:1.1em;height:1.1em;transition:transform .25s cubic-bezier(.16,1,.3,1)} .ds-more:hover svg{transform:translateX(3px)} .ds-more:focus-visible{outline:2px solid #eeeae3;outline-offset:4px}"
-    },
-    {
-      "name": "Kind Chip",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "Pill radio for the project kind; selected inverts to ink.",
-      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"k\" checked><span>Web</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"k\"><span>Software a medida</span></label></div>",
-      "css": ".ds-chips{display:flex;gap:.5rem;flex-wrap:wrap} .ds-chip input{position:absolute;opacity:0;width:1px;height:1px} .ds-chip span{display:inline-flex;align-items:center;height:2.5rem;padding:0 1.1rem;border-radius:999px;font-family: 'Gantari', 'Gantari Fallback', ui-sans-serif, system-ui, sans-serif;font-size:.9375rem;font-weight:600;color:#cfc9bf;background:rgb(238 234 227 / .06);cursor:pointer;transition:background-color .2s,color .2s} .ds-chip:hover span{background:rgb(238 234 227 / .12);color:#eeeae3} .ds-chip input:checked+span{background:#eeeae3;color:#0c0b0a} .ds-chip input:focus-visible+span{outline:2px solid #eeeae3;outline-offset:3px}"
+      "css": ".ds-more{display:inline-flex;align-items:center;gap:.25em;font-family:'Gantari','Gantari Fallback',ui-sans-serif,system-ui,sans-serif;font-size:1.0625rem;font-weight:600;color:var(--color-ink,#eeeae3);text-decoration:none} .ds-more svg{width:1.1em;height:1.1em;transition:transform .25s cubic-bezier(.16,1,.3,1)} .ds-more:hover svg{transform:translateX(3px)} .ds-more:focus-visible{outline:2px solid #eeeae3;outline-offset:4px}"
     },
     {
       "name": "Text Field",
@@ -412,55 +529,24 @@
       "description": "Labelled field on a faint wash; focus turns the border to ink with a soft ring.",
       "html": "<div class=\"ds-field\"><label for=\"ds-n\">Nombre</label><input id=\"ds-n\" type=\"text\" placeholder=\"Tu nombre\"></div>",
       "css": ".ds-field{display:grid;gap:.5rem;font-family: 'Gantari', 'Gantari Fallback', ui-sans-serif, system-ui, sans-serif;} .ds-field label{font-size:.875rem;font-weight:600;color:#cfc9bf} .ds-field input{width:100%;border-radius:.75rem;border:1px solid rgb(238 234 227 / .12);background:rgb(238 234 227 / .04);padding:.8rem 1rem;font:inherit;font-size:1.0625rem;color:#eeeae3;caret-color:#ff4d2e;transition:border-color .2s,background-color .2s,box-shadow .2s} .ds-field input::placeholder{color:#8a847b} .ds-field input:hover{border-color:rgb(238 234 227 / .24)} .ds-field input:focus{outline:none;border-color:#eeeae3;background:rgb(238 234 227 / .06);box-shadow:0 0 0 3px rgb(238 234 227 / .12)}"
-    },
-    {
-      "name": "Solid Header",
-      "kind": "nav",
-      "refersTo": null,
-      "description": "Header once past the stage: logo, links in ink-2, small tally pill.",
-      "html": "<header class=\"ds-nav\"><span class=\"ds-brand\"><svg viewBox=\"0 0 138 150\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M 0 0 H 104 L 138 35 V 41 H 0 Z M 0 56 H 44 V 150 H 0 Z M 45 111 L 56 81 H 97 V 58 L 138 49 V 71 L 99 111 Z\"/></svg>PABLO</span><nav><a href=\"#\" class=\"on\">Servicios</a><a href=\"#\">Proyectos</a><a href=\"#\">Laboratorio</a><a href=\"#\">Sobre mí</a></nav><a href=\"#\" class=\"ds-cta\">Cuéntame tu proyecto</a></header>",
-      "css": ".ds-nav{display:flex;align-items:center;gap:1.5rem;height:4.5rem;padding:0 1.5rem;background:#0c0b0a;box-shadow:0 1px 0 rgb(238 234 227 / .12);font-family: 'Gantari', 'Gantari Fallback', ui-sans-serif, system-ui, sans-serif;} .ds-brand{display:inline-flex;align-items:flex-start;gap:.48em;margin-right:auto;font-size:1.375rem;font-weight:800;color:#eeeae3;line-height:1} .ds-brand svg{height:1.08em;width:auto} .ds-nav nav{display:flex;gap:1.75rem} .ds-nav nav a{font-size:.9375rem;font-weight:500;color:#cfc9bf;text-decoration:none;transition:color .2s} .ds-nav nav a:hover,.ds-nav nav a.on{color:#eeeae3} .ds-cta{display:inline-flex;align-items:center;height:2.375rem;padding:0 1.1rem;border-radius:999px;background:#ff4d2e;color:#0c0b0a;font-size:.9375rem;font-weight:700;text-decoration:none} .ds-cta:hover{background:#ff6a4f}"
-    },
-    {
-      "name": "Panel",
-      "kind": "card",
-      "refersTo": "panel",
-      "description": "The only container: raised black, 20px corners, lit from above. One per section.",
-      "html": "<div class=\"ds-panel\"><h3>Cómo trabajo</h3><p>Rows inside are divided by hairlines, never nested cards.</p></div>",
-      "css": ".ds-panel{padding:clamp(1.5rem,3.5vw,3rem);border-radius:1.25rem;background:#151311;box-shadow:0 1px 0 rgb(238 234 227 / .06) inset,0 40px 80px -40px rgb(0 0 0 / .9);font-family: 'Gantari', 'Gantari Fallback', ui-sans-serif, system-ui, sans-serif;} .ds-panel h3{font-size:1.75rem;font-weight:720;letter-spacing:-.03em;line-height:1.04;color:#eeeae3;margin:0} .ds-panel p{margin:.75rem 0 0;color:#cfc9bf;font-size:1.0625rem;line-height:1.55}"
-    },
-    {
-      "name": "Security Header Row",
-      "kind": "custom",
-      "refersTo": null,
-      "description": "Literal header line in mono with a live dot (tally = received) and a plain explanation.",
-      "html": "<div class=\"ds-sec\"><code><span class=\"d ok\"></span>strict-transport-security: <i>max-age=63072000; includeSubDomains; preload</i></code><p>El navegador solo habla con este sitio por HTTPS.</p></div>",
-      "css": ".ds-sec{display:grid;grid-template-columns:1.25fr 1fr;gap:.5rem 3rem;padding:1.125rem 0;border-bottom:1px solid rgb(238 234 227 / .12);align-items:baseline} .ds-sec code{font-family:'Azeret Mono','Azeret Fallback',ui-monospace,monospace;font-size:.8125rem;line-height:1.65;color:#eeeae3;overflow-wrap:anywhere} .ds-sec i{font-style:normal;color:#8a847b} .ds-sec p{margin:0;font-family: 'Gantari', 'Gantari Fallback', ui-sans-serif, system-ui, sans-serif;color:#cfc9bf} .ds-sec .d{display:inline-block;width:.4375rem;height:.4375rem;margin-right:.8125rem;border-radius:999px;background:#57524b;vertical-align:.1em} .ds-sec .d.ok{background:#ff4d2e}"
-    },
-    {
-      "name": "Service Row",
-      "kind": "custom",
-      "refersTo": null,
-      "description": "Full-width hairline row; hover slides the name and inverts the round chevron.",
-      "html": "<a href=\"#\" class=\"ds-row\"><span class=\"n\">Diseño web</span><span class=\"p\">Webs rápidas que traen clientes.</span><span class=\"g\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></span></a>",
-      "css": ".ds-row{display:grid;grid-template-columns:5fr 5fr auto;gap:2.5rem;align-items:baseline;padding:2rem 0;border-top:1px solid rgb(238 234 227 / .12);border-bottom:1px solid rgb(238 234 227 / .12);color:#eeeae3;text-decoration:none;font-family: 'Gantari', 'Gantari Fallback', ui-sans-serif, system-ui, sans-serif;} .ds-row .n{font-size:2.25rem;font-weight:720;letter-spacing:-.03em;line-height:1.04;transition:transform .5s cubic-bezier(.16,1,.3,1)} .ds-row .p{color:#cfc9bf} .ds-row .g{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:999px;background:rgb(238 234 227 / .08);align-self:center;transition:background-color .25s,color .25s,transform .45s cubic-bezier(.16,1,.3,1)} .ds-row .g svg{width:1.25rem;height:1.25rem} .ds-row:hover .n{transform:translateX(.375rem)} .ds-row:hover .g{background:#eeeae3;color:#0c0b0a;transform:translateX(.25rem)} .ds-row:focus-visible{outline:2px solid #eeeae3;outline-offset:4px}"
     }
   ],
   "narrative": {
     "northStar": "The Keynote Stage",
-    "overview": "**Creative North Star: \"The Keynote Stage\"**\n\nOne independent builder presents his own work on a dark stage. The ground is warm film black, the type is a warm off-white, and the only colour in the room is a single red-orange tally light that means \"act here\" or \"this is live\". Shipped products walk on as real recordings playing on screens, never as illustrations or mockups. Depth comes from light: a warm key light on the portrait, screens glowing on black with a soft floor reflection, raised panels that catch a hairline of light along their top edge.\n\nDensity is low and air is generous: one idea per section, one heading size for every story beat, large centred or split compositions rather than grids of tiles. Type does the heavy lifting: a heavy, tight geometric grotesk (Gantari) set big, with a quiet body below it. The system refuses the dark-dev-portfolio template (glass cards, stack-logo walls, gradient text, terminal theatre) and the cold luxury agency.\n\nMotion is choreographed and earned: the stage entrance (\"Mezcla\"), the Vestta screen that turns towards the visitor, headings that rise in once, a contribution graph that lights up column by column. Everything renders its final state without JavaScript and under reduced motion.",
+    "overview": "One independent builder presents his own work on a dark stage. The ground is warm film black, the type a warm off-white, and the only colour in the room is a single red-orange tally light that means \"act here\" or \"this is live\". Shipped products walk on as real recordings and stills of the running product, never as illustrations or mockups.\n\nOn that stage the furniture is Apple's baseline component language (owner decision, 2026-12-08, replacing the brandboard spec sheet the owner found \"muy cuadrado, ancho, sobrecargado\"; the dark ground was kept over alternating light sections). Content sits in **graphite tiles** with large continuous corners and no borders, separated by air rather than rules; a product's still rises out of a tile's bottom edge; chapters are a **segmented control**; lists are **inset grouped lists** with hairlines inset from the text; quiet controls are **round ink-wash buttons**; secondary text is simply grey. Headings stand alone, there is no label above any title, and nothing is dressed as machine text. Type still does the heavy lifting: Gantari, heavy and tightly tracked at heading scale, calm at reading scale.\n\nMotion is choreographed and earned: the stage entrance, the Vestta tour walking its chapters while the active segment fills, stills that rise and start playing when a pointer rests on their tile, headings that rise in once, a contribution graph that lights up. Everything renders its final state without JavaScript and under reduced motion. The system refuses the dark-dev-portfolio template (glass, stack-logo walls, gradient text, terminal theatre) and the \"Awwwards\" spec sheet (register tags, crop marks, mono capitals, ruled cells to the edges).",
     "keyCharacteristics": [
-      "Warm film-black ground (no pure black, no cool greys); ink and greys share one warm hue.",
+      "Warm film-black ground (no pure black, no cool greys); ink, greys and graphite share one warm hue.",
       "One accent, tally, reserved for the primary action and live data.",
-      "Gantari everywhere; Azeret Mono only for literal machine text.",
-      "Fully rounded pills for every control; softly rounded screens and panels.",
-      "Real product recordings on \"screens\"; one portrait under a key light.",
-      "Hairline rules divide content; there are no card grids."
+      "Gantari for all text; Azeret Mono only for literal HTTP header and response lines.",
+      "Graphite tiles with large continuous corners, no borders, depth from a tonal step; separated by air.",
+      "Inset grouped lists, segmented controls, round paddle and play buttons, pill buttons.",
+      "Real material: product recordings and stills, live API data, the owner's own words, real certificates.",
+      "No kickers, labels, tags or badges above or beside titles; secondary information is grey text."
     ],
     "rules": [
       {
         "name": "The One Tally Rule",
-        "body": "Tally marks exactly two things: the primary action and live data. Never a heading, an icon, a border, a hover tint, a highlight or decoration. If a screen shows tally on something that is neither, it is wrong.",
+        "body": "Tally marks exactly two things: the primary action and live data. Never a heading, an icon, a border, a hover tint, a tag or a decoration. If a screen shows tally on something that is neither, it is wrong.",
         "section": "colors"
       },
       {
@@ -469,38 +555,46 @@
         "section": "colors"
       },
       {
+        "name": "The Grey Is The Label Rule",
+        "body": "What a label used to do, grey text now does: a fact's name is `mute` beside its value in `ink`, a group's name is `mute` above its list. No capitals, no tracking, no colour chips.",
+        "section": "colors"
+      },
+      {
         "name": "The Literal Mono Rule",
-        "body": "Azeret Mono appears only where the text is literally machine text (an HTTP header line, a response line, inline code). Never as a \"technical\" costume for labels, numbers, nav or captions.",
+        "body": "Azeret Mono appears only where the text is literally machine text: an HTTP header line, a response line, inline code. Never as a technical costume for labels, numbers, nav or captions.",
         "section": "typography"
       },
       {
-        "name": "The No Label-Above Rule",
-        "body": "Headings stand alone. No eyebrow, kicker, overline or section number above them, and no uppercase tracked labels anywhere.",
+        "name": "The Title Stands Alone Rule",
+        "body": "No eyebrow, kicker, overline, section number, tag or uppercase tracked label above or beside any heading, at any level. If something must be said about a title, it goes under it in grey.",
         "section": "typography"
       },
       {
         "name": "The Light-Not-Lines Rule",
-        "body": "Depth is carried by light (inset highlight, long soft shadow, key light). Never a coloured glow, never glass or backdrop blur, never a decorative border around a container.",
+        "body": "Depth is carried by tone and light. Tiles have no border and no shadow; media carry a 1px edge of light and a long soft shadow. Never a coloured glow, glass or backdrop blur, or a decorative border around a container.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** keep tally for the primary action and live data only (status dots, today's graph cell, received security headers, lab sync progress).",
+      "**Do** keep tally for the primary action and live data only (status dots, today's graph cell, received security headers, the \"runs this site\" dots, lab sync progress).",
+      "**Do** hold a section's content in graphite tiles (`tile`, `--radius-tile`) separated by air, or in an open grid with no container at all.",
+      "**Do** build lists as inset grouped lists: rounded `tile` group, hairlines inset from the text, the group's name in grey above.",
+      "**Do** put secondary information under the title in `mute`: meta lines, fact name beside value, notes.",
       "**Do** set every readable text in `ink`, `ink-2` or `mute`; keep `faint` for non-text marks.",
-      "**Do** use one heading size per level (`h-section` for home beats, `h-page` for page h1s, `h-sub` inside pages) and let the heading stand alone.",
-      "**Do** show real material: product recordings from `public/media` (AV1 + H.264 + poster), real API data, the real portrait.",
-      "**Do** separate content with hairline rows and top rules; use at most one raised panel per section.",
-      "**Do** make every control a pill, with Lucide icons (`@lucide/vue`) only.",
-      "**Do** render the final state on the server, without JS and under reduced motion; hold animations back only for content that starts below the fold."
+      "**Do** use one heading size per level (`h-section`, `h-page`, `h-sub`, tile title) and let each heading stand alone.",
+      "**Do** show real material: product recordings and stills from `public/media`, live API data, the owner's own words, the real portrait and documents.",
+      "**Do** make every control a pill or a round ink-wash button, with Lucide icons (`@lucide/vue`) only, at stroke 1.5 (1.75 at small sizes).",
+      "**Do** render the final state on the server, without JS and under reduced motion."
     ],
     "donts": [
       "**Don't** use tally on headings, icons, borders, hovers or decoration.",
-      "**Don't** put eyebrows, kickers, overlines, section numbers or uppercase tracked labels above or beside headings.",
-      "**Don't** use gradient text, glass or backdrop blur, coloured glows, or decorative borders around containers.",
-      "**Don't** build identical card grids or a hero-metric template (big number, small label, repeated).",
-      "**Don't** use Azeret Mono outside literal machine text.",
+      "**Don't** put eyebrows, kickers, overlines, section numbers, tags or badges above or beside any title.",
+      "**Don't** set capitals in mono or tracked uppercase anywhere; Azeret Mono is for literal header and response lines only.",
+      "**Don't** bring back the spec sheet: no register lines, colour tags, crop marks, colophons, ruled spec rows or cells ruled to the container's edges.",
+      "**Don't** give a tile a border or a shadow, nest tiles inside tiles, or fill a screen with uniform card grids.",
+      "**Don't** use gradient text, glass or backdrop blur, or coloured glows.",
       "**Don't** use pure black or cool greys; the neutrals are all warm.",
-      "**Don't** stretch, rotate, outline, shadow or apply custom colours to the P mark.",
+      "**Don't** stretch, rotate, outline, shadow or recolour the P mark.",
       "**Don't** use hacker theatre (green terminals, glitch, matrix), illustrations of products, or stock imagery."
     ]
   }

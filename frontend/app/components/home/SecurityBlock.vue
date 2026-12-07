@@ -2,28 +2,25 @@
 import type { Component } from 'vue'
 import { ChevronDown, ChevronRight, Gauge, KeyRound, MailCheck, ScanSearch } from '@lucide/vue'
 import { SECURITY_HEADERS, type SecurityHeaderName } from '#shared/security-headers'
-import type { SpecRow, TagTone } from '~/utils/sheet'
 
 /**
- * Security told from the client's side, as a spec sheet: what everything ships
- * with and where it already works (the contact form's limit, Vestta's access
- * rules, the API's limit, the review before going live). The live proof stays,
- * folded at the end: the server renders the headers it is configured to send
- * (shared/security-headers.ts, the same list the middleware uses), and in the
- * browser a HEAD request to this page checks what actually arrived.
+ * Security told from the client's side: one tile holding the four protections
+ * everything ships with, each with where it already works (the contact form's
+ * limit, Vestta's access rules, the API's limit, the review before going live).
+ * The live proof stays, folded in a slim tile under it: the server renders the
+ * headers it is configured to send (shared/security-headers.ts, the same list the
+ * middleware uses), and in the browser a HEAD request to this page checks what
+ * actually arrived.
  */
 const { t, tm, rt } = useI18n()
 const localePath = useLocalePath()
 
 const ICONS: Component[] = [MailCheck, KeyRound, Gauge, ScanSearch]
-const TONES: TagTone[] = ['ultra', 'oxide', 'paper', 'line']
-const cells = computed(() => (tm('security.cells') as { tag: string, title: string, body: string, spec: { k: string, v: string[] }[] }[]).map((c, i) => ({
-  tag: rt(c.tag),
+const cells = computed(() => (tm('security.cells') as { title: string, body: string, spec: { k: string, v: string[] }[] }[]).map((c, i) => ({
   title: rt(c.title),
   body: rt(c.body),
-  spec: c.spec.map(r => ({ k: rt(r.k), v: r.v.map(x => rt(x)) })) as SpecRow[],
+  facts: c.spec.map(r => ({ k: rt(r.k), v: r.v.map(x => rt(x)).join(', ') })),
   icon: ICONS[i] ?? ScanSearch,
-  tone: TONES[i] ?? 'line',
 })))
 
 const TOTAL = SECURITY_HEADERS.length
@@ -57,23 +54,27 @@ const allIn = computed(() => !!received.value && passed.value === TOTAL)
 
 <template>
   <section id="seguridad" class="security container-x" aria-labelledby="security-title">
-    <div class="head">
+    <header class="head">
       <h2 id="security-title" v-reveal class="h-section max-w-[15ch]">{{ t('security.title') }}</h2>
       <p v-reveal="1" class="lead max-w-[46ch]">{{ t('security.lead') }}</p>
-    </div>
+    </header>
 
-    <ul class="sheet crop-marks">
-      <li v-for="c in cells" :key="c.tag" class="cell">
-        <SheetReg :tag="c.tag" :tone="c.tone" />
-        <component :is="c.icon" class="cell-icon" :stroke-width="1" aria-hidden="true" />
-        <h3 class="cell-title">{{ c.title }}</h3>
-        <p class="cell-body">{{ c.body }}</p>
-        <SheetSpec :rows="c.spec" class="cell-spec" />
+    <ul class="tile protections">
+      <li v-for="c in cells" :key="c.title" class="protection">
+        <component :is="c.icon" class="p-icon" :stroke-width="1.5" aria-hidden="true" />
+        <h3 class="p-title">{{ c.title }}</h3>
+        <p class="p-body">{{ c.body }}</p>
+        <dl class="p-facts">
+          <div v-for="f in c.facts" :key="f.k" class="p-fact">
+            <dt>{{ f.k }}</dt>
+            <dd>{{ f.v }}</dd>
+          </div>
+        </dl>
       </li>
     </ul>
 
     <!-- The live proof, folded: open without JavaScript too. -->
-    <details class="live panel">
+    <details class="live tile">
       <summary>
         <span class="dot" :class="{ ok: allIn, bad: failed || (received && !allIn) }" aria-hidden="true" />
         <span class="live-text">
@@ -108,32 +109,28 @@ const allIn = computed(() => !!received.value && passed.value === TOTAL)
 
 <style scoped>
 .security { padding-top: var(--section); }
-.head { display: grid; gap: 1.5rem var(--gutter); align-items: end; }
-@media (min-width: 64rem) { .head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.head { display: grid; gap: 1.25rem; }
 
-.sheet { margin-top: clamp(3rem, 6vw, 5rem); display: grid; border-block: 1px solid var(--color-line-strong); }
-.cell { display: grid; align-content: start; padding: 2rem 0; }
-.cell + .cell { border-top: 1px solid var(--color-line); }
-@media (min-width: 48rem) and (max-width: 63.999rem) {
-  .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cell:nth-child(odd) { padding-right: 1.5rem; border-right: 1px solid var(--color-line); }
-  .cell:nth-child(even) { padding-left: 1.5rem; }
-  .cell:nth-child(2) { border-top: 0; }
+/* One tile, four protections: two to a row from 48rem, separated by air only. */
+.protections {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.5rem) clamp(2rem, 5vw, 4.5rem);
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+  padding: clamp(1.75rem, 4.5vw, 3.75rem);
 }
-@media (min-width: 64rem) {
-  .sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .cell { padding: 2.25rem clamp(1.25rem, 2vw, 1.75rem); }
-  .cell:first-child { padding-left: 0; }
-  .cell:last-child { padding-right: 0; }
-  .cell + .cell { border-top: 0; border-left: 1px solid var(--color-line); }
-}
-.cell-icon { width: 3.25rem; height: 3.25rem; margin-top: 1.75rem; color: var(--color-ink); }
-.cell-title { margin-top: 1.25rem; font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.4375rem); font-weight: 720; line-height: 1.2; letter-spacing: -0.02em; }
-.cell-body { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--color-ink-2); }
-.cell-spec { margin-top: 1.5rem; }
+@media (min-width: 48rem) { .protections { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.protection { display: grid; align-content: start; }
+.p-icon { width: 2.5rem; height: 2.5rem; color: var(--color-ink); }
+.p-title { margin-top: 1.25rem; font-size: clamp(1.3125rem, 1.05rem + 0.7vw, 1.75rem); font-weight: 720; line-height: 1.15; letter-spacing: -0.024em; }
+.p-body { margin-top: 0.625rem; max-width: 42ch; color: var(--color-ink-2); }
+/* Where it already works: two quiet lines, the label in grey. */
+.p-facts { display: grid; gap: 0.375rem; margin-top: 1.25rem; font-size: 0.9375rem; line-height: 1.45; }
+.p-fact { display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
+.p-fact dt { color: var(--color-mute); }
+.p-fact dd { color: var(--color-ink); }
 
 /* The live check: one raised line that opens into the literal headers. */
-.live { margin-top: clamp(2rem, 4vw, 3rem); padding: 0 clamp(1.25rem, 3vw, 2rem); }
+.live { margin-top: clamp(0.875rem, 1.6vw, 1.25rem); padding: 0 clamp(1.25rem, 3vw, 2rem); }
 summary {
   display: flex;
   align-items: center;

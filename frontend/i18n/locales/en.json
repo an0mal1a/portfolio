@@ -154,52 +154,8 @@
       "video": "Recording of the Vestta CRM in use, with fictional data",
       "chapters": "Chapters of the recording",
       "play": "Show “{name}” in the recording",
-      "sheet": {
-        "tag": "SaaS",
-        "note": "In use since 2025",
-        "window": "Vestta CRM",
-        "status": "In use",
-        "spec": [
-          {
-            "k": "What",
-            "v": [
-              "Multi-company real estate CRM"
-            ]
-          },
-          {
-            "k": "Modules",
-            "v": [
-              "Clients",
-              "Properties",
-              "Opportunities",
-              "Calendar",
-              "Documents"
-            ]
-          },
-          {
-            "k": "Connects",
-            "v": [
-              "The Tierras de Ibiza website",
-              "La Casa de Susana's",
-              "WhatsApp"
-            ]
-          },
-          {
-            "k": "Security",
-            "v": [
-              "Per-company permissions",
-              "Two-factor sign-in"
-            ]
-          },
-          {
-            "k": "Since",
-            "v": [
-              "May 2025, and still growing"
-            ]
-          }
-        ],
-        "at": "In the recording: {from} to {to}"
-      }
+      "pause": "Pause the recording",
+      "resume": "Play the recording"
     },
     "daily": {
       "title": "And it gets built every day.",
@@ -258,7 +214,6 @@
     "configured": "{total} protections configured",
     "cells": [
       {
-        "tag": "Forms",
         "title": "Messages from people, not bots.",
         "body": "A captcha you will hardly ever see and a limit on messages per connection, so what reaches you comes from real clients.",
         "spec": [
@@ -277,7 +232,6 @@
         ]
       },
       {
-        "tag": "Access",
         "title": "Everyone sees only their own.",
         "body": "Per-company permissions decided on the server, protected sessions and two-factor sign-in. Every operation is traced.",
         "spec": [
@@ -298,7 +252,6 @@
         ]
       },
       {
-        "tag": "Server",
         "title": "It holds when someone pushes.",
         "body": "Every public endpoint takes a set number of requests per visitor; the rest wait their turn and the site stays up.",
         "spec": [
@@ -317,7 +270,6 @@
         ]
       },
       {
-        "tag": "Audit",
         "title": "Checked by someone who knows how to attack it.",
         "body": "Before a system goes into real use I review its security looking for what an attacker would look for.",
         "spec": [
@@ -547,12 +499,14 @@
       "title": "How I got here.",
       "lead": "In my own words: from the first computer I fixed to what is in production today.",
       "more": "Read my story",
-      "moreNote": "In full, {n} min"
+      "moreNote": "In full, {n} min",
+      "list": "My story, stage by stage",
+      "prev": "Previous stage",
+      "next": "Next stage"
     },
     "principlesTitle": "How I work",
     "principles": [
       {
-        "tag": "Direct",
         "title": "You talk to the builder",
         "body": "No sales reps or layers in between. Decisions are made with the person who will code them.",
         "practice": [
@@ -561,7 +515,6 @@
         ]
       },
       {
-        "tag": "Proof",
         "title": "Proof before promises",
         "body": "I would rather show you something working than promise it. This portfolio is built that way.",
         "practice": [
@@ -570,7 +523,6 @@
         ]
       },
       {
-        "tag": "Security",
         "title": "Security as craft",
         "body": "Not an extra at the end: it lives in the data model, on the server and in how things are deployed.",
         "practice": [
@@ -580,7 +532,6 @@
         ]
       },
       {
-        "tag": "Clarity",
         "title": "Clear about what I don't know",
         "body": "If something is out of my hands or not a good idea, I tell you before it costs money.",
         "practice": [
@@ -685,6 +636,12 @@
   "story": {
     "role": "Web developer in Ibiza",
     "read": "{n} min read",
-    "back": "Back to About"
+    "back": "Back to About",
+    "newTab": "(opens in a new tab)",
+    "preview": {
+      "loading": "Loading…",
+      "pushed": "Updated in {year}",
+      "case": "Case study on this site"
+    }
   }
 }

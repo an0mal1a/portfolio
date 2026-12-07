@@ -30,7 +30,7 @@ usePageSeo({
     <HomeHero />
     <VesttaFeature />
     <WorkRail />
-    <ServicesSheet />
+    <ServicesSection />
     <BuiltDaily />
     <SecurityBlock />
     <FaqList :items="faq" :title="t('home.faq.title')" heading-id="faq-title" />

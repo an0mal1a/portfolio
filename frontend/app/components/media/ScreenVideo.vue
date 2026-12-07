@@ -8,6 +8,8 @@ const props = defineProps<{ name: string, label: string, fill?: boolean }>()
 const cdn = useCdn()
 const video = ref<HTMLVideoElement | null>(null)
 const reduced = ref(false)
+/** Paused by the visitor: coming back on screen does not start it again. */
+const held = ref(false)
 
 onMounted(() => {
   const el = video.value
@@ -17,7 +19,7 @@ onMounted(() => {
   const io = new IntersectionObserver(([e]) => {
     if (e?.isIntersecting) {
       el.preload = 'auto'
-      el.play().catch(() => {})
+      if (!held.value) el.play().catch(() => {})
     }
     else el.pause()
   }, { threshold: 0.35 })
@@ -25,8 +27,8 @@ onMounted(() => {
   onBeforeUnmount(() => io.disconnect())
 })
 
-/** The element itself, for a parent that walks the recording chapter by chapter. */
-defineExpose({ el: video, reduced })
+/** The element itself, for a parent that walks the recording chapter by chapter or lets the visitor pause it. */
+defineExpose({ el: video, reduced, held })
 </script>
 
 <template>

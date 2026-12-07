@@ -38,13 +38,15 @@ useSchemaOrg([
 <template>
   <div>
     <StoryArticle />
-    <nav class="container-x back" :aria-label="t('breadcrumb.label')">
-      <NuxtLinkLocale to="about" class="link-more"><ArrowLeft aria-hidden="true" class="size-4" />{{ t('story.back') }}</NuxtLinkLocale>
+    <nav class="container-x" :aria-label="t('breadcrumb.label')">
+      <p class="back">
+        <NuxtLinkLocale to="about" class="link-more"><ArrowLeft aria-hidden="true" class="size-4" />{{ t('story.back') }}</NuxtLinkLocale>
+      </p>
     </nav>
     <ContactSection />
   </div>
 </template>
 
 <style scoped>
-.back { padding-top: clamp(2rem, 4vw, 3rem); }
+.back { max-width: 42rem; margin-inline: auto; padding-top: clamp(2.5rem, 5vw, 3.5rem); }
 </style>

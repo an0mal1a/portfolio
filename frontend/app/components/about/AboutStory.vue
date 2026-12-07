@@ -1,80 +1,74 @@
 <script setup lang="ts">
-import { ArrowRight } from '@lucide/vue'
-import { STORY, type StoryChapter } from '~/content/story'
+import { ArrowRight, ChevronLeft, ChevronRight } from '@lucide/vue'
+import { STORY } from '~/content/story'
 
 /**
- * The owner's story, summarised as a builder's log: one entry per age or year
- * hanging from a course down the left, each with its tag, one or two of the
- * owner's own sentences, what it left behind (spec rows) and, when it shipped
- * something, the window of that work (its recording plays while a fine pointer
- * rests on the entry). The log ends on the way to the whole story (/mi-historia). As the visitor reads, the course fills to the entry being
- * read and each year it reaches lights up. Without JavaScript or with reduced
- * motion the whole course is lit and nothing moves.
+ * The owner's story, summarised as a carousel of graphite tiles: one per stage
+ * (title and one or two of the owner's own sentences, no ages or years), ending
+ * on a tile that opens the whole story (/mi-historia). The row runs from the
+ * container's edge to the window's, scroll-snapped and keyboard scrollable, with
+ * paddles under it.
  */
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const lang = computed(() => (locale.value === 'en' ? 'en' as const : 'es' as const))
 const words = computed(() => STORY.flatMap(c => c.body[lang.value]).join(' ').split(/\s+/).length)
 const minutes = computed(() => Math.max(1, Math.round(words.value / 220)))
-const markOf = (c: StoryChapter) => (typeof c.mark === 'string' ? c.mark : c.mark[lang.value])
 
-const list = ref<HTMLElement | null>(null)
-const items = ref<HTMLElement[]>([])
-const reached = ref(STORY.length - 1)
+const rail = ref<HTMLElement | null>(null)
+const atStart = ref(true)
+const atEnd = ref(false)
 
-onMounted(() => {
-  const el = list.value
-  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  el.dataset.live = ''
-  let raf = 0
-  const update = () => {
-    raf = 0
-    const line = window.innerHeight * 0.6
-    const r = el.getBoundingClientRect()
-    el.style.setProperty('--read', String(Math.min(1, Math.max(0, (line - r.top) / r.height))))
-    let next = -1
-    items.value.forEach((li, i) => { if (li.getBoundingClientRect().top < line) next = i })
-    reached.value = next
-  }
-  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
-  window.addEventListener('scroll', onScroll, { passive: true })
-  update()
-  onBeforeUnmount(() => {
-    window.removeEventListener('scroll', onScroll)
-    cancelAnimationFrame(raf)
-  })
-})
+function sync() {
+  const el = rail.value
+  if (!el) return
+  atStart.value = el.scrollLeft < 8
+  atEnd.value = el.scrollLeft > el.scrollWidth - el.clientWidth - 8
+}
+function step(dir: 1 | -1) {
+  const el = rail.value
+  const tile = el?.querySelector('li')
+  if (!el || !tile) return
+  const gap = Number.parseFloat(getComputedStyle(el).columnGap) || 0
+  const per = Math.max(1, Math.floor((el.clientWidth + gap) / (tile.getBoundingClientRect().width + gap)) - 1)
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  el.scrollBy({ left: dir * per * (tile.getBoundingClientRect().width + gap), behavior: reduced ? 'auto' : 'smooth' })
+}
+onMounted(sync)
 </script>
 
 <template>
-  <section class="story container-x" aria-labelledby="story-title">
-    <div class="head">
+  <section class="story" aria-labelledby="story-title">
+    <header class="head container-x">
       <h2 id="story-title" v-reveal class="h-section max-w-[14ch]">{{ t('about.story.title') }}</h2>
       <p v-reveal="1" class="lead max-w-[46ch]">{{ t('about.story.lead') }}</p>
-    </div>
+    </header>
 
-    <div ref="list" class="timeline crop-marks">
-      <span class="course" aria-hidden="true" />
-      <ol class="chapters">
-        <li v-for="(c, i) in STORY" :key="markOf(c)" ref="items" class="chapter" :class="{ reached: i <= reached }" :data-window-host="c.window ? '' : undefined">
-          <p class="mark tabular">{{ markOf(c) }}<span v-if="c.unit" class="unit">{{ c.unit[lang] }}</span></p>
-          <div class="entry">
-            <SheetReg :tag="c.tag[lang]" :tone="c.tone" />
-            <h3 class="title">{{ c.title[lang] }}</h3>
-            <p class="body">{{ c.excerpt[lang] }}</p>
-            <div class="proof" :class="{ 'with-window': c.window }">
-              <SheetSpec :rows="c.spec[lang]" />
-              <SheetWindow v-if="c.window" :media="c.window.media" :label="c.window.label" :status="c.window.status[lang]" />
-            </div>
-          </div>
-        </li>
-      </ol>
+    <ol ref="rail" class="rail" tabindex="0" :aria-label="t('about.story.list')" @scroll.passive="sync">
+      <li v-for="c in STORY" :key="c.title.es" class="tile stage">
+        <h3 class="title">{{ c.title[lang] }}</h3>
+        <p class="excerpt">{{ c.excerpt[lang] }}</p>
+      </li>
+      <li class="tile stage closing">
+        <NuxtLinkLocale to="story" class="closing-link">
+          <span class="round-btn closing-arrow" aria-hidden="true"><ArrowRight /></span>
+          <span class="title">{{ t('about.story.more') }}</span>
+          <span class="closing-note tabular">{{ t('about.story.moreNote', { n: minutes }) }}</span>
+        </NuxtLinkLocale>
+      </li>
+    </ol>
+
+    <div class="foot container-x">
+      <!-- Phones only: there the paddles hide and the closing tile is many swipes away. -->
       <div class="more">
         <UiButton :to="localePath('story')" variant="ghost">
           {{ t('about.story.more') }}
           <template #icon><ArrowRight aria-hidden="true" /></template>
         </UiButton>
-        <span class="note tabular">{{ t('about.story.moreNote', { n: minutes }) }}</span>
+      </div>
+      <div class="paddles">
+        <button type="button" class="round-btn" :disabled="atStart" :aria-label="t('about.story.prev')" @click="step(-1)"><ChevronLeft aria-hidden="true" /></button>
+        <button type="button" class="round-btn" :disabled="atEnd" :aria-label="t('about.story.next')" @click="step(1)"><ChevronRight aria-hidden="true" /></button>
       </div>
     </div>
   </section>
@@ -82,81 +76,51 @@ onMounted(() => {
 
 <style scoped>
 .story { padding-top: var(--section); }
-.head { display: grid; gap: 1.5rem var(--gutter); align-items: end; }
-@media (min-width: 64rem) { .head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.head { display: grid; gap: 1.25rem; }
 
-.timeline {
-  --pad: clamp(2rem, 4vw, 3rem);
-  position: relative;
-  margin-top: clamp(3rem, 6vw, 5rem);
-  border-block: 1px solid var(--color-line-strong);
-}
-/* The course: a hairline down the left that fills to the entry being read. */
-.course { position: absolute; top: calc(var(--pad) + 0.75rem); bottom: var(--pad); left: 0.25rem; width: 1px; background: var(--color-line); }
-.course::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 -0.5px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--color-ink);
-  transform-origin: 50% 0;
-}
-.timeline[data-live] .course::after { transform: scaleY(var(--read, 0)); }
-
-.chapter {
-  position: relative;
+/* The row starts at the container's edge and runs out to the window's. */
+.rail {
+  --edge: max(var(--gutter), calc((100% - 90rem) / 2 + var(--gutter)));
   display: grid;
-  gap: 1rem 1.5rem;
-  padding: var(--pad) 0 var(--pad) 2rem;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(16.5rem, 78vw, 22.5rem);
+  column-gap: clamp(0.875rem, 1.6vw, 1.25rem);
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+  padding: 0 var(--edge) 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
 }
-/* Hairlines between the entries, clear of the course. */
-.chapter + .chapter::after { content: ""; position: absolute; top: 0; left: 2rem; right: 0; border-top: 1px solid var(--color-line); }
-/* Each year's stop on the course. */
-.chapter::before {
-  content: "";
-  position: absolute;
-  top: calc(var(--pad) + 0.6rem);
-  left: 0;
-  width: 0.5625rem;
-  height: 0.5625rem;
-  border-radius: 999px;
-  background: var(--color-ground);
-  box-shadow: 0 0 0 1px var(--color-line-strong);
-  transition: background-color 0.5s var(--ease-out-quart), box-shadow 0.5s var(--ease-out-quart);
-}
-.chapter.reached::before { background: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); }
-.mark {
-  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 4.25rem);
-  font-weight: 740;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: var(--color-mute);
-  transition: color 0.6s var(--ease-out-quart);
-}
-/* "años" under an age, small enough to keep the mark one word. */
-.unit { display: block; margin-top: 0.5rem; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; line-height: 1.2; }
-.chapter.reached .mark { color: var(--color-ink); }
-.entry { display: grid; align-content: start; min-width: 0; }
-.title { margin-top: 1.25rem; font-size: clamp(1.3125rem, 1.05rem + 0.8vw, 1.75rem); font-weight: 720; line-height: 1.15; letter-spacing: -0.022em; }
-.body { margin-top: 0.75rem; max-width: 64ch; color: var(--color-ink-2); text-wrap: pretty; }
-.proof { display: grid; gap: 1.75rem; margin-top: 1.5rem; }
+.rail::-webkit-scrollbar { display: none; }
+.rail:focus-visible { outline-offset: -2px; }
 
-/* The way to the whole story, at the foot of the log. */
-.more { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 0 0 var(--pad) 2rem; }
-.note { font-size: 0.9375rem; color: var(--color-mute); }
+/* A stage: what happened, and the owner's words straight under it. */
+.stage {
+  padding: clamp(1.5rem, 2.4vw, 2rem) clamp(1.5rem, 2.4vw, 2rem) clamp(1.75rem, 2.8vw, 2.25rem);
+  scroll-snap-align: start;
+}
+.title { display: block; font-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.75rem); font-weight: 720; line-height: 1.12; letter-spacing: -0.024em; text-wrap: balance; }
+.excerpt { margin-top: 1rem; font-size: 1.0625rem; color: var(--color-ink-2); line-height: 1.55; text-wrap: pretty; }
 
-@media (min-width: 48rem) {
-  .more { padding-left: calc(2.5rem + clamp(7rem, 14vw, 12rem) + 1.5rem); }
-  .chapter { grid-template-columns: clamp(7rem, 14vw, 12rem) minmax(0, 1fr); padding-left: 2.5rem; }
-  .chapter + .chapter::after { left: 2.5rem; }
-  .chapter::before { top: calc(var(--pad) + 1rem); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.75rem; }
+
+/* The last tile opens the whole story. */
+.closing { padding: 0; transition: background-color 0.3s var(--ease-out-quart); }
+.closing-link { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding: clamp(1.5rem, 2.4vw, 2rem); border-radius: inherit; }
+.closing-arrow { margin-bottom: auto; }
+.closing-note { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--color-mute); }
+.closing-link:focus-visible { outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) {
+  .closing:hover { background: var(--color-tile-2); }
+  .closing:hover .closing-arrow { background: var(--color-ink); color: var(--color-ground); }
 }
-/* The window sits beside the spec once there is room for both. */
-@media (min-width: 72rem) {
-  .proof.with-window { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; gap: clamp(1.75rem, 3vw, 3rem); }
+.paddles { display: flex; gap: 0.625rem; }
+@media (max-width: 35rem) {
+  .paddles { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .chapter::before, .mark { transition: none; }
+@media (min-width: 35.01rem) {
+  .foot { justify-content: flex-end; }
+  .more { display: none; }
 }
 </style>

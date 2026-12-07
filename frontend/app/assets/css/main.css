@@ -50,6 +50,9 @@
   --color-ground: #0c0b0a;       /* warm film black: the stage */
   --color-raise: #151311;        /* one step up: panels, the response sheet */
   --color-raise-2: #1e1b18;      /* hover on raised surfaces */
+  --color-tile: #1a1816;         /* graphite tiles and grouped lists, as on Apple's dark pages */
+  --color-tile-2: #25221e;       /* a control or a hover on a tile */
+  --color-screen-paper: #f4f3f0; /* behind a product recording or still until it paints */
 
   /* Ink (warm off-white) and its tones */
   --color-ink: #eeeae3;          /* headings, primary text (16.6:1 on ground) */
@@ -68,11 +71,6 @@
   --color-tally-hover: #ff6a4f;
   --color-on-tally: #0c0b0a;
 
-  /* The brandboard's other colours: spec-sheet tags and the colophon strip only. */
-  --color-ultra: #5263e8;        /* white text on it: 4.9:1 */
-  --color-oxide: #b8644d;        /* ground text on it: 4.6:1 */
-  --color-paper: #f1eee6;
-
   /* Errors stay warm but never pass for the action colour. */
   --color-error: #f4a08d;
 
@@ -82,6 +80,8 @@
 
   --radius-screen: clamp(0.625rem, 0.4rem + 0.6vw, 1rem);
   --radius-panel: 1.25rem;
+  --radius-tile: clamp(1.25rem, 0.95rem + 0.9vw, 1.75rem); /* large continuous corners: tiles */
+  --radius-group: 1.125rem;      /* inset grouped lists */
 
   --breakpoint-xs: 24rem;
   --breakpoint-3xl: 112rem;
@@ -222,55 +222,33 @@
   box-shadow: 0 1px 0 rgb(238 234 227 / 0.06) inset, 0 40px 80px -40px rgb(0 0 0 / 0.9);
 }
 
-/*
- * Spec sheet: the owner's brandboard on the stage. A tag is a solid block of one of
- * the brand colours with a mono label; spec labels name the rows of a sheet. Never
- * a heading, a button or a link.
- */
-@utility tag {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  line-height: 1;
-  white-space: nowrap;
-  padding: 0.4375rem 0.375rem 0.375rem 0.5625rem;
-  background: var(--color-paper);
-  color: var(--color-ground);
-}
-@utility tag-tally { background: var(--color-tally); color: var(--color-on-tally); }
-@utility tag-ultra { background: var(--color-ultra); color: #fff; }
-@utility tag-oxide { background: var(--color-oxide); color: var(--color-ground); }
-@utility tag-paper { background: var(--color-paper); color: var(--color-ground); }
-@utility tag-line { background: transparent; color: var(--color-ink-2); box-shadow: inset 0 0 0 1px var(--color-line-strong); }
-
-@utility spec-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1.45;
-  color: var(--color-mute);
+/* A graphite tile: the one container of a section, no border, depth from its step off the ground. */
+@utility tile {
+  border-radius: var(--radius-tile);
+  background: var(--color-tile);
 }
 
-/* Crop marks on two corners of a sheet, as on a printed proof. */
-@utility crop-marks {
-  position: relative;
-  &::before, &::after {
-    content: "";
-    position: absolute;
-    width: 0.875rem;
-    height: 0.875rem;
-    border: 0 solid var(--color-ink-2);
-    pointer-events: none;
-  }
-  &::before { left: -1.25rem; top: -1.25rem; border-width: 1px 0 0 1px; }
-  &::after { right: -1.25rem; bottom: -1.25rem; border-width: 0 1px 1px 0; }
-  @media (max-width: 40rem) { &::before, &::after { display: none; } }
+/* Inset grouped list, as in iOS: a rounded group whose rows are split by hairlines inset from the text. */
+@utility group-list {
+  border-radius: var(--radius-group);
+  background: var(--color-tile);
+  overflow: hidden;
+}
+
+/* A round quiet control (paddles, play/pause): ink wash, ink icon. */
+@utility round-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--color-ink-wash);
+  color: var(--color-ink);
+  transition: background-color 0.25s var(--ease-out-quart), opacity 0.25s var(--ease-out-quart);
+  &:hover:not(:disabled) { background: var(--color-ink-wash-hover); }
+  &:disabled { opacity: 0.35; cursor: default; }
+  & svg { width: 1.25rem; height: 1.25rem; }
 }
 
 /* Opening a project: its screen grows into the case's (useOpeningProject). */

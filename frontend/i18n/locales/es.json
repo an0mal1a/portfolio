@@ -154,52 +154,8 @@
       "video": "Grabación del CRM de Vestta en uso, con datos ficticios",
       "chapters": "Partes de la grabación",
       "play": "Ver «{name}» en la grabación",
-      "sheet": {
-        "tag": "SaaS",
-        "note": "En uso desde 2025",
-        "window": "Vestta CRM",
-        "status": "En uso",
-        "spec": [
-          {
-            "k": "Qué",
-            "v": [
-              "CRM inmobiliario multiempresa"
-            ]
-          },
-          {
-            "k": "Módulos",
-            "v": [
-              "Clientes",
-              "Propiedades",
-              "Oportunidades",
-              "Agenda",
-              "Documentos"
-            ]
-          },
-          {
-            "k": "Conecta",
-            "v": [
-              "La web de Tierras de Ibiza",
-              "La de La Casa de Susana",
-              "WhatsApp"
-            ]
-          },
-          {
-            "k": "Seguridad",
-            "v": [
-              "Permisos por empresa",
-              "Segundo factor"
-            ]
-          },
-          {
-            "k": "Desde",
-            "v": [
-              "Mayo de 2025, y sigue creciendo"
-            ]
-          }
-        ],
-        "at": "En la grabación: {from} a {to}"
-      }
+      "pause": "Pausar la grabación",
+      "resume": "Reproducir la grabación"
     },
     "daily": {
       "title": "Y se construye cada día.",
@@ -258,7 +214,6 @@
     "configured": "{total} protecciones configuradas",
     "cells": [
       {
-        "tag": "Formularios",
         "title": "Mensajes de personas, no de bots.",
         "body": "Un captcha que casi nunca verás y un límite de mensajes por conexión, para que lo que te llega sea de clientes de verdad.",
         "spec": [
@@ -277,7 +232,6 @@
         ]
       },
       {
-        "tag": "Accesos",
         "title": "Cada uno ve solo lo suyo.",
         "body": "Permisos por empresa decididos en el servidor, sesiones protegidas y segundo factor. Cada operación queda trazada.",
         "spec": [
@@ -298,7 +252,6 @@
         ]
       },
       {
-        "tag": "Servidor",
         "title": "Aguanta aunque la fuercen.",
         "body": "Cada punto público acepta un número de peticiones por visitante; el resto espera su turno y la web sigue en pie.",
         "spec": [
@@ -317,7 +270,6 @@
         ]
       },
       {
-        "tag": "Auditoría",
         "title": "Revisado por quien sabe atacarlo.",
         "body": "Antes de abrir un sistema al uso real reviso su seguridad buscando lo que buscaría un atacante.",
         "spec": [
@@ -547,12 +499,14 @@
       "title": "Cómo llegué hasta aquí.",
       "lead": "Contada por mí: del primer ordenador que arreglé a lo que hoy está en producción.",
       "more": "Leer mi historia",
-      "moreNote": "Completa, en {n} min"
+      "moreNote": "Completa, en {n} min",
+      "list": "Mi historia, por etapas",
+      "prev": "Etapa anterior",
+      "next": "Etapa siguiente"
     },
     "principlesTitle": "Cómo trabajo",
     "principles": [
       {
-        "tag": "Trato",
         "title": "Hablas con quien construye",
         "body": "Sin comerciales ni capas intermedias. Las decisiones se toman con quien las va a programar.",
         "practice": [
@@ -561,7 +515,6 @@
         ]
       },
       {
-        "tag": "Pruebas",
         "title": "Pruebas antes que promesas",
         "body": "Prefiero enseñarte algo funcionando que prometértelo. Este propio portfolio está construido así.",
         "practice": [
@@ -570,7 +523,6 @@
         ]
       },
       {
-        "tag": "Seguridad",
         "title": "Seguridad como oficio",
         "body": "No es un extra al final: está en el modelo de datos, en el servidor y en cómo se despliega.",
         "practice": [
@@ -580,7 +532,6 @@
         ]
       },
       {
-        "tag": "Claridad",
         "title": "Claridad en lo que no sé",
         "body": "Si algo no depende de mí o no es buena idea, te lo digo antes de que cueste dinero.",
         "practice": [
@@ -685,6 +636,12 @@
   "story": {
     "role": "Desarrollador web en Ibiza",
     "read": "{n} min de lectura",
-    "back": "Volver a Sobre mí"
+    "back": "Volver a Sobre mí",
+    "newTab": "(se abre en otra pestaña)",
+    "preview": {
+      "loading": "Cargando…",
+      "pushed": "Actualizado en {year}",
+      "case": "Caso en esta web"
+    }
   }
 }
