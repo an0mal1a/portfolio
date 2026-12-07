@@ -38,6 +38,7 @@ const year = new Date().getFullYear()
               <li><NuxtLinkLocale to="projects">{{ t('nav.projects') }}</NuxtLinkLocale></li>
               <li><NuxtLinkLocale to="lab">{{ t('nav.lab') }}</NuxtLinkLocale></li>
               <li><NuxtLinkLocale to="about">{{ t('nav.about') }}</NuxtLinkLocale></li>
+              <li><NuxtLinkLocale to="story">{{ t('nav.story') }}</NuxtLinkLocale></li>
               <li><NuxtLinkLocale to="contact">{{ t('nav.contact') }}</NuxtLinkLocale></li>
             </ul>
           </div>
