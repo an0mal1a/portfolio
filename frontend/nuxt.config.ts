@@ -112,6 +112,7 @@ export default defineNuxtConfig({
       'projects/[slug]': { es: '/proyectos/[slug]', en: '/work/[slug]' },
       'lab': { es: '/laboratorio', en: '/lab' },
       'about': { es: '/sobre-mi', en: '/about' },
+      'story': { es: '/mi-historia', en: '/my-story' },
       'contact': { es: '/contacto', en: '/contact' },
       'privacy': { es: '/privacidad', en: '/privacy' },
     },

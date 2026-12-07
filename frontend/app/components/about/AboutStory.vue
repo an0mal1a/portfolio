@@ -1,18 +1,21 @@
 <script setup lang="ts">
-import { STORY, STORY_INTRO, STORY_SIGN, type StoryChapter } from '~/content/story'
+import { ArrowRight } from '@lucide/vue'
+import { STORY, type StoryChapter } from '~/content/story'
 
 /**
- * The owner's story, in their own words, as a builder's log: one entry per age
- * or year hanging from a course down the left, each with its tag, the owner's
- * paragraphs, what it left behind (spec rows) and, when it shipped something, the
- * window of that work (its recording plays while a fine pointer rests on the
- * entry). The owner's sign-off closes the log. As the visitor reads, the course fills to the entry being
+ * The owner's story, summarised as a builder's log: one entry per age or year
+ * hanging from a course down the left, each with its tag, one or two of the
+ * owner's own sentences, what it left behind (spec rows) and, when it shipped
+ * something, the window of that work (its recording plays while a fine pointer
+ * rests on the entry). The log ends on the way to the whole story (/mi-historia). As the visitor reads, the course fills to the entry being
  * read and each year it reaches lights up. Without JavaScript or with reduced
  * motion the whole course is lit and nothing moves.
  */
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const lang = computed(() => (locale.value === 'en' ? 'en' as const : 'es' as const))
-const intro = computed(() => STORY_INTRO[lang.value] || t('about.story.lead'))
+const words = computed(() => STORY.flatMap(c => c.body[lang.value]).join(' ').split(/\s+/).length)
+const minutes = computed(() => Math.max(1, Math.round(words.value / 220)))
 const markOf = (c: StoryChapter) => (typeof c.mark === 'string' ? c.mark : c.mark[lang.value])
 
 const list = ref<HTMLElement | null>(null)
@@ -47,7 +50,7 @@ onMounted(() => {
   <section class="story container-x" aria-labelledby="story-title">
     <div class="head">
       <h2 id="story-title" v-reveal class="h-section max-w-[14ch]">{{ t('about.story.title') }}</h2>
-      <p v-reveal="1" class="lead max-w-[46ch]">{{ intro }}</p>
+      <p v-reveal="1" class="lead max-w-[46ch]">{{ t('about.story.lead') }}</p>
     </div>
 
     <div ref="list" class="timeline crop-marks">
@@ -58,9 +61,7 @@ onMounted(() => {
           <div class="entry">
             <SheetReg :tag="c.tag[lang]" :tone="c.tone" />
             <h3 class="title">{{ c.title[lang] }}</h3>
-            <div class="body">
-              <p v-for="(para, j) in c.body[lang]" :key="j">{{ para }}</p>
-            </div>
+            <p class="body">{{ c.excerpt[lang] }}</p>
             <div class="proof" :class="{ 'with-window': c.window }">
               <SheetSpec :rows="c.spec[lang]" />
               <SheetWindow v-if="c.window" :media="c.window.media" :label="c.window.label" :status="c.window.status[lang]" />
@@ -68,7 +69,13 @@ onMounted(() => {
           </div>
         </li>
       </ol>
-      <p class="sign">{{ STORY_SIGN[lang] }}</p>
+      <div class="more">
+        <UiButton :to="localePath('story')" variant="ghost">
+          {{ t('about.story.more') }}
+          <template #icon><ArrowRight aria-hidden="true" /></template>
+        </UiButton>
+        <span class="note tabular">{{ t('about.story.moreNote', { n: minutes }) }}</span>
+      </div>
     </div>
   </section>
 </template>
@@ -132,15 +139,15 @@ onMounted(() => {
 .chapter.reached .mark { color: var(--color-ink); }
 .entry { display: grid; align-content: start; min-width: 0; }
 .title { margin-top: 1.25rem; font-size: clamp(1.3125rem, 1.05rem + 0.8vw, 1.75rem); font-weight: 720; line-height: 1.15; letter-spacing: -0.022em; }
-.body { display: grid; gap: 1rem; margin-top: 0.75rem; max-width: 64ch; color: var(--color-ink-2); }
-.body p { text-wrap: pretty; }
+.body { margin-top: 0.75rem; max-width: 64ch; color: var(--color-ink-2); text-wrap: pretty; }
 .proof { display: grid; gap: 1.75rem; margin-top: 1.5rem; }
 
-/* The owner's sign-off, set like a signature under the log. */
-.sign { padding: 0 0 var(--pad) 2rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); font-weight: 740; letter-spacing: -0.03em; color: var(--color-ink); }
+/* The way to the whole story, at the foot of the log. */
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 0 0 var(--pad) 2rem; }
+.note { font-size: 0.9375rem; color: var(--color-mute); }
 
 @media (min-width: 48rem) {
-  .sign { padding-left: calc(2.5rem + clamp(7rem, 14vw, 12rem) + 1.5rem); }
+  .more { padding-left: calc(2.5rem + clamp(7rem, 14vw, 12rem) + 1.5rem); }
   .chapter { grid-template-columns: clamp(7rem, 14vw, 12rem) minmax(0, 1fr); padding-left: 2.5rem; }
   .chapter + .chapter::after { left: 2.5rem; }
   .chapter::before { top: calc(var(--pad) + 1rem); }

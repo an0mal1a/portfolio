@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import type { SpecRow } from '~/utils/sheet'
 
-/** The rows of a spec sheet: a mono label and its values, between hairlines. */
-const props = defineProps<{ rows: readonly SpecRow[] }>()
+/**
+ * The rows of a spec sheet: a mono label and its values, between hairlines.
+ * `stack` sets each label above its values, for a narrow column (the story's margin).
+ */
+const props = defineProps<{ rows: readonly SpecRow[], stack?: boolean }>()
 const values = (v: SpecRow['v']) => (typeof v === 'string' ? [v] : v)
 </script>
 
 <template>
-  <dl class="spec">
+  <dl class="spec" :class="{ stack: props.stack }">
     <div v-for="r in props.rows" :key="r.k" class="row">
       <dt class="spec-label">{{ r.k }}</dt>
       <dd>
@@ -32,5 +35,9 @@ const values = (v: SpecRow['v']) => (typeof v === 'string' ? [v] : v)
 }
 dt { white-space: nowrap; }
 dd { font-size: 0.9375rem; line-height: 1.45; color: var(--color-ink); }
+.stack { grid-template-columns: minmax(0, 1fr); }
+.stack .row { grid-template-columns: minmax(0, 1fr); row-gap: 0.25rem; padding: 0.625rem 0; }
+.stack dt { white-space: normal; }
+.stack dd { font-size: 0.875rem; }
 .sep::before { content: "/"; margin: 0 0.45em; color: var(--color-faint); }
 </style>

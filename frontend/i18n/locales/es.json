@@ -4,7 +4,8 @@
     "projects": "Proyectos",
     "lab": "Laboratorio",
     "about": "Sobre mí",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "story": "Mi historia"
   },
   "a11y": {
     "skip": "Saltar al contenido",
@@ -66,6 +67,10 @@
     "privacy": {
       "title": "Política de privacidad",
       "description": "Qué datos recoge este sitio, para qué se usan y cómo ejercer tus derechos."
+    },
+    "story": {
+      "title": "Mi historia: Pablo Diez, desarrollador web en Ibiza",
+      "description": "Mi historia, contada por mí: del Windows XP que arreglé a los 6 años al hacking, la FP, las prácticas en el Ayuntamiento de Eivissa, Vestta y Rust."
     }
   },
   "schema": {
@@ -540,7 +545,9 @@
     "p3": "Trabajo con negocios de la isla, empresas de fuera y fundadores que necesitan llevar una idea a producción. Siempre directamente, sin intermediarios: quien te escucha es quien construye.",
     "story": {
       "title": "Cómo llegué hasta aquí.",
-      "lead": "Contada por mí: del primer ordenador que arreglé a lo que hoy está en producción."
+      "lead": "Contada por mí: del primer ordenador que arreglé a lo que hoy está en producción.",
+      "more": "Leer mi historia",
+      "moreNote": "Completa, en {n} min"
     },
     "principlesTitle": "Cómo trabajo",
     "principles": [
@@ -674,5 +681,10 @@
     "title": "Algo ha fallado.",
     "body": "Ha ocurrido un error inesperado. Vuelve a intentarlo en un momento.",
     "home": "Volver al inicio"
+  },
+  "story": {
+    "role": "Desarrollador web en Ibiza",
+    "read": "{n} min de lectura",
+    "back": "Volver a Sobre mí"
   }
 }

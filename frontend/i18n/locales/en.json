@@ -4,7 +4,8 @@
     "projects": "Work",
     "lab": "Lab",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "story": "My story"
   },
   "a11y": {
     "skip": "Skip to content",
@@ -66,6 +67,10 @@
     "privacy": {
       "title": "Privacy policy",
       "description": "What data this site collects, what it is used for and how to exercise your rights."
+    },
+    "story": {
+      "title": "My story: Pablo Diez, web developer in Ibiza",
+      "description": "My story, in my own words: from the Windows XP I fixed at 6 to hacking, vocational school, an internship at Ibiza Town Council, Vestta and Rust."
     }
   },
   "schema": {
@@ -540,7 +545,9 @@
     "p3": "I work with island businesses, companies from abroad and founders who need to take an idea to production. Always directly, with no middlemen: the person who listens is the person who builds.",
     "story": {
       "title": "How I got here.",
-      "lead": "In my own words: from the first computer I fixed to what is in production today."
+      "lead": "In my own words: from the first computer I fixed to what is in production today.",
+      "more": "Read my story",
+      "moreNote": "In full, {n} min"
     },
     "principlesTitle": "How I work",
     "principles": [
@@ -674,5 +681,10 @@
     "title": "Something went wrong.",
     "body": "An unexpected error happened. Please try again in a moment.",
     "home": "Back to home"
+  },
+  "story": {
+    "role": "Web developer in Ibiza",
+    "read": "{n} min read",
+    "back": "Back to About"
   }
 }

@@ -1,9 +1,11 @@
 import type { TagTone } from '~/utils/sheet'
 
 /**
- * The owner's story on About, in their own words, as a builder's log: each entry
- * is an age or a year with its tag, the owner's paragraphs, what it left behind
- * (spec rows) and, when it shipped something, the window of that work.
+ * The owner's story, in their own words: told whole on its own page (/mi-historia)
+ * and summarised on About as a builder's log. Each entry is an age or a year with
+ * its tag, the owner's paragraphs, what it left behind (spec rows) and, when it
+ * shipped something, the window of that work. Excerpts and pull quotes are the
+ * owner's own sentences (the generator checked them against the paragraphs).
  *
  * The Spanish text is the owner's final version (2026-12-07), kept word for word:
  * change it only when the owner does. The English is a faithful translation of it.
@@ -27,12 +29,23 @@ export interface StoryChapter {
   body: Record<'es' | 'en', string[]>
   /** What the entry left behind: places, courses, repositories, shipped work. */
   spec: LocalizedRows
-  /** The window of the work the entry shipped (a recording in /public/media). */
-  window?: { media: string, label: string, status: Localized }
+  /** One or two of the owner's sentences, word for word, for the summary on About. */
+  excerpt: Localized
+  /** One of the owner's sentences set as a pull quote on the story page, after paragraph `after`. */
+  quote?: { after: number } & Localized
+  /** The window of the work the entry shipped (a recording in /public/media), with its caption on the story page. */
+  window?: { media: string, label: string, status: Localized, caption?: Localized }
 }
 
-/** Optional opening paragraph above the log; hidden while empty. */
-export const STORY_INTRO: Localized = { es: '', en: '' }
+/** The story page's headline and dek, and the day the owner signed the text off. */
+export const STORY_ARTICLE = {
+  headline: { es: 'Del ordenador de mi tía a construir de forma segura.', en: 'From my aunt’s computer to building securely.' } as Localized,
+  dek: {
+    es: 'Contada por mí: de trastear con todo lo que encontraba por casa al hacking, la FP, unas prácticas en el Ayuntamiento de Eivissa y lo que hoy construyo por mi cuenta.',
+    en: 'In my own words: from tinkering with everything I could find at home to hacking, vocational school, an internship at Ibiza Town Council and what I build on my own today.',
+  } as Localized,
+  published: '2026-12-07',
+}
 
 /** The owner's sign-off, set after the last entry. */
 export const STORY_SIGN: Localized = { es: 'Mi vida.', en: 'My life.' }
@@ -67,6 +80,8 @@ export const STORY: StoryChapter[] = [
       es: [{ k: 'Primer equipo', v: ['Windows XP, el ordenador de mi tía'] }, { k: 'Aprendí', v: ['Buscando en foros'] }],
       en: [{ k: 'First machine', v: ['Windows XP, my aunt’s computer'] }, { k: 'Learnt', v: ['Searching forums'] }],
     },
+    excerpt: { es: 'Era de mi tía, que decía que ya no funcionaba; yo no quise creérmelo y conseguí hacerlo funcionar. Como «premio» por haberlo arreglado, me lo regalaron.', en: 'It was my aunt’s, and she said it no longer worked; I refused to believe it and got it running. As a “reward” for fixing it, they gave it to me.' },
+    quote: { after: 2, es: 'Podía ser yo quien fuese la «salvación» de otra persona.', en: 'I could be someone else’s “lifeline”.' },
   },
   {
     mark: '11',
@@ -88,6 +103,7 @@ export const STORY: StoryChapter[] = [
       es: [{ k: 'Reparo', v: ['Móviles', 'Smartwatches', 'Ordenadores'] }, { k: 'Para', v: ['Amigos', 'Familia', 'Gente de Ibiza que llega por el boca a boca'] }],
       en: [{ k: 'Repairs', v: ['Phones', 'Smartwatches', 'Computers'] }, { k: 'For', v: ['Friends', 'Family', 'People in Ibiza who hear by word of mouth'] }],
     },
+    excerpt: { es: 'A los 11 años di el salto a los móviles y los smartwatches, algo que entonces me parecía súper complejo y delicado. Como cualquiera, empecé siguiendo al pie de la letra vídeos de YouTube.', en: 'At 11 I made the jump to phones and smartwatches, which back then seemed super complex and delicate to me. Like anyone, I started by following YouTube videos to the letter.' },
   },
   {
     mark: '15',
@@ -109,6 +125,7 @@ export const STORY: StoryChapter[] = [
       es: [{ k: 'Decido', v: ['Hacking, al acabar 4.º de la ESO'] }, { k: 'Aprendo con', v: ['El canal de S4vitar'] }],
       en: [{ k: 'Decided', v: ['Hacking, after secondary school'] }, { k: 'Learnt with', v: ['S4vitar’s channel'] }],
     },
+    excerpt: { es: 'En realidad no me atraía dedicarme a reparar ordenadores o móviles y, después de pensarlo mucho, al acabar 4.º de la ESO decidí ir por el camino del hacking.', en: 'Repairing computers or phones didn’t really appeal to me as a career and, after a lot of thought, when I finished secondary school I decided to go down the hacking path.' },
   },
   {
     mark: '2023',
@@ -135,6 +152,8 @@ export const STORY: StoryChapter[] = [
       es: [{ k: 'Grado', v: ['Sistemas Microinformáticos y Redes, IES Sa Colomina'] }, { k: 'Cursos', v: ['Python', 'Hacking ético, con Mastermind'] }, { k: 'Publico', v: ['Escáner de puertos', 'nmap_vscan en PyPI', 'SecurEntry'] }],
       en: [{ k: 'Degree', v: ['Microcomputer Systems and Networks, IES Sa Colomina'] }, { k: 'Courses', v: ['Python', 'Ethical hacking, with Mastermind'] }, { k: 'Published', v: ['Port scanner', 'nmap_vscan on PyPI', 'SecurEntry'] }],
     },
+    excerpt: { es: 'En el camino de aprender hacking me topé con una pared bastante alta: la programación. Para ser un buen destructor, la mejor base era ser un buen constructor: llegar a saber cómo está hecho algo para identificar sus posibles puntos de entrada.', en: 'On the way to learning hacking I hit a pretty high wall: programming. To be a good destroyer, the best foundation was being a good builder: getting to know how something is made in order to spot its possible entry points.' },
+    quote: { after: 2, es: 'Para ser un buen destructor, la mejor base era ser un buen constructor.', en: 'To be a good destroyer, the best foundation was being a good builder.' },
   },
   {
     mark: '2024',
@@ -157,6 +176,8 @@ export const STORY: StoryChapter[] = [
       es: [{ k: 'Prácticas', v: ['Ayuntamiento de Eivissa, de febrero a junio'] }, { k: 'Auditoría', v: ['Dos dominios Windows'] }, { k: 'Certificado', v: ['Introducción al Hacking, Hack4u'] }, { k: 'Título', v: ['Grado Medio en Sistemas Microinformáticos y Redes'] }],
       en: [{ k: 'Internship', v: ['Ibiza Town Council, February to June'] }, { k: 'Audit', v: ['Two Windows domains'] }, { k: 'Certificate', v: ['Introduction to Hacking, Hack4u'] }, { k: 'Degree', v: ['Microcomputer Systems and Networks'] }],
     },
+    excerpt: { es: 'En el segundo año del grado llegó un punto en el que era como un profesor más en la clase: un apoyo cercano para mis compañeros. Lo que de pequeño buscaba en los foros, ahora lo daba yo en persona.', en: 'In the second year of the degree I reached a point where I was like another teacher in the class: someone close my classmates could lean on. What I used to look for in forums as a kid, I was now giving in person.' },
+    quote: { after: 0, es: 'Prefería construir de forma segura antes que dedicarme a «destruir».', en: 'I preferred building securely to devoting myself to “destroying”.' },
   },
   {
     mark: '2025',
@@ -175,7 +196,8 @@ export const STORY: StoryChapter[] = [
       es: [{ k: 'Antes', v: ['Proyectos propios para empezar un negocio'] }, { k: 'Empiezo', v: ['Vestta CRM, en mayo'] }, { k: 'Publico', v: ['vestta.io', 'NextLevelApps'] }],
       en: [{ k: 'Before', v: ['My own projects to start a business'] }, { k: 'Started', v: ['Vestta CRM, in May'] }, { k: 'Published', v: ['vestta.io', 'NextLevelApps'] }],
     },
-    window: { media: 'vestta-tour', label: 'Vestta CRM', status: { es: 'En uso', en: 'In use' } },
+    excerpt: { es: 'La ocasión de hacerlo de verdad llegó cuando me tocó vivir el día a día de una inmobiliaria: demasiadas pestañas abiertas, datos repetidos y tareas que se hacían a mano porque ninguna herramienta terminaba de hablar con las demás.', en: 'The chance to do it for real came when I found myself living the day-to-day of an estate agency: too many open tabs, duplicated data and tasks done by hand because no tool really talked to the others.' },
+    window: { media: 'vestta-tour', label: 'Vestta CRM', status: { es: 'En uso', en: 'In use' }, caption: { es: 'Vestta, el CRM para inmobiliarias que empecé en mayo de 2025, en uso.', en: 'Vestta, the CRM for estate agencies I started in May 2025, in use.' } },
   },
   {
     mark: { es: 'Hoy', en: 'Today' },
@@ -198,6 +220,7 @@ export const STORY: StoryChapter[] = [
       es: [{ k: 'Trabajo', v: ['Por cuenta propia, como autónomo'] }, { k: 'Publico', v: ['Tierras de Ibiza', 'Post Producciones', 'Esta web'] }, { k: 'En camino', v: ['La Casa de Susana'] }, { k: 'Aprendo', v: ['Rust'] }],
       en: [{ k: 'Work', v: ['Self-employed, on my own account'] }, { k: 'Published', v: ['Tierras de Ibiza', 'Post Producciones', 'This site'] }, { k: 'On its way', v: ['La Casa de Susana'] }, { k: 'Learning', v: ['Rust'] }],
     },
-    window: { media: 'tierras', label: 'tierrasdeibiza.com', status: LIVE },
+    excerpt: { es: 'Y sigo aprendiendo: en 2026 aprendí Rust, y hoy la API de mi propia web está escrita en él.', en: 'And I keep learning: in 2026 I learnt Rust, and today the API behind my own website is written in it.' },
+    window: { media: 'tierras', label: 'tierrasdeibiza.com', status: LIVE, caption: { es: 'Tierras de Ibiza, una de las webs que he hecho, en producción.', en: 'Tierras de Ibiza, one of the websites I have built, in production.' } },
   },
 ]
